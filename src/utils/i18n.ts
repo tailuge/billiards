@@ -17,9 +17,14 @@
  * falling back to English. `zh-Hant` is advertised to the document so the
  * browser resolves Han-unified glyphs to Traditional forms instead of guessing
  * from the region.
+ *
+ * Japanese and Turkish use the billiards vocabulary players there actually
+ * say, so loanwords stay loanwords: `ファウル`, `ボールインハンド`, `ブレイク`,
+ * `リプレイ` in Japanese; `faul`, `seri` (a run of scoring) and `elde top`
+ * (ball in hand) in Turkish. Labels stay short rather than literal.
  */
 
-export const LOCALES = ["ko", "zh"] as const
+export const LOCALES = ["ko", "zh", "ja", "tr"] as const
 
 export type Locale = (typeof LOCALES)[number]
 
@@ -120,6 +125,76 @@ const translations: Record<Locale, Record<string, string>> = {
     // Caption under the crossed swords in the lobby chip that tells an incoming
     // challenger to accept.
     "Accept challenge": "接受挑戰",
+  },
+  ja: {
+    Hit: "撞く",
+    // Japanese labels read as one phrase, so no line break (as in zh).
+    "Place\nBall": "ボールを置く",
+    "Back to Lobby": "ロビーに戻る",
+    "Back to Arena": "アリーナに戻る",
+    "Uploading result…": "結果をアップロード中…",
+    "New Game": "新しいゲーム",
+    Replay: "リプレイ",
+    // 再戦 is the familiar gaming word; リマッチ reads as a transliteration.
+    Rematch: "再戦",
+    // Established pool loanword; フリーボール is also heard.
+    "Ball in hand": "ボールインハンド",
+    "You first": "あなたが先攻",
+    "Race to: {score}": "先取 {score} 点",
+    FOUL: "ファウル",
+    "YOU WON": "勝利",
+    "YOU LOST": "敗北",
+    "GAME OVER": "ゲーム終了",
+    "Concede Game": "試合を棄権",
+    "Replay Complete": "リプレイ完了",
+    // 対戦相手 rather than 相手 in a full sentence.
+    "Waiting for opponent to join": "対戦相手の参加を待っています",
+    Concede: "棄権",
+    "Play on": "続ける",
+    "Declare win": "勝利を宣言",
+    "Continue break": "ブレイクを続ける",
+    "Update Deck": "デッキを更新",
+    "Share replay link": "リプレイリンクを共有",
+    share: "共有",
+    upload: "アップロード",
+    "Break : {score}": "ブレイク：{score}",
+    "Open high break {score}": "最高ブレイク {score} を見る",
+    "Accept challenge": "挑戦を受ける",
+  },
+  // Turkish billiards usage: faul (foul), seri (a run/break), elde top (ball in
+  // hand). "Vur" is the short action verb; "vuruş" is the noun for a stroke and
+  // reads too long on a button.
+  tr: {
+    Hit: "Vur",
+    "Place\nBall": "Topu yerleştir",
+    "Back to Lobby": "Lobiye dön",
+    "Back to Arena": "Arenaya dön",
+    "Uploading result…": "Sonuç yükleniyor…",
+    "New Game": "Yeni oyun",
+    Replay: "Tekrar izle",
+    Rematch: "Rövanş",
+    "Ball in hand": "Elde top",
+    // Conversational on purpose, which suits an online game badge.
+    "You first": "Sen başla",
+    "Race to: {score}": "Hedef: {score}",
+    FOUL: "FAUL",
+    "YOU WON": "KAZANDIN",
+    "YOU LOST": "KAYBETTİN",
+    "GAME OVER": "OYUN BİTTİ",
+    "Concede Game": "Oyundan çekil",
+    "Replay Complete": "Tekrar izleme tamamlandı",
+    "Waiting for opponent to join": "Rakibin katılması bekleniyor",
+    Concede: "Pes et",
+    "Play on": "Devam et",
+    "Declare win": "Galibiyeti ilan et",
+    "Continue break": "Seriye devam et",
+    "Update Deck": "Desteyi güncelle",
+    "Share replay link": "Tekrar izleme bağlantısını paylaş",
+    share: "Paylaş",
+    upload: "Yükle",
+    "Break : {score}": "Seri: {score}",
+    "Open high break {score}": "En yüksek seriyi gör: {score}",
+    "Accept challenge": "Meydan okumayı kabul et",
   },
 }
 
