@@ -28,27 +28,48 @@
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://billiards.tailuge.workers.dev/map/" />
-    <meta property="og:title" content="東京ビリヤード場めぐり｜スリークッション・チャレンジ" />
+    <meta
+      property="og:title"
+      content="東京ビリヤード場めぐり｜スリークッション・チャレンジ"
+    />
     <meta
       property="og:description"
       content="東京のスリークッション・ビリヤード場を地図でめぐるチャレンジ。各店の住所・営業時間と、その店にまつわる思い出をたどりながら、ブラウザで三クッションのゲームが遊べます。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
-    <meta property="og:url" content="https://billiards.tailuge.workers.dev/map/" />
-    <meta property="og:image" content="https://billiards.tailuge.workers.dev/images/map.png" />
+    <meta
+      property="og:url"
+      content="https://billiards.tailuge.workers.dev/map/"
+    />
+    <meta
+      property="og:image"
+      content="https://billiards.tailuge.workers.dev/images/map.png"
+    />
     <meta property="og:image:width" content="360" />
     <meta property="og:image:height" content="636" />
-    <meta property="og:image:alt" content="東京のスリークッション・ビリヤード場を地図でめぐるチャレンジ" />
+    <meta
+      property="og:image:alt"
+      content="東京のスリークッション・ビリヤード場を地図でめぐるチャレンジ"
+    />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="東京ビリヤード場めぐり｜スリークッション・チャレンジ" />
+    <meta
+      name="twitter:title"
+      content="東京ビリヤード場めぐり｜スリークッション・チャレンジ"
+    />
     <meta
       name="twitter:description"
       content="東京のスリークッション・ビリヤード場を地図でめぐるチャレンジ。各店の住所・営業時間と、その店にまつわる思い出をたどりながら、ブラウザで三クッションのゲームが遊べます。"
     />
-    <meta name="twitter:image" content="https://billiards.tailuge.workers.dev/images/map.png" />
-    <meta name="twitter:image:alt" content="東京のスリークッション・ビリヤード場を地図でめぐるチャレンジ" />
+    <meta
+      name="twitter:image"
+      content="https://billiards.tailuge.workers.dev/images/map.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="東京のスリークッション・ビリヤード場を地図でめぐるチャレンジ"
+    />
 
     <!-- The halls the page plots, as structured data. Billiard Soma is left
          out: the page marks it permanently closed, so listing it as a business
@@ -517,7 +538,8 @@
         font-style: normal;
         font-weight: 200;
         font-display: swap;
-        src: url('https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4tM3CwM.ttf') format('truetype');
+        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4tM3CwM.ttf")
+          format("truetype");
       }
 
       @font-face {
@@ -525,7 +547,8 @@
         font-style: normal;
         font-weight: 600;
         font-display: swap;
-        src: url('https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4o0wCwM.ttf') format('truetype');
+        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4o0wCwM.ttf")
+          format("truetype");
       }
 
       /* Palette: the table at night. Slate rather than neutral grey (a
@@ -555,7 +578,9 @@
         /* Latin copy and numerals; Japanese headings fall back to the system's
            mincho, which gives the title and the directory their editorial
            voice without a second webfont request. */
-        --serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+        --serif:
+          "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP",
+          serif;
 
         /* Everything around the map panel, in one number: the 40px top bar,
            the three 0.2rem gaps of the body column, the masthead's two line
@@ -777,7 +802,7 @@
       }
 
       .clubs-more summary::after {
-        content: ' ▾';
+        content: " ▾";
       }
 
       .clubs-more summary:hover {
@@ -785,7 +810,7 @@
       }
 
       .clubs-more[open] summary::after {
-        content: ' ▴';
+        content: " ▴";
       }
 
       /* Two columns so the 14 entries read as a wide index rather than one long
@@ -1117,11 +1142,11 @@
       }
 
       #list li .star::before {
-        content: '☆';
+        content: "☆";
       }
 
       #list li.is-visited .star::before {
-        content: '★';
+        content: "★";
         color: var(--gold);
       }
 
@@ -1303,13 +1328,13 @@
       }
 
       .hall-dot::before {
-        content: '☆';
+        content: "☆";
         font-size: 26px;
         line-height: 1;
       }
 
       .hall-dot.is-chosen::before {
-        content: '☆';
+        content: "☆";
         color: #fff;
         font-size: 30px;
         text-shadow:
@@ -1322,7 +1347,7 @@
          rule order. */
       .hall-dot.is-visited::before,
       .hall-dot.is-visited.is-chosen::before {
-        content: '★';
+        content: "★";
       }
 
       .hall-dot.is-visited::before {
@@ -1617,7 +1642,15 @@
       <!-- Opens the directory at the instructions (see the click handler).
            title, not aria-label, so the visible ヘルプ stays the accessible
            name (WCAG 2.5.3). -->
-      <button type="button" class="help" id="help" aria-controls="clubs" title="遊び方を見る">ヘルプ</button>
+      <button
+        type="button"
+        class="help"
+        id="help"
+        aria-controls="clubs"
+        title="遊び方を見る"
+      >
+        ヘルプ
+      </button>
     </header>
 
     <main>
@@ -1633,7 +1666,9 @@
           <h2 id="story-title">ストーリー</h2>
           <p id="story-text"></p>
           <p class="goal" id="story-goal"></p>
-          <a id="story-play" href="../index.html"> <span id="story-play-name" lang="ja"></span>でプレイ </a>
+          <a id="story-play" href="../index.html">
+            <span id="story-play-name" lang="ja"></span>でプレイ
+          </a>
         </div>
         <svg id="story-link" aria-hidden="true">
           <path />
@@ -1667,18 +1702,29 @@
               東京の一流スリークッション・ビリヤード場をすべて訪ねる旅です。各店には、その店をクリアするための目標得点が1つずつ決まっています。
             </p>
             <ol>
-              <li>一覧または地図から店を選びます。ストーリーの下に「目標 ◯点」と表示されます。</li>
-              <li>「◯◯でプレイ」ボタンを押すと、その店でのスリークッションが始まります。</li>
+              <li>
+                一覧または地図から店を選びます。ストーリーの下に「目標
+                ◯点」と表示されます。
+              </li>
+              <li>
+                「◯◯でプレイ」ボタンを押すと、その店でのスリークッションが始まります。
+              </li>
               <li>
                 画面右上の名前欄をクリックすると、ユーザー名を入力できます。ここで入力した名前が、ロビーでほかのプレーヤーに見えます。
               </li>
-              <li>キューのデザインは、画面右上の設定メニュー（☰）を開き、「Customise」の「Cue」から変更できます。</li>
-              <li>相手はいません。1ゲームのうちに目標の得点を取ればクリアです。</li>
+              <li>
+                キューのデザインは、画面右上の設定メニュー（☰）を開き、「Customise」の「Cue」から変更できます。
+              </li>
+              <li>
+                相手はいません。1ゲームのうちに目標の得点を取ればクリアです。
+              </li>
               <li>
                 ゲームが終わったら「Update
                 map」ボタンで地図に戻ります。クリアしていれば、その店のスターが☆から★に変わります。
               </li>
-              <li>目標に届かなかった場合は何も記録されません。同じ店に何度でも挑戦できます。</li>
+              <li>
+                目標に届かなかった場合は何も記録されません。同じ店に何度でも挑戦できます。
+              </li>
               <li>すべての店のスターを★にすれば、東京制覇です。</li>
             </ol>
           </section>
@@ -1705,15 +1751,21 @@
               <figcaption>実際のゲーム画面</figcaption>
             </figure>
             <ol>
-              <li>スマホでは、まず画面をドラッグして狙いを決めます。指を離した方向に狙いが定まります。</li>
-              <li>次にスピン（撞点）とパワーを調整し、最後に玉を撞きます。強さと回転で、玉の走りが変わります。</li>
+              <li>
+                スマホでは、まず画面をドラッグして狙いを決めます。指を離した方向に狙いが定まります。
+              </li>
+              <li>
+                次にスピン（撞点）とパワーを調整し、最後に玉を撞きます。強さと回転で、玉の走りが変わります。
+              </li>
               <li>
                 狙いが多少ずれても大丈夫です。玉1個分以内のニアミスなら得点になり、失敗が減るので気軽に楽しめます。
               </li>
               <li>
                 パソコンでは、マウスかキーボードで同じように狙って撞けます。アプリのインストールも会員登録も不要です。
               </li>
-              <li>初めての方は、小さめの台の練習モードで感覚をつかんでから、正規サイズの台に挑戦しましょう。</li>
+              <li>
+                初めての方は、小さめの台の練習モードで感覚をつかんでから、正規サイズの台に挑戦しましょう。
+              </li>
             </ol>
           </section>
 
@@ -1727,17 +1779,23 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Club Nabbi</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤードクラブナビー</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤードクラブナビー</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://bc-nabbi.jimdofree.com/">https://bc-nabbi.jimdofree.com/</a>
+                <a href="https://bc-nabbi.jimdofree.com/"
+                  >https://bc-nabbi.jimdofree.com/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Toshima</dd>
               <dt>Address</dt>
-              <dd data-field="address">1-18-11 Kita-Otsuka, Otsuka KY Bldg, Toshima-ku, Tokyo</dd>
+              <dd data-field="address">
+                1-18-11 Kita-Otsuka, Otsuka KY Bldg, Toshima-ku, Tokyo
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3576-1226</dd>
               <dt>Opening hours</dt>
@@ -1761,12 +1819,15 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Matsuyama Billiards</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">松山ビリヤード</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >松山ビリヤード</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://japantravel.navitime.com/en/area/jp/guide/NTJarea0027-en/"
+                <a
+                  href="https://japantravel.navitime.com/en/area/jp/guide/NTJarea0027-en/"
                   >https://japantravel.navitime.com/en/area/jp/guide/NTJarea0027-en/</a
                 >
               </dd>
@@ -1779,9 +1840,13 @@
               <dt>Opening hours</dt>
               <dd data-field="hours">2:00 PM - 12:00 AM Daily</dd>
               <dt>Tables</dt>
-              <dd data-field="tables">Carom / Three-Cushion &amp; Pocket Tables</dd>
+              <dd data-field="tables">
+                Carom / Three-Cushion &amp; Pocket Tables
+              </dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Setagaya, Shimokitazawa, Three-Cushion, Carom</dd>
+              <dd data-field="tags">
+                Setagaya, Shimokitazawa, Three-Cushion, Carom
+              </dd>
             </dl>
             <p class="club-story" data-field="story">
               東京でいちばん趣のある、絵になるビリヤード場かもしれません。暑くない日は自転車で通っていました。2009年ごろには、ここで開かれた小さなアマチュアのスリークッション大会で優勝したこともあります。
@@ -1799,17 +1864,23 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Soma</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード相馬</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード相馬</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://www.facebook.com/443685878991152/">https://www.facebook.com/443685878991152/</a>
+                <a href="https://www.facebook.com/443685878991152/"
+                  >https://www.facebook.com/443685878991152/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Shibuya</dd>
               <dt>Address</dt>
-              <dd data-field="address">1-17-1 Jingumae 3F, Shibuya-ku, Tokyo</dd>
+              <dd data-field="address">
+                1-17-1 Jingumae 3F, Shibuya-ku, Tokyo
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3401-8818</dd>
               <dt>Opening hours</dt>
@@ -1817,7 +1888,9 @@
               <dt>Tables</dt>
               <dd data-field="tables">Carom / Three-Cushion</dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Shibuya, Harajuku, Three-Cushion, Closed</dd>
+              <dd data-field="tags">
+                Shibuya, Harajuku, Three-Cushion, Closed
+              </dd>
             </dl>
             <p class="club-story" data-field="story">
               山手線で一駅という近さで、東京で働いていたころの「ホームクラブ」でした。仕事帰りに必ず寄っていて、スリークッションを楽しむのにいちばん温かい場所でした。私は「ルーク」として通っていました。向こうはもう忘れてしまったでしょうが、私は今でもよく覚えていますし、最高のスリークッションの思い出と、プロの<a
@@ -1839,23 +1912,33 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Cafe Roots</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード カフェ ルーツ</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード カフェ ルーツ</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://roots-asagaya.wixsite.com/roots">https://roots-asagaya.wixsite.com/roots</a>
+                <a href="https://roots-asagaya.wixsite.com/roots"
+                  >https://roots-asagaya.wixsite.com/roots</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Suginami</dd>
               <dt>Address</dt>
-              <dd data-field="address">3F Dai-7 Sky Bldg, 1-18-6 Asagayaminami, Suginami-ku, Tokyo</dd>
+              <dd data-field="address">
+                3F Dai-7 Sky Bldg, 1-18-6 Asagayaminami, Suginami-ku, Tokyo
+              </dd>
               <dt>Address (JA)</dt>
-              <dd data-field="japaneseAddress">東京都杉並区阿佐谷南1-18-6 第7スカイビル3F</dd>
+              <dd data-field="japaneseAddress">
+                東京都杉並区阿佐谷南1-18-6 第7スカイビル3F
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-5378-2778</dd>
               <dt>Opening hours</dt>
-              <dd data-field="hours">12:00 PM - 3:00 AM (Fri/Sat until 5:00 AM)</dd>
+              <dd data-field="hours">
+                12:00 PM - 3:00 AM (Fri/Sat until 5:00 AM)
+              </dd>
               <dt>Tables</dt>
               <dd data-field="tables">4 Three-Cushion &amp; 3 Pocket Tables</dd>
               <dt>Tags</dt>
@@ -1875,23 +1958,33 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Kobby's Billiards</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">コビービリヤード</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >コビービリヤード</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://kobbybilliards.com/">https://kobbybilliards.com/</a>
+                <a href="https://kobbybilliards.com/"
+                  >https://kobbybilliards.com/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Nakano</dd>
               <dt>Address</dt>
-              <dd data-field="address">6-50-10 Nogata, MT Nogata B1F, Nakano-ku, Tokyo 165-0027</dd>
+              <dd data-field="address">
+                6-50-10 Nogata, MT Nogata B1F, Nakano-ku, Tokyo 165-0027
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3336-6030</dd>
               <dt>Opening hours</dt>
-              <dd data-field="hours">1:00 PM - 3:00 AM (Fri/Sat until 5:00 AM)</dd>
+              <dd data-field="hours">
+                1:00 PM - 3:00 AM (Fri/Sat until 5:00 AM)
+              </dd>
               <dt>Tables</dt>
-              <dd data-field="tables">4 Carom (Three-Cushion), 5 Pocket Tables</dd>
+              <dd data-field="tables">
+                4 Carom (Three-Cushion), 5 Pocket Tables
+              </dd>
               <dt>Tags</dt>
               <dd data-field="tags">Nakano, Nogata, Three-Cushion, Carom</dd>
             </dl>
@@ -1906,7 +1999,9 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">billiard club reve</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤードクラブ レーヴ</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤードクラブ レーヴ</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
@@ -1916,13 +2011,20 @@
               <dt>Ward</dt>
               <dd data-field="district">Edogawa</dd>
               <dt>Address</dt>
-              <dd data-field="address">5F Daini Tanaka Kogyosho Bldg, 2-3-5 Mizue, Edogawa-ku, Tokyo</dd>
+              <dd data-field="address">
+                5F Daini Tanaka Kogyosho Bldg, 2-3-5 Mizue, Edogawa-ku, Tokyo
+              </dd>
               <dt>Address (JA)</dt>
-              <dd data-field="japaneseAddress">東京都江戸川区瑞江2-3-5 第二田中工業所ビル5F</dd>
+              <dd data-field="japaneseAddress">
+                東京都江戸川区瑞江2-3-5 第二田中工業所ビル5F
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-5243-3175</dd>
               <dt>Opening hours</dt>
-              <dd data-field="hours">Mon-Fri: 2:00 PM - Late / Sat-Sun &amp; Holidays: 12:00 PM - Late</dd>
+              <dd data-field="hours">
+                Mon-Fri: 2:00 PM - Late / Sat-Sun &amp; Holidays: 12:00 PM -
+                Late
+              </dd>
               <dt>Tags</dt>
               <dd data-field="tags">Edogawa, Mizue, Pocket, Darts</dd>
             </dl>
@@ -1937,7 +2039,9 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Alvis</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード アルビス</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード アルビス</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
@@ -1953,25 +2057,42 @@
               <dt>Opening hours</dt>
               <dd data-field="hours">2:00 PM - 12:00 AM Daily</dd>
               <dt>Tables</dt>
-              <dd data-field="tables">Carom / Three-Cushion Dedicated Tables</dd>
+              <dd data-field="tables">
+                Carom / Three-Cushion Dedicated Tables
+              </dd>
               <dt>Tags</dt>
               <dd data-field="tags">Koto, Kameido, Three-Cushion, Carom</dd>
             </dl>
           </article>
-          <article class="club" id="club-arai" data-id="arai" data-race-to="18" data-lat="35.7272" data-lng="139.5513">
+          <article
+            class="club"
+            id="club-arai"
+            data-id="arai"
+            data-race-to="18"
+            data-lat="35.7272"
+            data-lng="139.5513"
+          >
             <h3 class="club-name">
-              <span lang="en" data-field="name">ARAI Billiards Headquarters</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード ARAI 本店</span>
+              <span lang="en" data-field="name"
+                >ARAI Billiards Headquarters</span
+              >
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード ARAI 本店</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="http://araiyagisawa.mitolabo.jp/">http://araiyagisawa.mitolabo.jp/</a>
+                <a href="http://araiyagisawa.mitolabo.jp/"
+                  >http://araiyagisawa.mitolabo.jp/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Nishitokyo</dd>
               <dt>Address</dt>
-              <dd data-field="address">1-1-22 Yagisawa, Nishitokyo City, Tokyo 202-0022, Japan</dd>
+              <dd data-field="address">
+                1-1-22 Yagisawa, Nishitokyo City, Tokyo 202-0022, Japan
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 42-467-8331</dd>
               <dt>Opening hours</dt>
@@ -1979,7 +2100,9 @@
               <dt>Tables</dt>
               <dd data-field="tables">5 Three-Cushion &amp; 3 Pocket Tables</dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Nishitokyo, Seibu-Yagisawa, Three-Cushion, Carom</dd>
+              <dd data-field="tags">
+                Nishitokyo, Seibu-Yagisawa, Three-Cushion, Carom
+              </dd>
             </dl>
             <p class="club-story" data-field="story">
               ここには大会を見に来たか、あるいは予選を撞いたのだと思います。東京の中心から少し離れた、いい小旅行でした。あのころ、もっとスリークッションのことを調べておけばよかった。このような<a
@@ -1998,7 +2121,9 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Sansui</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">山水ビリヤード</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >山水ビリヤード</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
@@ -2008,7 +2133,9 @@
               <dt>Ward</dt>
               <dd data-field="district">Shinjuku</dd>
               <dt>Address</dt>
-              <dd data-field="address">2-18-11 Takadanobaba, Shinjuku City, Tokyo 169-0075, Japan</dd>
+              <dd data-field="address">
+                2-18-11 Takadanobaba, Shinjuku City, Tokyo 169-0075, Japan
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3209-6047</dd>
               <dt>Opening hours</dt>
@@ -2016,7 +2143,9 @@
               <dt>Tables</dt>
               <dd data-field="tables">Three-Cushion &amp; Pocket Tables</dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Shinjuku, Takadanobaba, Three-Cushion, Carom</dd>
+              <dd data-field="tags">
+                Shinjuku, Takadanobaba, Three-Cushion, Carom
+              </dd>
             </dl>
           </article>
           <article
@@ -2028,18 +2157,26 @@
             data-lng="139.6996667"
           >
             <h3 class="club-name">
-              <span lang="en" data-field="name">Kobayashi Billiards (Bright)</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード小林</span>
+              <span lang="en" data-field="name"
+                >Kobayashi Billiards (Bright)</span
+              >
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード小林</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://kobayashi.silver-dice.com/">https://kobayashi.silver-dice.com/</a>
+                <a href="https://kobayashi.silver-dice.com/"
+                  >https://kobayashi.silver-dice.com/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Shinjuku</dd>
               <dt>Address</dt>
-              <dd data-field="address">2-10-1 Hyakunincho 4F, Shinjuku-ku, Tokyo 169-0073</dd>
+              <dd data-field="address">
+                2-10-1 Hyakunincho 4F, Shinjuku-ku, Tokyo 169-0073
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3371-4589</dd>
               <dt>Opening hours</dt>
@@ -2047,7 +2184,9 @@
               <dt>Tables</dt>
               <dd data-field="tables">4 Three-Cushion &amp; Pocket Tables</dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Shinjuku, Shin-Okubo, Three-Cushion, Carom</dd>
+              <dd data-field="tags">
+                Shinjuku, Shin-Okubo, Three-Cushion, Carom
+              </dd>
             </dl>
             <p class="club-story" data-field="story">
               新大久保に1〜2か月住んでいた時期があり、ここで撞いていました。伝説の小林さんに一度ご挨拶できたこともあります。
@@ -2063,17 +2202,23 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiards E-place</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード イープレイス</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード イープレイス</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://e-place.storeinfo.jp/">https://e-place.storeinfo.jp/</a>
+                <a href="https://e-place.storeinfo.jp/"
+                  >https://e-place.storeinfo.jp/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Bunkyo</dd>
               <dt>Address</dt>
-              <dd data-field="address">1-9-10 Yushima B2F, Bunkyo-ku, Tokyo 113-0034</dd>
+              <dd data-field="address">
+                1-9-10 Yushima B2F, Bunkyo-ku, Tokyo 113-0034
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3815-3912</dd>
               <dt>Opening hours</dt>
@@ -2081,7 +2226,9 @@
               <dt>Tables</dt>
               <dd data-field="tables">4 Three-Cushion Tables</dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Bunkyo, Yushima, Ochanomizu, Three-Cushion</dd>
+              <dd data-field="tags">
+                Bunkyo, Yushima, Ochanomizu, Three-Cushion
+              </dd>
             </dl>
           </article>
           <article
@@ -2094,19 +2241,24 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Yamate</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード山手</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード山手</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://billi-walker.jp/bwpoolhall/index.php?mode=show_detail&amp;g_id=13195"
+                <a
+                  href="https://billi-walker.jp/bwpoolhall/index.php?mode=show_detail&amp;g_id=13195"
                   >https://billi-walker.jp/bwpoolhall/index.php?mode=show_detail&amp;g_id=13195</a
                 >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Meguro</dd>
               <dt>Address</dt>
-              <dd data-field="address">1-5-16 Meguro B2F, Meguro-ku, Tokyo 153-0063</dd>
+              <dd data-field="address">
+                1-5-16 Meguro B2F, Meguro-ku, Tokyo 153-0063
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3493-6162</dd>
               <dt>Opening hours</dt>
@@ -2127,23 +2279,32 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">ALICE Billiards</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤードALICE</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤードALICE</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="http://billiard-alice.com/">http://billiard-alice.com/</a>
+                <a href="http://billiard-alice.com/"
+                  >http://billiard-alice.com/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Ota</dd>
               <dt>Address</dt>
-              <dd data-field="address">2-9-8 Honhaneda, Ota-ku, Tokyo 144-0044</dd>
+              <dd data-field="address">
+                2-9-8 Honhaneda, Ota-ku, Tokyo 144-0044
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3743-3192</dd>
               <dt>Opening hours</dt>
               <dd data-field="hours">3:00 PM - 2:00 AM Daily</dd>
               <dt>Tables</dt>
-              <dd data-field="tables">2 Three-Cushion (Verhoeven &amp; Van Laere) &amp; 8 Pocket Tables</dd>
+              <dd data-field="tables">
+                2 Three-Cushion (Verhoeven &amp; Van Laere) &amp; 8 Pocket
+                Tables
+              </dd>
               <dt>Tags</dt>
               <dd data-field="tags">Ota, Haneda, Three-Cushion, Carom</dd>
             </dl>
@@ -2158,7 +2319,9 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">NIKKA5</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">NIKKA5（ニッカファイブ）</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >NIKKA5（ニッカファイブ）</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
@@ -2169,16 +2332,21 @@
               <dd data-field="district">Shinagawa</dd>
               <dt>Address</dt>
               <dd data-field="address">
-                Royal Musashikoyama 4F, 3 Chome-8-7 Ebara, Shinagawa City, Tokyo 142-0063, Japan
+                Royal Musashikoyama 4F, 3 Chome-8-7 Ebara, Shinagawa City, Tokyo
+                142-0063, Japan
               </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-6451-3833</dd>
               <dt>Opening hours</dt>
-              <dd data-field="hours">Sun-Thu: 12:00 PM - 2:00 AM, Fri-Sat: 12:00 PM - 5:00 AM</dd>
+              <dd data-field="hours">
+                Sun-Thu: 12:00 PM - 2:00 AM, Fri-Sat: 12:00 PM - 5:00 AM
+              </dd>
               <dt>Tables</dt>
               <dd data-field="tables">Pocket &amp; Three-Cushion Tables</dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Shinagawa, Musashikoyama, Pocket, Three-Cushion, Darts</dd>
+              <dd data-field="tags">
+                Shinagawa, Musashikoyama, Pocket, Three-Cushion, Darts
+              </dd>
             </dl>
           </article>
           <article
@@ -2191,21 +2359,29 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiards Cafe GLANZ</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード場GLANZ</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード場GLANZ</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://dreiband.wixsite.com/glanz">https://dreiband.wixsite.com/glanz</a>
+                <a href="https://dreiband.wixsite.com/glanz"
+                  >https://dreiband.wixsite.com/glanz</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Shibuya</dd>
               <dt>Address</dt>
-              <dd data-field="address">1-23-20 Hatagaya, Shibuya City, Tokyo 151-0072, Japan</dd>
+              <dd data-field="address">
+                1-23-20 Hatagaya, Shibuya City, Tokyo 151-0072, Japan
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-6323-2376</dd>
               <dt>Opening hours</dt>
-              <dd data-field="hours">Mon-Fri: 2:00 PM - 12:00 AM, Sat-Sun: 12:00 PM - 12:00 AM</dd>
+              <dd data-field="hours">
+                Mon-Fri: 2:00 PM - 12:00 AM, Sat-Sun: 12:00 PM - 12:00 AM
+              </dd>
               <dt>Tables</dt>
               <dd data-field="tables">Three-Cushion Tables</dd>
               <dt>Tags</dt>
@@ -2223,28 +2399,41 @@
           >
             <h3 class="club-name">
               <span lang="en" data-field="name">Billiard Lupin Kameido</span>
-              <span class="club-ja" lang="ja" data-field="japaneseName">ビリヤード亀戸ルパン</span>
+              <span class="club-ja" lang="ja" data-field="japaneseName"
+                >ビリヤード亀戸ルパン</span
+              >
             </h3>
             <dl class="club-meta">
               <dt>Website</dt>
               <dd data-field="website">
-                <a href="https://www.billiards-lupin.com/">https://www.billiards-lupin.com/</a>
+                <a href="https://www.billiards-lupin.com/"
+                  >https://www.billiards-lupin.com/</a
+                >
               </dd>
               <dt>Ward</dt>
               <dd data-field="district">Koto</dd>
               <dt>Address</dt>
-              <dd data-field="address">4F T.V.C. Building, 5-15-2 Kameido, Koto-ku, Tokyo</dd>
+              <dd data-field="address">
+                4F T.V.C. Building, 5-15-2 Kameido, Koto-ku, Tokyo
+              </dd>
               <dt>Phone</dt>
               <dd data-field="phone">+81 3-3685-3471</dd>
               <dt>Opening hours</dt>
-              <dd data-field="hours">2:00 PM - 11:00 PM (Sun-Mon) / 2:00 PM - 2:00 AM (Tue-Sat)</dd>
+              <dd data-field="hours">
+                2:00 PM - 11:00 PM (Sun-Mon) / 2:00 PM - 2:00 AM (Tue-Sat)
+              </dd>
               <dt>Tables</dt>
-              <dd data-field="tables">3 Three-Cushion (Carom) / 4 Pocket Tables</dd>
+              <dd data-field="tables">
+                3 Three-Cushion (Carom) / 4 Pocket Tables
+              </dd>
               <dt>Tags</dt>
-              <dd data-field="tags">Koto, Kameido, Three-Cushion, Carom, Pocket</dd>
+              <dd data-field="tags">
+                Koto, Kameido, Three-Cushion, Carom, Pocket
+              </dd>
             </dl>
             <p class="club-story" data-field="story">
-              ついに亀戸ルパンまでたどり着きました。今日は<a href="https://jpbf.net/player-detail/?seq_id=58"
+              ついに亀戸ルパンまでたどり着きました。今日は<a
+                href="https://jpbf.net/player-detail/?seq_id=58"
                 >米山さん</a
               >はお店に来ているのでしょうか。あの絹のように滑らかな左利きのプレーヤーとの、待ちに待った一戦をここで実現できるのでしょうか？米山さん、あなたですか？私はロビーで挑戦をお待ちしています。「イギリスのルーク」を探して、ぜひ挑戦してください！
             </p>
@@ -2281,30 +2470,48 @@
             <h2>Play Billiards in Your Language</h2>
             <ul>
               <li>
-                <a href="../korean.html" lang="ko">무료 당구 게임 — 온라인 당구</a>
-                — 3쿠션, 4구(사구), 포켓볼을 브라우저에서 무료로 즐기세요. 설치나 회원가입 없이 바로 플레이할 수
-                있습니다.
-                <a href="https://blog.naver.com/jasuil/224416229214">네이버 블로그</a>,
+                <a href="../korean.html" lang="ko"
+                  >무료 당구 게임 — 온라인 당구</a
+                >
+                — 3쿠션, 4구(사구), 포켓볼을 브라우저에서 무료로 즐기세요.
+                설치나 회원가입 없이 바로 플레이할 수 있습니다.
+                <a href="https://blog.naver.com/jasuil/224416229214"
+                  >네이버 블로그</a
+                >,
                 <a href="https://news11213.tistory.com/1">티스토리 블로그</a>.
               </li>
               <li>
-                <a href="../japanese.html" lang="ja">無料ビリヤードゲーム・オンラインビリヤード</a>
-                — ブラウザで無料のビリヤードゲームをプレイ。3クッション（スリークッション）や
+                <a href="../japanese.html" lang="ja"
+                  >無料ビリヤードゲーム・オンラインビリヤード</a
+                >
+                —
+                ブラウザで無料のビリヤードゲームをプレイ。3クッション（スリークッション）や
                 9ボールなどを、ダウンロード・会員登録なしで楽しめます。
-                <a href="https://ameblo.jp/tailuge/entry-12981511558.html" lang="ja">日本でのビリヤードの思い出</a>
+                <a
+                  href="https://ameblo.jp/tailuge/entry-12981511558.html"
+                  lang="ja"
+                  >日本でのビリヤードの思い出</a
+                >
                 もご覧ください。
               </li>
-              <li><a href="../chinese.html" lang="zh">免費線上斯諾克</a> — 免安裝、免註冊，手機也能玩。</li>
+              <li>
+                <a href="../chinese.html" lang="zh">免費線上斯諾克</a> —
+                免安裝、免註冊，手機也能玩。
+              </li>
               <li>
                 <a href="../turkish.html" lang="tr">Ücretsiz online bilardo</a>
                 — 3 bant karambol, gerçekçi fizik, kayıt gerekmez.
               </li>
               <li>
-                <a href="../german.html" lang="de">Kostenloses 3-Band-Billard</a>
+                <a href="../german.html" lang="de"
+                  >Kostenloses 3-Band-Billard</a
+                >
                 — ohne Download und Anmeldung im Browser.
               </li>
               <li>
-                <a href="../spanish.html" lang="es">Billar a tres bandas gratis</a>
+                <a href="../spanish.html" lang="es"
+                  >Billar a tres bandas gratis</a
+                >
                 — sin descargas ni registro, también en el móvil.
               </li>
               <li>
@@ -2312,7 +2519,8 @@
                 — gratis carambole in je browser.
               </li>
               <li>
-                <a href="../vietnamese.html" lang="vi">Game bi-a 3 băng</a> — miễn phí, không cần cài đặt hay đăng ký.
+                <a href="../vietnamese.html" lang="vi">Game bi-a 3 băng</a> —
+                miễn phí, không cần cài đặt hay đăng ký.
               </li>
             </ul>
           </section>
@@ -2324,29 +2532,48 @@
             <h2>Mentions</h2>
             <p>
               <a href="https://pbc-molbergen.de/Simulator.html">Molbergen</a>,
-              <a href="https://www.bored.com/link/tailuge-github-io-billiards/">Bored</a>,
-              <a href="https://forums.azbilliards.com/threads/open-source-three-cushion-simulator.587516/"
+              <a href="https://www.bored.com/link/tailuge-github-io-billiards/"
+                >Bored</a
+              >,
+              <a
+                href="https://forums.azbilliards.com/threads/open-source-three-cushion-simulator.587516/"
                 >AZBilliards</a
               >, <a href="https://tailuge.itch.io/">itch.io</a>,
               <a
                 href="https://www.thesnookerforum.co.uk/board/forum/other-cuesports/billiards/1045334-3-cushion-billiards"
                 >SnookerForum</a
-              >, <a href="https://gamejolt.com/games/billiards/1083832">GameJolt</a>,
-              <a href="https://billard-aktuell.de/forum/viewtopic.php?t=59609">Billard-aktuell</a>,
-              <a href="https://blog.naver.com/jasuil/224416229214">Naver</a>,
+              >,
+              <a href="https://gamejolt.com/games/billiards/1083832">GameJolt</a
+              >,
+              <a href="https://billard-aktuell.de/forum/viewtopic.php?t=59609"
+                >Billard-aktuell</a
+              >, <a href="https://blog.naver.com/jasuil/224416229214">Naver</a>,
               <a href="https://news11213.tistory.com/1">Tistory</a>,
-              <a href="https://ameblo.jp/tailuge/entry-12981511558.html">Ameblo</a>,
-              <a href="https://www.reddit.com/r/billiards/comments/1upm8vu/speedrun/">r/billiards</a>,
-              <a href="https://github.com/fmhy/FMHY/wiki/Gaming">FMHY</a>,
+              <a href="https://ameblo.jp/tailuge/entry-12981511558.html"
+                >Ameblo</a
+              >,
+              <a
+                href="https://www.reddit.com/r/billiards/comments/1upm8vu/speedrun/"
+                >r/billiards</a
+              >, <a href="https://github.com/fmhy/FMHY/wiki/Gaming">FMHY</a>,
               <a href="https://www.appimagehub.com/p/2365428/">AppImageHub</a>,
-              <a href="https://webgames.me/play/billards-by-tailuge">WebGames</a>,
+              <a href="https://webgames.me/play/billards-by-tailuge">WebGames</a
+              >,
               <a href="https://iogame.io/games/billards-by-tailuge">IOGame</a>,
-              <a href="https://reporank.net/en/repo/tailuge-billiards.html#repo-feedback">RepoRank</a>,
+              <a
+                href="https://reporank.net/en/repo/tailuge-billiards.html#repo-feedback"
+                >RepoRank</a
+              >,
               <a href="https://indexpage.org/search?q=billiards">IndexPage</a>,
-              <a href="https://slowden.com/games/tailuge-billiards/">Slowden</a>,
-              <a href="https://foundplay.io/games/billiards?utm_source=creator">Foundplay</a>,
-              <a href="https://playpixelsprout.com/games/billiards.html">Pixelsprout</a>,
-              <a href="https://4388.fun/g/631">4388</a>, <a href="https://4388.fun/g/2294">Idol</a>,
+              <a href="https://slowden.com/games/tailuge-billiards/">Slowden</a
+              >,
+              <a href="https://foundplay.io/games/billiards?utm_source=creator"
+                >Foundplay</a
+              >,
+              <a href="https://playpixelsprout.com/games/billiards.html"
+                >Pixelsprout</a
+              >, <a href="https://4388.fun/g/631">4388</a>,
+              <a href="https://4388.fun/g/2294">Idol</a>,
               <a href="https://4388.fun/g/2295">Tokyo</a>,
               <a href="https://popshof.com/practice">Popshof</a>
             </p>
@@ -2360,7 +2587,7 @@
       // — rather than a script array, so a crawler that runs no script still
       // reads every name, address, opening time and story. The map, the side
       // list and the story panel are all built from that markup.
-      const clubElements = document.querySelectorAll('#clubs .club')
+      const clubElements = document.querySelectorAll("#clubs .club")
 
       // One field of a hall's directory entry, found by its data-field hook; an
       // empty string when the club has no such field.
@@ -2368,12 +2595,12 @@
         const node = club.querySelector('[data-field="' + name + '"]')
         // Runs of whitespace collapse to one space on read: the markup wraps
         // long fields across lines.
-        return node ? node.textContent.replace(/\s+/g, ' ').trim() : ''
+        return node ? node.textContent.replace(/\s+/g, " ").trim() : ""
       }
 
       const halls = Array.from(clubElements, function (club) {
-        const site = club.querySelector('.club-meta a[href]')
-        const story = club.querySelector('.club-story')
+        const site = club.querySelector(".club-meta a[href]")
+        const story = club.querySelector(".club-story")
         return {
           id: club.dataset.id,
           raceTo: Number(club.dataset.raceTo),
@@ -2382,15 +2609,15 @@
           // `emoji` rides along as custom.emoji for the game's wall plaque and
           // `tableSize` as a real game option, so neither is rendered in the
           // club's row or details — they live only in the launch URL.
-          emoji: club.dataset.emoji || '',
-          tableSize: club.dataset.tableSize || '',
+          emoji: club.dataset.emoji || "",
+          tableSize: club.dataset.tableSize || "",
           lat: Number(club.dataset.lat),
           lng: Number(club.dataset.lng),
-          name: hallField(club, 'name'),
-          japaneseName: hallField(club, 'japaneseName'),
-          district: hallField(club, 'district'),
-          address: hallField(club, 'address'),
-          website: site ? site.getAttribute('href') : '',
+          name: hallField(club, "name"),
+          japaneseName: hallField(club, "japaneseName"),
+          district: hallField(club, "district"),
+          address: hallField(club, "address"),
+          website: site ? site.getAttribute("href") : "",
           // Local, trusted data that may carry a link, so the story is read —
           // and later rendered into the panel — as HTML rather than text. The
           // pretty-printer's line breaks around the prose and its link go, so
@@ -2398,7 +2625,9 @@
           // why the Japanese stories are written on one unwrapped line each: a
           // wrap inside a sentence would come back as a space the text never
           // had.
-          story: story ? story.innerHTML.replace(/\s*\n\s*/g, ' ').replace(/ {2,}/g, ' ') : '',
+          story: story
+            ? story.innerHTML.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ")
+            : "",
         }
       })
 
@@ -2476,36 +2705,36 @@
       // The line's stations in route order: [English name, Japanese name, lat,
       // lng], read from the relation's stop nodes.
       const yamanoteStations = [
-        ['Shinagawa', '品川', 35.62865, 139.73851],
-        ['Osaki', '大崎', 35.61947, 139.72866],
-        ['Gotanda', '五反田', 35.62622, 139.72356],
-        ['Meguro', '目黒', 35.63406, 139.71567],
-        ['Ebisu', '恵比寿', 35.6464, 139.7101],
-        ['Shibuya', '渋谷', 35.65802, 139.70159],
-        ['Harajuku', '原宿', 35.67022, 139.70237],
-        ['Yoyogi', '代々木', 35.68394, 139.70199],
-        ['Shinjuku', '新宿', 35.68896, 139.70029],
-        ['Shin-Ōkubo', '新大久保', 35.7013, 139.70019],
-        ['Takadanobaba', '高田馬場', 35.7127, 139.70359],
-        ['Mejiro', '目白', 35.72121, 139.70641],
-        ['Ikebukuro', '池袋', 35.73026, 139.71095],
-        ['Otsuka', '大塚', 35.73173, 139.72861],
-        ['Sugamo', '巣鴨', 35.73346, 139.7394],
-        ['Komagome', '駒込', 35.73662, 139.74722],
-        ['Tabata', '田端', 35.73738, 139.76172],
-        ['Nishi-Nippori', '西日暮里', 35.73222, 139.7667],
-        ['Nippori', '日暮里', 35.72799, 139.77043],
-        ['Uguisudani', '鶯谷', 35.72171, 139.77793],
-        ['Ueno', '上野', 35.71358, 139.77614],
-        ['Okachimachi', '御徒町', 35.70695, 139.77465],
-        ['Akihabara', '秋葉原', 35.69836, 139.77306],
-        ['Kanda', '神田', 35.69177, 139.77101],
-        ['Tokyo', '東京', 35.68124, 139.76661],
-        ['Yurakucho', '有楽町', 35.67494, 139.76306],
-        ['Shimbashi', '新橋', 35.66616, 139.75814],
-        ['Hamamatsucho', '浜松町', 35.65511, 139.75708],
-        ['Tamachi', '田町', 35.64572, 139.7477],
-        ['Takanawa Gateway', '高輪ゲートウェイ', 35.63541, 139.74064],
+        ["Shinagawa", "品川", 35.62865, 139.73851],
+        ["Osaki", "大崎", 35.61947, 139.72866],
+        ["Gotanda", "五反田", 35.62622, 139.72356],
+        ["Meguro", "目黒", 35.63406, 139.71567],
+        ["Ebisu", "恵比寿", 35.6464, 139.7101],
+        ["Shibuya", "渋谷", 35.65802, 139.70159],
+        ["Harajuku", "原宿", 35.67022, 139.70237],
+        ["Yoyogi", "代々木", 35.68394, 139.70199],
+        ["Shinjuku", "新宿", 35.68896, 139.70029],
+        ["Shin-Ōkubo", "新大久保", 35.7013, 139.70019],
+        ["Takadanobaba", "高田馬場", 35.7127, 139.70359],
+        ["Mejiro", "目白", 35.72121, 139.70641],
+        ["Ikebukuro", "池袋", 35.73026, 139.71095],
+        ["Otsuka", "大塚", 35.73173, 139.72861],
+        ["Sugamo", "巣鴨", 35.73346, 139.7394],
+        ["Komagome", "駒込", 35.73662, 139.74722],
+        ["Tabata", "田端", 35.73738, 139.76172],
+        ["Nishi-Nippori", "西日暮里", 35.73222, 139.7667],
+        ["Nippori", "日暮里", 35.72799, 139.77043],
+        ["Uguisudani", "鶯谷", 35.72171, 139.77793],
+        ["Ueno", "上野", 35.71358, 139.77614],
+        ["Okachimachi", "御徒町", 35.70695, 139.77465],
+        ["Akihabara", "秋葉原", 35.69836, 139.77306],
+        ["Kanda", "神田", 35.69177, 139.77101],
+        ["Tokyo", "東京", 35.68124, 139.76661],
+        ["Yurakucho", "有楽町", 35.67494, 139.76306],
+        ["Shimbashi", "新橋", 35.66616, 139.75814],
+        ["Hamamatsucho", "浜松町", 35.65511, 139.75708],
+        ["Tamachi", "田町", 35.64572, 139.7477],
+        ["Takanawa Gateway", "高輪ゲートウェイ", 35.63541, 139.74064],
       ]
 
       // Markers are HTML divIcons (see .hall-dot) so the star keeps a constant
@@ -2514,7 +2743,7 @@
       // the star itself stays a little smaller inside it and grows from 26px to
       // 30px when chosen, with the anchor kept centred.
       const dotIcon = L.divIcon({
-        className: 'hall-dot',
+        className: "hall-dot",
         iconSize: [32, 32],
         iconAnchor: [16, 16],
       })
@@ -2523,7 +2752,7 @@
       // return HTTP 403 ("Forbidden: raster tiles are available up to zoom 18").
       const maxTileZoom = 18
 
-      const map = L.map('map', {
+      const map = L.map("map", {
         maxZoom: maxTileZoom,
 
         // Wheel zoom in half steps: zoomDelta 0.5 moves the view by half a
@@ -2540,23 +2769,23 @@
         zoomControl: false,
       }).setView([35.6895, 139.6917], 12.5)
 
-      L.control.zoom({ zoomInTitle: '拡大', zoomOutTitle: '縮小' }).addTo(map)
+      L.control.zoom({ zoomInTitle: "拡大", zoomOutTitle: "縮小" }).addTo(map)
 
       // CARTO "Dark Matter" tiles, so the map matches the dark page. The
       // keyless dark_all URL only returns a watermark placeholder, hence the key.
       L.tileLayer(
-        'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_4e2d_1_2f1763bbc5441acd7eb62607',
+        "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_4e2d_1_2f1763bbc5441acd7eb62607",
         {
           maxZoom: maxTileZoom,
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        },
+        }
       ).addTo(map)
 
       // The line draws in Leaflet's overlay pane, below the marker pane the
       // dots live in, so the halls stay on top and keep their clicks.
       L.polyline(yamanoteLine, {
-        color: '#9acd32',
+        color: "#9acd32",
         opacity: 0.6,
         weight: 3,
       }).addTo(map)
@@ -2565,8 +2794,8 @@
       // which takes height off this container. Leaflet only re-measures its
       // container on a window resize, so re-measure here too and the map
       // redraws to the size the fold leaves it.
-      const clubs = document.getElementById('clubs')
-      clubs.addEventListener('toggle', function () {
+      const clubs = document.getElementById("clubs")
+      clubs.addEventListener("toggle", function () {
         map.invalidateSize()
       })
 
@@ -2574,14 +2803,14 @@
       // directory, so opening the dropdown is what puts them in the page's flow;
       // the section is then scrolled to and focused (it carries tabindex="-1"),
       // so a keyboard visitor picks up where the page just moved them.
-      const instructions = document.getElementById('instructions')
-      document.getElementById('help').addEventListener('click', function () {
+      const instructions = document.getElementById("instructions")
+      document.getElementById("help").addEventListener("click", function () {
         clubs.open = true
         // A visitor who asked for less motion gets the jump without the glide.
-        const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
         instructions.scrollIntoView({
-          block: 'start',
-          behavior: motion.matches ? 'auto' : 'smooth',
+          block: "start",
+          behavior: motion.matches ? "auto" : "smooth",
         })
         instructions.focus({ preventScroll: true })
       })
@@ -2590,7 +2819,7 @@
       // scales an SVG renderer during the zoom animation, so a circleMarker
       // would balloon on the way to max zoom. One icon serves all 30 markers.
       const stationDot = L.divIcon({
-        className: 'station-dot',
+        className: "station-dot",
         iconSize: [9, 9],
         iconAnchor: [4.5, 4.5],
       })
@@ -2613,25 +2842,25 @@
           .addTo(map)
           .bindTooltip(station[0], {
             permanent: true,
-            direction: 'right',
+            direction: "right",
             offset: [6, 0],
-            className: 'station-label',
+            className: "station-label",
           })
       })
 
-      const list = document.getElementById('list')
+      const list = document.getElementById("list")
       const markers = {}
 
       // The panel and its link live in the map container rather than in a
       // Leaflet pane, so the panes can animate underneath without moving them.
-      const storyPanel = document.getElementById('story')
-      const storyTitle = document.getElementById('story-title')
-      const storyText = document.getElementById('story-text')
-      const storyGoal = document.getElementById('story-goal')
-      const storyPlayName = document.getElementById('story-play-name')
-      const storyPlay = document.getElementById('story-play')
-      const storyLink = document.getElementById('story-link')
-      const storyPath = storyLink.querySelector('path')
+      const storyPanel = document.getElementById("story")
+      const storyTitle = document.getElementById("story-title")
+      const storyText = document.getElementById("story-text")
+      const storyGoal = document.getElementById("story-goal")
+      const storyPlayName = document.getElementById("story-play-name")
+      const storyPlay = document.getElementById("story-play")
+      const storyLink = document.getElementById("story-link")
+      const storyPath = storyLink.querySelector("path")
 
       // The panel is a child of the map container, so its pointer events reached
       // Leaflet's drag handler — and a drag turns text selection off for the
@@ -2656,7 +2885,10 @@
         if (!selectedHall) {
           return
         }
-        const point = map.latLngToContainerPoint([selectedHall.lat, selectedHall.lng])
+        const point = map.latLngToContainerPoint([
+          selectedHall.lat,
+          selectedHall.lng,
+        ])
         const box = map.getContainer().getBoundingClientRect()
         const panel = storyPanel.getBoundingClientRect()
         const x = panel.left - box.left + panel.width / 2
@@ -2665,8 +2897,8 @@
         const dy = y - point.y
 
         storyPath.setAttribute(
-          'd',
-          `M ${point.x} ${point.y} C ${point.x + dx * 0.5} ${point.y} ${x} ${y - dy * 0.5} ${x} ${y}`,
+          "d",
+          `M ${point.x} ${point.y} C ${point.x + dx * 0.5} ${point.y} ${x} ${y - dy * 0.5} ${x} ${y}`
         )
       }
 
@@ -2674,7 +2906,7 @@
       // recomputed on every change of view. The end events matter too: the last
       // step of a flyTo is a CSS zoom animation, under which a fresh
       // latLngToContainerPoint would not match the dot on screen.
-      map.on('move zoom viewreset resize moveend zoomend', drawStoryLink)
+      map.on("move zoom viewreset resize moveend zoomend", drawStoryLink)
 
       // Where a hall's star should sit after the zoom: a third of the way in
       // from the map's left and top rather than under the panel's centre.
@@ -2689,20 +2921,23 @@
       function starViewPoint(hall) {
         const size = map.getSize()
         const point = map.project([hall.lat, hall.lng], maxTileZoom)
-        return map.unproject(point.add(L.point(size.x / 6, size.y / 6)), maxTileZoom)
+        return map.unproject(
+          point.add(L.point(size.x / 6, size.y / 6)),
+          maxTileZoom
+        )
       }
 
       function select(id, pan) {
-        list.querySelectorAll('li').forEach(function (item) {
-          item.classList.toggle('active', item.dataset.id === id)
+        list.querySelectorAll("li").forEach(function (item) {
+          item.classList.toggle("active", item.dataset.id === id)
         })
         Object.keys(markers).forEach(function (mid) {
-          markers[mid].getElement().classList.toggle('is-chosen', mid === id)
+          markers[mid].getElement().classList.toggle("is-chosen", mid === id)
         })
 
         const item = list.querySelector('li[data-id="' + id + '"]')
         if (item) {
-          item.scrollIntoView({ block: 'nearest' })
+          item.scrollIntoView({ block: "nearest" })
         }
 
         const hall = halls.find(function (h) {
@@ -2712,17 +2947,17 @@
         // Every club opens the panel: the title and the play button are always
         // useful, so a club without a story simply gets no prose between them.
         selectedHall = hall
-        map.getContainer().classList.add('has-selection')
+        map.getContainer().classList.add("has-selection")
         // The club names stay English (only the prose is Japanese), so the
         // heading they land in carries its own language.
         storyTitle.textContent = hall.name
-        storyTitle.lang = 'en'
+        storyTitle.lang = "en"
         // Stories are local, trusted data and may carry a link, so they are
         // rendered as HTML rather than text — empty for a club without one.
-        storyText.innerHTML = hall.story || ''
+        storyText.innerHTML = hall.story || ""
         // The hall's target, and the condition for its star: a solo game to this
         // many points, in one game (the 遊び方 section spells this out).
-        storyGoal.textContent = '目標 ' + hall.raceTo + '点'
+        storyGoal.textContent = "目標 " + hall.raceTo + "点"
         storyPlayName.textContent = hall.japaneseName
         // Launch a three-cushion race sized for this club. The club id rides
         // along so the game can hand it straight back (?club=) and the star
@@ -2734,7 +2969,7 @@
         // shows the Japan flag regardless of the player's locale, unless the
         // club carries its own data-emoji; a data-table-size, when present, is
         // sent as a real game option.
-        const plaqueEmoji = hall.emoji || '\u{1F1EF}\u{1F1F5}'
+        const plaqueEmoji = hall.emoji || "\u{1F1EF}\u{1F1F5}"
         if (window.mapGameUrl) {
           storyPlay.href = window.mapGameUrl({
             raceTo: hall.raceTo,
@@ -2748,14 +2983,16 @@
           // bare URL; the module will update the panel href when select() is
           // called again, or the user will navigate with the fallback.
           storyPlay.href =
-            '../index.html?ruletype=threecushion&raceTo=' +
+            "../index.html?ruletype=threecushion&raceTo=" +
             hall.raceTo +
-            (hall.tableSize ? '&tableSize=' + encodeURIComponent(hall.tableSize) : '') +
-            '&club=' +
+            (hall.tableSize
+              ? "&tableSize=" + encodeURIComponent(hall.tableSize)
+              : "") +
+            "&club=" +
             encodeURIComponent(hall.id) +
-            '&clubName=' +
+            "&clubName=" +
             encodeURIComponent(hall.japaneseName) +
-            '&custom.emoji=' +
+            "&custom.emoji=" +
             encodeURIComponent(plaqueEmoji)
         }
         drawStoryLink()
@@ -2768,27 +3005,29 @@
       // A cleared club comes back from the game as ?club=<id>&won=1 on this
       // page's URL. The ids are persisted so every completed club keeps its
       // filled star on later visits.
-      const STORAGE_KEY = 'map:visited'
+      const STORAGE_KEY = "map:visited"
       const query = new URLSearchParams(window.location.search)
       const visited = new Set()
       try {
-        JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').forEach(function (id) {
-          visited.add(id)
-        })
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach(
+          function (id) {
+            visited.add(id)
+          }
+        )
       } catch (e) {
-        console.log('map: could not read visited clubs', e)
+        console.log("map: could not read visited clubs", e)
       }
-      if (query.get('won') === '1' && query.get('club')) {
-        visited.add(query.get('club'))
+      if (query.get("won") === "1" && query.get("club")) {
+        visited.add(query.get("club"))
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(visited)))
         } catch (e) {
-          console.log('map: could not save visited clubs', e)
+          console.log("map: could not save visited clubs", e)
         }
       }
 
       halls.forEach(function (hall) {
-        const item = document.createElement('li')
+        const item = document.createElement("li")
         item.dataset.id = hall.id
         item.innerHTML = `
           <span class="hall">
@@ -2816,14 +3055,14 @@
             </dd>
           </dl>
         `
-        item.addEventListener('click', function () {
+        item.addEventListener("click", function () {
           select(hall.id, true)
         })
         // The hollow/filled star pair is the progress hook: both the side-list
         // row and the map marker fill once the club's challenge is completed.
         // `visited` holds every club id recorded in localStorage above.
         hall.visited = visited.has(hall.id)
-        item.classList.toggle('is-visited', Boolean(hall.visited))
+        item.classList.toggle("is-visited", Boolean(hall.visited))
         list.appendChild(item)
 
         // The star outranks the whole Yamanote layer. The drawn line is a pane
@@ -2839,16 +3078,16 @@
           .addTo(map)
           .bindTooltip(`<span lang="ja">${hall.japaneseName}</span>`, {
             permanent: true,
-            direction: 'auto',
+            direction: "auto",
             offset: [10, 0],
-            className: 'hall-label',
+            className: "hall-label",
             // Leaflet gives tooltips pointer-events:none; interactive opts the
             // label back in as a click target (Leaflet's own CSS supplies the
             // pointer cursor). Station labels stay inert — context, not links.
             interactive: true,
           })
         // Clicking the dot zooms to it, same as clicking its row in the panel.
-        marker.addEventListener('click', function () {
+        marker.addEventListener("click", function () {
           select(hall.id, true)
         })
         // The permanent name label is part of the hall's click target too: it
@@ -2857,7 +3096,7 @@
         // is already on the map, hence the optional call.
         const label = marker.getTooltip()?.getElement?.()
         if (label) {
-          label.addEventListener('click', function () {
+          label.addEventListener("click", function () {
             select(hall.id, true)
           })
         }
@@ -2868,9 +3107,9 @@
           // Leaflet gives an interactive marker role="button", but no name, so
           // name it with the club it selects. The club names are English on a
           // Japanese page, so the element is tagged lang="en" for the reader.
-          star.setAttribute('aria-label', hall.name)
-          star.lang = 'en'
-          star.classList.toggle('is-visited', Boolean(hall.visited))
+          star.setAttribute("aria-label", hall.name)
+          star.lang = "en"
+          star.classList.toggle("is-visited", Boolean(hall.visited))
         }
         markers[hall.id] = marker
       })
@@ -2888,7 +3127,7 @@
 
       // Hand focus back to the club the game was started from, so its panel and
       // (on a win) its freshly filled star are on screen immediately.
-      const returnClub = query.get('club')
+      const returnClub = query.get("club")
       if (
         returnClub &&
         halls.some(function (h) {
