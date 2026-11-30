@@ -3224,7 +3224,7 @@ __metadata:
     eslint-plugin-html: "npm:8.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     fflate: "npm:^0.8.3"
-    html-validate: "npm:11.23.0"
+    html-validate: "npm:11.24.0"
     http-server: "npm:^14.1.1"
     interactjs: "npm:1.10.29"
     jest: "npm:30.5.2"
@@ -4868,9 +4868,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-validate@npm:11.23.0":
-  version: 11.23.0
-  resolution: "html-validate@npm:11.23.0"
+"html-validate@npm:11.24.0":
+  version: 11.24.0
+  resolution: "html-validate@npm:11.24.0"
   dependencies:
     "@html-validate/stylish": "npm:^6.0.0"
     "@sidvind/better-ajv-errors": "npm:7.0.0"
@@ -4897,7 +4897,7 @@ __metadata:
       optional: true
   bin:
     html-validate: bin/html-validate.mjs
-  checksum: 10c0/bd91faf8e4ecb231bcff85c0e029af8226e9c23e0d2979c442586cb155c71bfba7ae600fe6c5f8e255182a22007951d3b347ad4c8203999d9808ce854f6f256f
+  checksum: 10c0/0f99ce043ba62ae2b9dd9c21bb0d2cea1a5c145d3c5f182bfe1636df2b5fc3c8cfa5d6bca22ad1e07d68c7f4cf8874b45b7068b5321c9db5a2912f92094c0d6e
   languageName: node
   linkType: hard
 
