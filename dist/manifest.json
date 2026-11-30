@@ -26,10 +26,6 @@
   "display": "standalone",
   "scope": "./",
   "theme_color": "#1a1a1a",
-  "categories": [
-    "games",
-    "sports",
-    "entertainment"
-  ],
+  "categories": ["games", "sports", "entertainment"],
   "description": "Free multiplayer lobby for Billiards. Find matches, challenge players, and play realistic pool online."
 }

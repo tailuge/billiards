@@ -12,21 +12,16 @@
     <link rel="canonical" href="https://billiards.tailuge.workers.dev/arena" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Exo:wght@200;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@200;600&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../assets/threecushion.png" />
     <script>
       try {
         const params = new URLSearchParams(window.location.search)
-        const theme =
-          params.get("theme") || localStorage.getItem("theme") || "dark"
-        document.documentElement.setAttribute("theme", theme)
-        document.documentElement.style.colorScheme =
-          document.documentElement.getAttribute("theme")
+        const theme = params.get('theme') || localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('theme', theme)
+        document.documentElement.style.colorScheme = document.documentElement.getAttribute('theme')
       } catch (_e) {
-        document.documentElement.setAttribute("theme", "dark")
+        document.documentElement.setAttribute('theme', 'dark')
       }
     </script>
     <style>
@@ -38,8 +33,8 @@
         color: #212121;
       }
 
-      html[theme="dark"],
-      html[theme="dark"] body {
+      html[theme='dark'],
+      html[theme='dark'] body {
         background: #1a1a1a;
         color: #e0e0e0;
       }
@@ -68,7 +63,7 @@
         text-decoration: underline;
       }
 
-      html[theme="dark"] .site-links a {
+      html[theme='dark'] .site-links a {
         color: #6ba3f5;
       }
 
@@ -79,7 +74,7 @@
         opacity: 0.85;
       }
 
-      html[theme="dark"] .site-links-more summary {
+      html[theme='dark'] .site-links-more summary {
         color: #aaa;
       }
 
@@ -89,11 +84,11 @@
 
       /* Keep an affordance once the default triangle is removed */
       .site-links-more summary::after {
-        content: " ▾";
+        content: ' ▾';
       }
 
       .site-links-more[open] summary::after {
-        content: " ▴";
+        content: ' ▴';
       }
 
       .site-links-more {
@@ -121,7 +116,7 @@
         break-after: avoid;
       }
 
-      html[theme="dark"] .site-links-panel h2 {
+      html[theme='dark'] .site-links-panel h2 {
         color: #999;
       }
 
@@ -154,21 +149,15 @@
           <h2>Play</h2>
           <ul>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?practice=true"
-                >Nine ball</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/?practice=true">Nine ball</a>
               make a break and share replay link with friends
             </li>
             <li>
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;lod=4"
+              <a href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;lod=4"
                 >Three cushion billiards</a
               >
-              the ultimate test of physics and player (average on both counts).
-              You need the
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;practice=true"
-                >beginner mode</a
+              the ultimate test of physics and player (average on both counts). You need the
+              <a href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;practice=true">beginner mode</a
               >. Try the
               <a
                 href="https://velikodimov.github.io/billiards/dist/index.html?ruletype=threecushion&amp;practice&amp;drill"
@@ -177,87 +166,54 @@
               to drill specific shots.
             </li>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?ruletype=sagu"
-                >Sagu</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/?ruletype=sagu">Sagu</a>
               Korean four-ball carom game. Try
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=sagu&amp;tableSize=5"
-                >sagu on a 5ft table</a
-              >.
+              <a href="https://billiards.tailuge.workers.dev/?ruletype=sagu&amp;tableSize=5">sagu on a 5ft table</a>.
             </li>
             <li>
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=snooker&amp;lod=4&amp;tableSize=12"
-                >Snooker</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/?ruletype=snooker&amp;lod=4&amp;tableSize=12">Snooker</a>
               we await the first 147 submission to the leaderboard.
             </li>
             <li>
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=eightball&amp;lod=4"
-                >8-Ball</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/?ruletype=eightball&amp;lod=4">8-Ball</a>
               try it in Hi-Res mode!
             </li>
             <li>
               Play vs the
-              <a href="https://billiards.tailuge.workers.dev/?bot=ClawBreak"
-                >Claw</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/?bot=ClawBreak">Claw</a>
               and
-              <a href="https://billiards.tailuge.workers.dev/?bot=TheFarJaw"
-                >TheFarJaw</a
-              >.
+              <a href="https://billiards.tailuge.workers.dev/?bot=TheFarJaw">TheFarJaw</a>.
             </li>
             <li>
               Try
-              <a href="https://billiards.tailuge.workers.dev/lobby.html"
-                >Multiplayer online</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/lobby.html">Multiplayer online</a>
               pool lobby.
             </li>
             <li>
               Try to get on the leaderboard of highest
-              <a href="https://scoreboard-tailuge.vercel.app/leaderboard"
-                >breaks</a
-              >
+              <a href="https://scoreboard-tailuge.vercel.app/leaderboard">breaks</a>
               hosted on Vercel.
             </li>
             <li>
               Inspect physics and tweak constants using
-              <a
-                href="https://tailuge.github.io/billiards/dist/diagrams/diagrams.html"
-                >diagrams</a
-              >.
+              <a href="https://tailuge.github.io/billiards/dist/diagrams/diagrams.html">diagrams</a>.
             </li>
             <li>
               Set up trick shots and
-              <a href="https://billiards.tailuge.workers.dev/practice.html"
-                >practice</a
-              >.
+              <a href="https://billiards.tailuge.workers.dev/practice.html">practice</a>.
             </li>
             <li>
               Tune three cushion
-              <a
-                href="https://tailuge.github.io/billiards/dist/diagrams/three.html"
-                >physics</a
-              >
+              <a href="https://tailuge.github.io/billiards/dist/diagrams/three.html">physics</a>
               and
-              <a href="https://tailuge.github.io/billiards/dist/fit/viewer.html"
-                >optimise</a
-              >
+              <a href="https://tailuge.github.io/billiards/dist/fit/viewer.html">optimise</a>
               parameters.
             </li>
             <li>
               Parallel
-              <a href="https://tailuge.github.io/billiards/dist/fit/common.html"
-                >parameter</a
-              >
+              <a href="https://tailuge.github.io/billiards/dist/fit/common.html">parameter</a>
               tuning using
-              <a href="https://tailuge.github.io/billiards/dist/ww.html"
-                >Web Workers</a
-              >.
+              <a href="https://tailuge.github.io/billiards/dist/ww.html">Web Workers</a>.
             </li>
             <li>
               Three cushion trainer and
@@ -271,10 +227,7 @@
             </li>
             <li>
               Another great fork for
-              <a
-                href="https://gameland.altervista.org/italian_billiards/lobby.html"
-                >Italian 5 pin</a
-              >.
+              <a href="https://gameland.altervista.org/italian_billiards/lobby.html">Italian 5 pin</a>.
             </li>
             <li>
               Generate SVG and PNG
@@ -286,10 +239,7 @@
             </li>
             <li>
               Race again the clock to clear the table in a
-              <a
-                href="https://billiards.tailuge.workers.dev/speedrun/index.html"
-                >speedrun</a
-              >.
+              <a href="https://billiards.tailuge.workers.dev/speedrun/index.html">speedrun</a>.
             </li>
             <li>
               Customise your
@@ -300,17 +250,12 @@
             </li>
             <li>
               Sit a hand curated
-              <a href="https://billiards.tailuge.workers.dev/exam/index.html"
-                >exam</a
-              >
+              <a href="https://billiards.tailuge.workers.dev/exam/index.html">exam</a>
               to assess your level of play.
             </li>
             <li>
-              Invite friends and play to win as many games as you can in 30 mins
-              in
-              <a href="https://billiards.tailuge.workers.dev/arena.html"
-                >hourly arenas</a
-              >
+              Invite friends and play to win as many games as you can in 30 mins in
+              <a href="https://billiards.tailuge.workers.dev/arena.html">hourly arenas</a>
               (<a href="https://lichess.org/">lichess.org</a> style)
             </li>
           </ul>
@@ -321,34 +266,18 @@
             <li>Record and playback breaks.</li>
             <li>Two player online mode with nchan nginx server.</li>
             <li>Nine ball, snooker, three cushion and Sagu billiards rules.</li>
-            <li>
-              Presentation using WebGL in any modern browser on mobile, linux,
-              mac or windows.
-            </li>
-            <li>
-              Deploys to GitHub Pages, Vercel and Render with GitHub Actions.
-            </li>
-            <li>
-              Runs on and was developed mostly on a potato e.g. Raspberry Pi 4.
-            </li>
+            <li>Presentation using WebGL in any modern browser on mobile, linux, mac or windows.</li>
+            <li>Deploys to GitHub Pages, Vercel and Render with GitHub Actions.</li>
+            <li>Runs on and was developed mostly on a potato e.g. Raspberry Pi 4.</li>
           </ul>
 
           <h2>Elsewhere</h2>
           <p class="site-links-links">
-            <a
-              href="https://forums.azbilliards.com/threads/open-source-three-cushion-simulator.587516/"
-              >AZBilliards</a
-            >
+            <a href="https://forums.azbilliards.com/threads/open-source-three-cushion-simulator.587516/">AZBilliards</a>
             ·
-            <a
-              href="https://forums.azbilliards.com/threads/three-cushion-exam.588249/"
-              >AZBilliards</a
-            >
+            <a href="https://forums.azbilliards.com/threads/three-cushion-exam.588249/">AZBilliards</a>
             ·
-            <a
-              href="https://forums.azbilliards.com/threads/speedrun-open-source.588290/"
-              >AZBilliards</a
-            >
+            <a href="https://forums.azbilliards.com/threads/speedrun-open-source.588290/">AZBilliards</a>
             ·
             <a href="https://tailuge.itch.io/">itch.io</a>
             ·
@@ -359,45 +288,27 @@
             ·
             <a href="https://gamejolt.com/games/billiards/1083832">GameJolt</a>
             ·
-            <a
-              href="https://www.reddit.com/r/billiards/comments/1upm8vu/speedrun/"
-              >Reddit</a
-            >
+            <a href="https://www.reddit.com/r/billiards/comments/1upm8vu/speedrun/">Reddit</a>
             ·
-            <a href="https://billard-aktuell.de/forum/viewtopic.php?t=59609"
-              >billard-aktuell</a
-            >
+            <a href="https://billard-aktuell.de/forum/viewtopic.php?t=59609">billard-aktuell</a>
             ·
             <a href="https://blog.naver.com/jasuil/224416229214">Naver</a>
             ·
-            <a
-              href="https://forums.azbilliards.com/threads/open-source-snooker-simulator.589056/"
-              >AZBilliards</a
-            >
+            <a href="https://forums.azbilliards.com/threads/open-source-snooker-simulator.589056/">AZBilliards</a>
             ·
-            <a href="https://billard-aktuell.de/forum/viewtopic.php?t=59628"
-              >billard-aktuell</a
-            >
+            <a href="https://billard-aktuell.de/forum/viewtopic.php?t=59628">billard-aktuell</a>
             ·
-            <a
-              href="https://www.reddit.com/r/snooker/comments/1vgyywz/open_source_simulator/"
-              >Reddit</a
-            >
+            <a href="https://www.reddit.com/r/snooker/comments/1vgyywz/open_source_simulator/">Reddit</a>
             ·
             <a href="https://github.com/fmhy/FMHY/wiki/Gaming">FMHY</a>
             ·
             <a href="https://www.appimagehub.com/p/2365428/">AppImageHub</a>
             ·
-            <a href="https://github.com/tailuge/tbilliards/releases/latest"
-              >GitHub</a
-            >
+            <a href="https://github.com/tailuge/tbilliards/releases/latest">GitHub</a>
             ·
-            <a href="https://apkpure.com/billiards/dev.tailuge.billiards"
-              >APKPure</a
-            >
+            <a href="https://apkpure.com/billiards/dev.tailuge.billiards">APKPure</a>
             ·
-            <a
-              href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tailuge/wbilliards"
+            <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tailuge/wbilliards"
               >Obtainium</a
             >
           </p>
