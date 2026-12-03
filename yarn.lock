@@ -3304,7 +3304,7 @@ __metadata:
     eslint-plugin-html: "npm:8.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     fflate: "npm:^0.8.3"
-    html-validate: "npm:11.24.0"
+    html-validate: "npm:11.25.0"
     http-server: "npm:^14.1.1"
     interactjs: "npm:1.10.29"
     jest: "npm:30.5.2"
@@ -3312,7 +3312,7 @@ __metadata:
     jsoncrush: "npm:^1.1.8"
     postcss: "npm:8.5.34"
     postcss-html: "npm:2.0.1"
-    prettier: "npm:3.10.1"
+    prettier: "npm:3.10.2"
     stylelint: "npm:18.2.0"
     stylelint-config-standard: "npm:41.1.0"
     swc-loader: "npm:0.2.7"
@@ -4955,9 +4955,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-validate@npm:11.24.0":
-  version: 11.24.0
-  resolution: "html-validate@npm:11.24.0"
+"html-validate@npm:11.25.0":
+  version: 11.25.0
+  resolution: "html-validate@npm:11.25.0"
   dependencies:
     "@html-validate/stylish": "npm:^6.0.0"
     "@sidvind/better-ajv-errors": "npm:7.0.0"
@@ -4984,7 +4984,7 @@ __metadata:
       optional: true
   bin:
     html-validate: bin/html-validate.mjs
-  checksum: 10c0/0f99ce043ba62ae2b9dd9c21bb0d2cea1a5c145d3c5f182bfe1636df2b5fc3c8cfa5d6bca22ad1e07d68c7f4cf8874b45b7068b5321c9db5a2912f92094c0d6e
+  checksum: 10c0/a84131ddd1098d637aff54ce4ba8232d2add23637e83e537c712500efac5a4c30a9ec39ad8e3900fa61b7406be050e79df764e508eb16b63fb0fc1112d8eab22
   languageName: node
   linkType: hard
 
@@ -7130,12 +7130,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:3.10.1":
-  version: 3.10.1
-  resolution: "prettier@npm:3.10.1"
+"prettier@npm:3.10.2":
+  version: 3.10.2
+  resolution: "prettier@npm:3.10.2"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10c0/e8c03ea575a30e15afa75a3700e94609050502980d7c906374aea4cf623eef4dce0816100126207e675cc1ed54b7dfce60f02dbee8d61ec27dc69ce5df6c3723
+  checksum: 10c0/827f6f739cf44e9fda5ac2da2cb7da16687c236d92faefa6a4b7d655a6785b5f9d73b319567c4ef8c4626778a8b6a773f2324731b8f1391db83fdb808034b1dc
   languageName: node
   linkType: hard
 
