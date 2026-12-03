@@ -417,9 +417,16 @@
 
       /* The row an upload added this session, so the player can spot their own
          record in a list the server's cached feed has not caught up with. A soft
-         accent wash that stays on for as long as the row is marked as new. */
+         gold wash — the same gold that marks the top three ranks — that stays on
+         for as long as the row is marked as new. */
       .break-list li.is-new .break-row {
-        background: rgb(107 163 245 / 18%);
+        background: rgb(245 196 81 / 18%);
+      }
+
+      /* The new row keeps its hover feedback; a flat wash would otherwise win
+         over the shared .break-row:hover rule on specificity. */
+      .break-list li.is-new .break-row:hover {
+        background: rgb(245 196 81 / 28%);
       }
 
       /* The emoji column: the visible glyphs and the invisible run that sets its
