@@ -82,6 +82,7 @@
       if (!urlParams.has("ruletype")) {
         urlParams.set("ruletype", "nineball")
       }
+
       const unique = Math.floor(Math.random() * 0xffff).toString(16)
       urlParams.set("tableId", unique)
       const base = `index.html?${urlParams.toString()}`
