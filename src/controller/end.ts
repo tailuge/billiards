@@ -7,6 +7,7 @@ import { ResumeStore } from "../utils/resumestore"
 import { BreakEvent } from "../events/breakevent"
 import { Replay } from "./replay"
 import { isFirstShot } from "../utils/utils"
+import { HiScoreUploader } from "../utils/hiscore"
 
 async function submitResults(
   container: Container,
@@ -140,6 +141,19 @@ export class End extends Controller {
 
     const highBreaks = MatchResultHelper.getHighBreaks(this.container)
     this.container.notification?.updateHighBreaks(highBreaks)
+
+    const topBreak = highBreaks[0]
+    if (topBreak && this.result && !Session.isSpectator()) {
+      const session = Session.getInstance()
+      HiScoreUploader.upload({
+        playername: session.playername,
+        ruletype: this.container.rules.rulename,
+        score: topBreak.score,
+        url: topBreak.url,
+        speedrun: Session.isSpeedrunMode(),
+        hostname: globalThis.location?.hostname ?? "",
+      })
+    }
 
     postSpeedrunResult(this.container, this.result)
   }
