@@ -34,7 +34,9 @@ export class HiScoreUploader {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: hiscore.search.slice(1),
+      // The scoreboard appends this body straight to the replay base URL, so it
+      // must keep a leading '?' for the state to stay a query parameter.
+      body: hiscore.search,
       keepalive: true,
     }).catch((error) => console.error("Hi-score upload failed", error))
   }

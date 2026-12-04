@@ -43,7 +43,7 @@ describe("HiScoreUploader", () => {
       method: "POST",
       mode: "no-cors",
       keepalive: true,
-      body: "ruletype=snooker&state=f~abc&score=16&v=1",
+      body: "?ruletype=snooker&state=f~abc&score=16&v=1",
     })
     expect((init.headers as Record<string, string>)["Content-Type"]).toBe(
       "text/plain;charset=UTF-8"
