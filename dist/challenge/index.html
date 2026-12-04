@@ -1299,9 +1299,11 @@
   </head>
   <body>
     <!-- Declares the page as the food challenge, so lobby users see a 🍜 beside
-         this page's presence instead of the bare sagu ④. The `eat` suffix is
-         what getEmoji spots (../utils.js), the way the map uses `-map`/`-club`. -->
-    <app-topbar rule-type="eat"></app-topbar>
+         this page's presence instead of the bare sagu ④. The `eat` suffix on
+         `sagu-eat` is what getEmoji spots (../utils.js), the way the map uses
+         `-map`/`-club`; matching the game's rule also keeps the handoff from
+         looking like a rule change. -->
+    <app-topbar rule-type="sagu-eat"></app-topbar>
     <remote-inbox></remote-inbox>
 
     <header>
