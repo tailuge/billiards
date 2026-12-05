@@ -36,7 +36,7 @@
     "indexnow:test": "node test/indexnow.mjs --test"
   },
   "dependencies": {
-    "@tailuge/messaging": "1.51.0",
+    "@tailuge/messaging": "1.52.0",
     "fflate": "^0.8.3",
     "interactjs": "1.10.29",
     "jsoncrush": "^1.1.8",
@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.30",
     "@swc/jest": "0.2.39",
     "@testing-library/dom": "10.4.2",
     "@types/chai": "5.2.3",
