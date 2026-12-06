@@ -324,7 +324,6 @@ export class Cue {
     // is deepest in the way when it is furthest from the strike point. Hold
     // the lift once raised rather than dropping it as the ball rolls past.
     if (lifting) {
-      if (this.hitLift === 0) console.log("Raise")
       this.hitLift = Cue.maxHitLift
     }
   }
