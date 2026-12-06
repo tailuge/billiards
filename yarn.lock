@@ -1996,12 +1996,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tailuge/messaging@npm:1.52.0":
-  version: 1.52.0
-  resolution: "@tailuge/messaging@npm:1.52.0"
+"@tailuge/messaging@npm:1.53.0":
+  version: 1.53.0
+  resolution: "@tailuge/messaging@npm:1.53.0"
   dependencies:
     lit: "npm:^3.3.3"
-  checksum: 10c0/3e19dc5c7ee2e1e73315f344d8c65a09eadac9d01539014cc692c2cb83be19e24ccf8a14bda9dd86dd5c7cf99b5e99eb383667b54f78a1619e3448e394050cb7
+  checksum: 10c0/3ca1c2b2f7de7869d94f2413458cd5d4e87d993adb323e280cd610fc0948dcdb4ec507ecb764692bf25153db4ae16c167f8eccb3974a74cd89790051d4992cd5
   languageName: node
   linkType: hard
 
@@ -3211,7 +3211,7 @@ __metadata:
     "@eslint/js": "npm:10.0.1"
     "@swc/core": "npm:1.16.30"
     "@swc/jest": "npm:0.2.39"
-    "@tailuge/messaging": "npm:1.52.0"
+    "@tailuge/messaging": "npm:1.53.0"
     "@testing-library/dom": "npm:10.4.2"
     "@types/chai": "npm:5.2.3"
     "@types/jest": "npm:30.0.0"
@@ -3224,7 +3224,7 @@ __metadata:
     eslint-plugin-html: "npm:8.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     fflate: "npm:^0.8.3"
-    html-validate: "npm:11.25.0"
+    html-validate: "npm:11.26.0"
     http-server: "npm:^14.1.1"
     interactjs: "npm:1.10.29"
     jest: "npm:30.5.2"
@@ -4875,9 +4875,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-validate@npm:11.25.0":
-  version: 11.25.0
-  resolution: "html-validate@npm:11.25.0"
+"html-validate@npm:11.26.0":
+  version: 11.26.0
+  resolution: "html-validate@npm:11.26.0"
   dependencies:
     "@html-validate/stylish": "npm:^6.0.0"
     "@sidvind/better-ajv-errors": "npm:7.0.0"
@@ -4904,7 +4904,7 @@ __metadata:
       optional: true
   bin:
     html-validate: bin/html-validate.mjs
-  checksum: 10c0/a84131ddd1098d637aff54ce4ba8232d2add23637e83e537c712500efac5a4c30a9ec39ad8e3900fa61b7406be050e79df764e508eb16b63fb0fc1112d8eab22
+  checksum: 10c0/c4c2c0d0307e86f80a3915db3fe3e00fa2147be9888648b8ba6c92f7b562f1af1e51d1dedf4cebcfc40f53cd405810f0d63cc039fcc583c15327712d8e97b7c5
   languageName: node
   linkType: hard
 
