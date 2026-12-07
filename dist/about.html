@@ -532,7 +532,7 @@
     <a class="skip-link" href="#content">Skip to main content</a>
 
     <header class="site">
-      <a class="brand" href="index.html" aria-label="Billiards simulator home">
+      <a class="brand" href="./" aria-label="Billiards simulator home">
         <span class="brand-mark">🎱</span>
         <span>TAILUGE BILLIARDS</span>
       </a>
@@ -543,7 +543,7 @@
         <a href="#open-source">Open source</a>
         <a href="#research">Research</a>
         <a href="#more">More</a>
-        <a class="nav-lobby" href="lobby.html">Lobby</a>
+        <a class="nav-lobby" href="lobby">Lobby</a>
       </nav>
     </header>
 
@@ -568,9 +568,7 @@
         </p>
         <ul class="intro-actions">
           <li>
-            <a class="btn btn-primary" href="index.html"
-              >Play in your browser</a
-            >
+            <a class="btn btn-primary" href="./">Play in your browser</a>
           </li>
           <li>
             <a
@@ -606,9 +604,7 @@
         </div>
         <ul class="links">
           <li>
-            <a href="fit/research.html"
-              >Shot sensitivity analysis &amp; training</a
-            >
+            <a href="fit/research">Shot sensitivity analysis &amp; training</a>
             —
             <span class="what"
               >explore how variations in aim, spin, power and elevation affect
@@ -616,27 +612,26 @@
             >
           </li>
           <li>
-            <a href="diagrams/three.html">Three-cushion physics</a> —
+            <a href="diagrams/three">Three-cushion physics</a> —
             <span class="what"
               >tune the cushion constants and watch the models respond.</span
             >
           </li>
           <li>
-            <a href="diagrams/diagrams.html">Interactive physics diagrams</a> —
+            <a href="diagrams/diagrams">Interactive physics diagrams</a> —
             <span class="what"
               >the published models recreated as live figures.</span
             >
           </li>
           <li>
-            <a href="practice.html">Practice table</a> and
-            <a href="exam/index.html">three-cushion exam</a> —
+            <a href="practice">Practice table</a> and
+            <a href="exam/">three-cushion exam</a> —
             <span class="what"
               >set up shots, then grade your level of play.</span
             >
           </li>
           <li>
-            <a href="nineball.html">Nine-ball</a>,
-            <a href="eightball.html">8-ball</a> and
+            <a href="nineball">Nine-ball</a>, <a href="eightball">8-ball</a> and
             <a href="snooker">snooker</a> —
             <span class="what">the main game modes.</span>
           </li>
@@ -656,34 +651,34 @@
           </p>
           <ul class="plain">
             <li>
-              <a href="nineball.html">Nine-ball</a> — the fast rotation game.
+              <a href="nineball">Nine-ball</a> — the fast rotation game.
               Practice mode lets you build a layout and share a replay link of a
               break with whoever you like.
             </li>
             <li>
-              <a href="eightball.html">8-ball</a> — solids and stripes, with a
-              Hi-Res rendering mode.
+              <a href="eightball">8-ball</a> — solids and stripes, with a Hi-Res
+              rendering mode.
             </li>
             <li>
               <a href="snooker">Snooker</a> — full-size 12-foot tables with 15
               reds, plus shorter games on a 6-foot table.
             </li>
             <li>
-              <a href="threecushion.html">Three-cushion carom</a>
+              <a href="threecushion">Three-cushion carom</a>
               — the discipline the cushion model has been tuned hardest against.
               A beginner mode is available, and drills can be set up in
               practice.
             </li>
             <li>
-              <a href="index.html?ruletype=sagu">Sagu</a> — the Korean four-ball
-              carom game, also playable on a small 5-foot table.
+              <a href="./?ruletype=sagu">Sagu</a> — the Korean four-ball carom
+              game, also playable on a small 5-foot table.
             </li>
           </ul>
           <p>
             Two practice bots, ClawBreak and TheFarJaw, will play you when
             nobody else is around, and a
-            <a href="speedrun/index.html">speedrun challenge</a> races you
-            against the clock. The <a href="reveal/index.html">reveal game</a>
+            <a href="speedrun/">speedrun challenge</a> races you against the
+            clock. The <a href="reveal/">reveal game</a>
             uses straight pool potting to uncover hidden pictures.
           </p>
         </div>
@@ -692,13 +687,13 @@
         <div class="prose">
           <p>
             For deliberate billiards practice, the
-            <a href="practice.html">practice table</a> lets you set up any shot
-            or position and repeat it, with no opponent and no clock. When you
-            want to measure progress rather than just practise, the
-            <a href="exam/index.html">three-cushion exam</a> works through a
-            graded list of three-cushion billiards shots and marks each attempt,
-            reporting an assessment level, completion and score. It stays an
-            exam on purpose, but it is also this project's structured training:
+            <a href="practice">practice table</a> lets you set up any shot or
+            position and repeat it, with no opponent and no clock. When you want
+            to measure progress rather than just practise, the
+            <a href="exam/">three-cushion exam</a> works through a graded list
+            of three-cushion billiards shots and marks each attempt, reporting
+            an assessment level, completion and score. It stays an exam on
+            purpose, but it is also this project's structured training:
             accuracy, cue-ball control, positional play and consistency all
             count towards the result.
           </p>
@@ -822,7 +817,7 @@
         <p class="prose">
           The engine can instead use the analytical compliant-cushion model from
           Stronge's <cite>Impact Mechanics</cite>, selectable on the
-          <a href="diagrams/three.html">three-cushion physics page</a> or with
+          <a href="diagrams/three">three-cushion physics page</a> or with
           <code>cushionModel=stronge</code> in the URL. There the contact
           velocity is simply the velocity at the cushion contact point:
         </p>
@@ -860,11 +855,10 @@
         </table>
         <p class="prose">
           Both models can be inspected and re-tuned yourself: the
-          <a href="diagrams/three.html">three-cushion physics page</a> exposes
-          the constants, and the
-          <a href="diagrams/mathavan.html">Mathavan</a> and
-          <a href="diagrams/stronge.html">Stronge</a> diagram pages recreate
-          figures from the papers to check the code against them.
+          <a href="diagrams/three">three-cushion physics page</a> exposes the
+          constants, and the <a href="diagrams/mathavan">Mathavan</a> and
+          <a href="diagrams/stronge">Stronge</a> diagram pages recreate figures
+          from the papers to check the code against them.
         </p>
       </section>
 
@@ -904,12 +898,12 @@
         <h2 id="online-title">Playing against other people</h2>
         <div class="prose">
           <p>
-            The <a href="lobby.html">lobby</a> lists who is online so you can
+            The <a href="lobby">lobby</a> lists who is online so you can
             challenge someone directly; the session runs over a public nchan
-            server. There is also a <a href="2tab.html">two-tab mode</a> for
-            playing across two windows on one machine, and
-            <a href="arena.html">hourly arenas</a> in the style of lichess,
-            where you try to win as many games as possible in half an hour.
+            server. There is also a <a href="2tab">two-tab mode</a> for playing
+            across two windows on one machine, and
+            <a href="arena">hourly arenas</a> in the style of lichess, where you
+            try to win as many games as possible in half an hour.
           </p>
           <p>
             Long-running progress is tracked outside the game: the highest
@@ -991,12 +985,12 @@
           <p>
             Those rollouts run either in the browser through Web Workers or
             headlessly under Node.js. That is what supports
-            <a href="fit/common.html">multi-shot parameter fitting</a>,
-            <a href="fit/viewer.html">physics optimiser runs</a>, and
-            calibration against recorded real-world trajectories for friction,
-            spin decay, restitution and cushion deflection. The
-            <a href="ww.html">worker and simulation research page</a> documents
-            the protocol and the runtime parameter overrides.
+            <a href="fit/common">multi-shot parameter fitting</a>,
+            <a href="fit/viewer">physics optimiser runs</a>, and calibration
+            against recorded real-world trajectories for friction, spin decay,
+            restitution and cushion deflection. The
+            <a href="ww">worker and simulation research page</a> documents the
+            protocol and the runtime parameter overrides.
           </p>
         </div>
       </section>
@@ -1045,7 +1039,7 @@
             >
             — ball–cushion interaction, the model used by default in play and
             recreated in the
-            <a href="diagrams/mathavan.html">model validation diagrams</a>.
+            <a href="diagrams/mathavan">model validation diagrams</a>.
           </li>
           <li>
             <a
@@ -1056,7 +1050,7 @@
             >
             — the analytical compliant cushion model, selectable as an
             alternative, with
-            <a href="diagrams/stronge.html">its own diagram page</a>.
+            <a href="diagrams/stronge">its own diagram page</a>.
           </li>
           <li>
             <a
@@ -1083,9 +1077,9 @@
               target="_blank"
               rel="noopener"
               >Italian five-pin game</a
-            >. The <a href="blog1.html">writing</a> covers how the physics feels
-            and how the models were implemented, in
-            <a href="blog3.html">more depth for the cushion work</a>.
+            >. The <a href="blog1">writing</a> covers how the physics feels and
+            how the models were implemented, in
+            <a href="blog3">more depth for the cushion work</a>.
           </p>
         </div>
       </section>
@@ -1098,61 +1092,57 @@
 
         <h3>Play and practise</h3>
         <ul class="links">
-          <li><a href="index.html">Play in the browser</a></li>
-          <li><a href="lobby.html">Online lobby</a></li>
-          <li><a href="practice.html">Practice table</a></li>
-          <li><a href="arena.html">Hourly arenas</a></li>
-          <li><a href="speedrun/index.html">Speedrun challenge</a></li>
-          <li><a href="exam/index.html">Billiards exam</a></li>
-          <li><a href="reveal/index.html">Picture-reveal game</a></li>
-          <li><a href="2tab.html">Two-player, two tabs</a></li>
-          <li><a href="cue.html">Customise your cue</a></li>
-          <li><a href="wall.html">Customise your emblem</a></li>
+          <li><a href="./">Play in the browser</a></li>
+          <li><a href="lobby">Online lobby</a></li>
+          <li><a href="practice">Practice table</a></li>
+          <li><a href="arena">Hourly arenas</a></li>
+          <li><a href="speedrun/">Speedrun challenge</a></li>
+          <li><a href="exam/">Billiards exam</a></li>
+          <li><a href="reveal/">Picture-reveal game</a></li>
+          <li><a href="2tab">Two-player, two tabs</a></li>
+          <li><a href="cue">Customise your cue</a></li>
+          <li><a href="wall">Customise your emblem</a></li>
         </ul>
 
         <h3>Physics and analysis</h3>
         <ul class="links">
           <li>
-            <a href="fit/research.html"
-              >Interactive shot analysis &amp; training</a
-            >
+            <a href="fit/research">Interactive shot analysis &amp; training</a>
           </li>
           <li>
-            <a href="diagrams/diagrams.html">Interactive physics diagrams</a>
+            <a href="diagrams/diagrams">Interactive physics diagrams</a>
           </li>
           <li>
-            <a href="diagrams/three.html">Three-cushion physics page</a> — tune
-            the constants yourself
+            <a href="diagrams/three">Three-cushion physics page</a> — tune the
+            constants yourself
           </li>
           <li>
-            <a href="diagrams/mathavan.html">Mathavan model validation</a>
+            <a href="diagrams/mathavan">Mathavan model validation</a>
           </li>
-          <li><a href="diagrams/stronge.html">Stronge cushion model</a></li>
+          <li><a href="diagrams/stronge">Stronge cushion model</a></li>
           <li>
-            <a href="diagrams/diamond.html">Three-cushion diamond system</a>
+            <a href="diagrams/diamond">Three-cushion diamond system</a>
           </li>
-          <li><a href="diagrams/nineball.html">Nine-ball shot diagrams</a></li>
+          <li><a href="diagrams/nineball">Nine-ball shot diagrams</a></li>
           <li>
-            <a href="diagrams/export.html"
-              >Export shot diagrams as SVG or PNG</a
-            >
+            <a href="diagrams/export">Export shot diagrams as SVG or PNG</a>
           </li>
-          <li><a href="ww.html">Web Worker simulation research</a></li>
-          <li><a href="fit/viewer.html">Physics optimiser</a></li>
-          <li><a href="fit/common.html">Multi-shot parameter fitting</a></li>
+          <li><a href="ww">Web Worker simulation research</a></li>
+          <li><a href="fit/viewer">Physics optimiser</a></li>
+          <li><a href="fit/common">Multi-shot parameter fitting</a></li>
         </ul>
 
         <h3>Writing</h3>
         <ul class="links">
           <li>
-            <a href="blog1.html">Why most pool games feel wrong</a>
+            <a href="blog1">Why most pool games feel wrong</a>
           </li>
-          <li><a href="blog2.html">Clearing the line-up — practice log</a></li>
+          <li><a href="blog2">Clearing the line-up — practice log</a></li>
           <li>
-            <a href="blog3.html">Implementing Mathavan cushion physics</a>
+            <a href="blog3">Implementing Mathavan cushion physics</a>
           </li>
           <li>
-            <a href="blog4.html">Snooker and three-cushion notes</a>
+            <a href="blog4">Snooker and three-cushion notes</a>
           </li>
         </ul>
 
@@ -1231,20 +1221,19 @@
           target="_blank"
           rel="noopener"
           >leaderboard</a
-        >. Other game modes: <a href="nineball.html">9-ball pool</a>,
-        <a href="eightball.html">8-ball pool</a>,
-        <a href="snooker">snooker</a> and
-        <a href="index.html">all billiards games</a>.
+        >. Other game modes: <a href="nineball">9-ball pool</a>,
+        <a href="eightball">8-ball pool</a>, <a href="snooker">snooker</a> and
+        <a href="./">all billiards games</a>.
       </p>
       <ul class="lang-list" aria-label="Other languages">
-        <li><a href="chinese.html" hreflang="zh-Hant">中文 斯诺克</a></li>
-        <li><a href="spanish.html" hreflang="es">Billar español</a></li>
-        <li><a href="dutch.html" hreflang="nl">Biljart Nederlands</a></li>
-        <li><a href="korean.html" hreflang="ko">당구 한국어</a></li>
-        <li><a href="japanese.html" hreflang="ja">ビリヤード 日本語</a></li>
-        <li><a href="turkish.html" hreflang="tr">Bilardo Türkçe</a></li>
-        <li><a href="german.html" hreflang="de">Billard Deutsch</a></li>
-        <li><a href="vietnamese.html" hreflang="vi">Bida tiếng Việt</a></li>
+        <li><a href="chinese" hreflang="zh-Hant">中文 斯诺克</a></li>
+        <li><a href="spanish" hreflang="es">Billar español</a></li>
+        <li><a href="dutch" hreflang="nl">Biljart Nederlands</a></li>
+        <li><a href="korean" hreflang="ko">당구 한국어</a></li>
+        <li><a href="japanese" hreflang="ja">ビリヤード 日本語</a></li>
+        <li><a href="turkish" hreflang="tr">Bilardo Türkçe</a></li>
+        <li><a href="german" hreflang="de">Billard Deutsch</a></li>
+        <li><a href="vietnamese" hreflang="vi">Bida tiếng Việt</a></li>
       </ul>
     </footer>
   </body>
