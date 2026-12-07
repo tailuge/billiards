@@ -22,21 +22,21 @@ Demos run in all major desktop and mobile browsers and use WebGL.
 * [8-Ball ⬀](https://billiards.tailuge.workers.dev/?ruletype=eightball&lod=4) try it in Hi-Res mode!
 * [Libre ⬀](https://billiards.tailuge.workers.dev/challenge/) try and top the high scores.
 * Play vs the [Claw ⬀](https://billiards.tailuge.workers.dev/?bot=ClawBreak) and [TheFarJaw ⬀](https://billiards.tailuge.workers.dev/?bot=TheFarJaw).
-* Try [Multiplayer online](https://billiards.tailuge.workers.dev/lobby.html) pool lobby.
+* Try [Multiplayer online](https://billiards.tailuge.workers.dev/lobby) pool lobby.
 * Try to get on the leaderboard of highest [breaks](https://scoreboard-tailuge.vercel.app/leaderboard) hosted on Vercel.
-* Inspect physics and tweak constants using [diagrams](https://tailuge.github.io/billiards/dist/diagrams/diagrams.html).
-* Set up trick shots and [practice ⬀](https://billiards.tailuge.workers.dev/practice.html).
-* Tune three cushion [physics ⬀](https://tailuge.github.io/billiards/dist/diagrams/three.html) and [optimise ⬀](https://tailuge.github.io/billiards/dist/fit/viewer.html) parameters
-* Parallel [parameter ⬀](https://tailuge.github.io/billiards/dist/fit/common.html) tuning using [Web Workers ⬀](https://tailuge.github.io/billiards/dist/ww.html).
+* Inspect physics and tweak constants using [diagrams](https://tailuge.github.io/billiards/dist/diagrams/diagrams).
+* Set up trick shots and [practice ⬀](https://billiards.tailuge.workers.dev/practice).
+* Tune three cushion [physics ⬀](https://tailuge.github.io/billiards/dist/diagrams/three) and [optimise ⬀](https://tailuge.github.io/billiards/dist/fit/viewer) parameters
+* Parallel [parameter ⬀](https://tailuge.github.io/billiards/dist/fit/common) tuning using [Web Workers ⬀](https://tailuge.github.io/billiards/dist/ww).
 * Three cushion trainer and [sensitivity analysis ⬀](https://velikodimov.github.io/billiards/dist/index.html?ruletype=threecushion&practice&drill) from an excellent [fork ⬀](https://github.com/velikodimov/billiards) of this project.
 * Another great fork for [Italian 5 pin](https://gameland.altervista.org/italian_billiards/lobby.html).
 * Generate SVG and PNG [diagrams](https://billiards.tailuge.workers.dev/diagrams/export?ruletype=threecushion&init=%5B0.12664656341075897%2C-0.566656768321991%2C-0.8321752548217773%2C0.6028573513031006%2C0.2764659821987152%2C0.1675983965396881%5D&initShot=%7B%22cueBallId%22%3A0%2C%22angle%22%3A1.2879289388656616%2C%22power%22%3A2.619999885559082%2C%22offset%22%3A%7B%22x%22%3A-0.28158292174339294%2C%22y%22%3A0.35101431608200073%7D%2C%22elevation%22%3A0%7D) of shots for blog posts.
-* Race against the clock to clear the table in a [speedrun](https://billiards.tailuge.workers.dev/speedrun/index.html).
+* Race against the clock to clear the table in a [speedrun](https://billiards.tailuge.workers.dev/speedrun/).
 * Customise your [cue](https://billiards.tailuge.workers.dev/cue) and [emblem](https://billiards.tailuge.workers.dev/wall) for other players to see
-* Sit a hand curated [exam](https://billiards.tailuge.workers.dev/exam/index.html) to assess your level of play.
+* Sit a hand curated [exam](https://billiards.tailuge.workers.dev/exam/) to assess your level of play.
 * Measure your progress in rated games by tracking your [ELO](https://scoreboard-tailuge.vercel.app/elo) (Glicko2).
 * Reveal [textures](https://billiards.tailuge.workers.dev/reveal/) on the table cloth by potting balls in straight pool.
-* Invite friends and play to win as many games as you can in 30 mins in [hourly arenas](https://billiards.tailuge.workers.dev/arena.html) ([lichess.org](https://lichess.org/) style)
+* Invite friends and play to win as many games as you can in 30 mins in [hourly arenas](https://billiards.tailuge.workers.dev/arena) ([lichess.org](https://lichess.org/) style)
 
 ## Features
 
@@ -99,7 +99,7 @@ $M_{xy} = \frac{7}{5\sqrt{2}} R \mu m g$ , $M_z = \frac{2}{3} \mu m g \rho$
 
 #### collisions
 
-Based on paper by [Alciatore](https://billiards.colostate.edu/technical_proofs/new/TP_A-14.pdf) incorporating throw effect due to the small amount of friction between balls. Figures to prove consistency between the [code](./src/model/physics/collisionthrow.ts) and paper can be found in the [Mathavan model validation diagram](https://tailuge.github.io/billiards/dist/diagrams/mathavan.html).
+Based on paper by [Alciatore](https://billiards.colostate.edu/technical_proofs/new/TP_A-14.pdf) incorporating throw effect due to the small amount of friction between balls. Figures to prove consistency between the [code](./src/model/physics/collisionthrow.ts) and paper can be found in the [Mathavan model validation diagram](https://tailuge.github.io/billiards/dist/diagrams/mathavan).
 
 For ball $a$:
 
@@ -133,7 +133,7 @@ $\hat{t}$: tangential unit vector perpendicular to $\hat{n}$.
 
 #### cushion bounce
 
-This is based on a paper by [Mathavan](https://billiards.colostate.edu/physics_articles/Mathavan_IMechE_2010.pdf). Many of the [figures](https://tailuge.github.io/billiards/dist/diagrams/mathavan.html) from the paper are recreated to confirm correctness.
+This is based on a paper by [Mathavan](https://billiards.colostate.edu/physics_articles/Mathavan_IMechE_2010.pdf). Many of the [figures](https://tailuge.github.io/billiards/dist/diagrams/mathavan) from the paper are recreated to confirm correctness.
 
 Slip velocity at cushion contact point I
 
@@ -318,9 +318,9 @@ Use mouse, trackpad, touch screen or keyboard:
 
 The physics engine is deterministic and small enough to run in bulk: about 500 rollouts a second on 4 CPU cores in plain TypeScript, across worker threads, in the browser through Web Workers or headless under Node.
 
-That makes it usable for fitting the model against recorded shots from a real table, estimating rolling and sliding friction, spin decay, restitution and cushion deflection. The [multi-shot physics optimiser](https://tailuge.github.io/billiards/dist/fit/common.html) is where to start with that. It is also a fast test environment for reinforcement learning, continuous control, Monte Carlo tree search and synthetic data generation.
+That makes it usable for fitting the model against recorded shots from a real table, estimating rolling and sliding friction, spin decay, restitution and cushion deflection. The [multi-shot physics optimiser](https://tailuge.github.io/billiards/dist/fit/common) is where to start with that. It is also a fast test environment for reinforcement learning, continuous control, Monte Carlo tree search and synthetic data generation.
 
-The [Web Worker page](https://tailuge.github.io/billiards/dist/ww.html) documents the worker protocol, parallel rollouts, the headless Node scripts, batch processing and runtime parameter overrides.
+The [Web Worker page](https://tailuge.github.io/billiards/dist/ww) documents the worker protocol, parallel rollouts, the headless Node scripts, batch processing and runtime parameter overrides.
 
 Contributions and experiments are welcome.
 

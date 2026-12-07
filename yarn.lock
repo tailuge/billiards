@@ -3242,7 +3242,7 @@ __metadata:
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.74.0"
     webpack: "npm:5.113.0"
-    webpack-cli: "npm:7.3.1"
+    webpack-cli: "npm:7.3.2"
     webpack-dev-server: "npm:6.2.0"
   languageName: unknown
   linkType: soft
@@ -8497,9 +8497,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-cli@npm:7.3.1":
-  version: 7.3.1
-  resolution: "webpack-cli@npm:7.3.1"
+"webpack-cli@npm:7.3.2":
+  version: 7.3.2
+  resolution: "webpack-cli@npm:7.3.2"
   dependencies:
     "@discoveryjs/json-ext": "npm:^1.1.0"
     commander: "npm:^14.0.3"
@@ -8508,7 +8508,7 @@ __metadata:
     rechoir: "npm:^1.0.0"
     webpack-merge: "npm:^6.0.1"
   peerDependencies:
-    "@bomb.sh/tab": ^0.0.22
+    "@bomb.sh/tab": ^0.0.22 || ^0.0.23
     js-yaml: ^4.0.0 || ^5.0.0
     json5: ^2.2.3
     toml: ^3.0.0 || ^4.0.0 || ^5.0.0
@@ -8530,7 +8530,7 @@ __metadata:
       optional: true
   bin:
     webpack-cli: bin/cli.js
-  checksum: 10c0/97cc3c47d910f8766b9e629ca43ffc255ae6db54ca07fc23378f885ec0e5c9f84be70b175f3eccb382f07e284693b61ca15e9f99e32cd0f7aa8c341110208bed
+  checksum: 10c0/40120cec0a037718a69d5bbb405b4db3fc9cec7f4cc8670204754df7410ec4866a898d674ef916feedf06d1488792a2cd06ed373c8f22123df9b8322f6231c91
   languageName: node
   linkType: hard
 
