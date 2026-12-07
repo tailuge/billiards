@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@tailuge/messaging": "1.54.0",
-    "fflate": "^0.8.3",
+    "fflate": "0.8.4",
     "interactjs": "1.10.29",
     "jsoncrush": "^1.1.8",
     "three": "0.187.0"
@@ -57,7 +57,7 @@
     "eslint": "10.16.0",
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-sonarjs": "4.2.3",
-    "html-validate": "11.26.0",
+    "html-validate": "11.27.0",
     "http-server": "^14.1.1",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
@@ -73,6 +73,6 @@
     "typescript-eslint": "8.74.0",
     "webpack": "5.113.0",
     "webpack-cli": "7.3.1",
-    "webpack-dev-server": "6.1.0"
+    "webpack-dev-server": "6.2.0"
   }
 }
