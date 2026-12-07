@@ -152,43 +152,60 @@ describe("EventUtil", () => {
       done()
     })
 
-    it("rounds angle to 4 dp, power to 2 dp and pos to 5 dp", (done) => {
+    it("rounds angle to 3 dp, power to 1 dp, pos to 5 dp and offset to 1 dp", (done) => {
       const event = new AimEvent()
       event.angle = 0.14088277518749237
       event.power = 3.406123
       event.pos.set(-0.7566816210746765, -0.18933309614658356, 0)
+      event.offset.set(0.149, -0.261, 0)
 
       const json = JSON.parse(EventUtil.serialise(event))
 
       // delta 0: the rounded value is exact, not merely close
-      expect(json.angle).to.be.closeTo(0.1409, 0)
-      expect(json.power).to.be.closeTo(3.41, 0)
+      expect(json.angle).to.be.closeTo(0.141, 0)
+      expect(json.power).to.be.closeTo(3.4, 0)
       expect(json.pos).to.deep.equal([-0.75668, -0.18933])
       expect(json.pos).to.have.lengthOf(2)
+      expect(json.offset).to.deep.equal([0.1, -0.3])
       expect(typeof json.angle).to.equal("number")
       expect(typeof json.power).to.equal("number")
       json.pos.forEach((v: number) => expect(typeof v).to.equal("number"))
       done()
     })
 
-    it("round-trips within half a step and leaves offset, elevation and i", (done) => {
+    it("omits offset when it rounds to [0, 0]", (done) => {
+      const event = new AimEvent()
+      event.offset.set(0.04, -0.04, 0)
+
+      const serialised = EventUtil.serialise(event)
+      const json = JSON.parse(serialised)
+      const decoded = EventUtil.fromSerialised(serialised) as AimEvent
+
+      expect(json).to.not.have.property("offset")
+      expect(decoded.offset.equals(new Vector3(0, 0, 0))).to.be.true
+      done()
+    })
+
+    it("round-trips within half a step and leaves elevation and i", (done) => {
       const event = new AimEvent()
       event.angle = 0.123456789
       event.power = 1.23456
       event.pos.set(0.111111111, -0.222222222, 0)
-      event.offset.set(0.1, -0.2, 0)
+      event.offset.set(0.14, -0.24, 0)
       event.elevation = 0.15
       event.i = 1
 
       const serialised = EventUtil.serialise(event)
       const decoded = EventUtil.fromSerialised(serialised) as AimEvent
 
-      expect(decoded.angle).to.be.closeTo(event.angle, 5e-5)
-      expect(decoded.power).to.be.closeTo(event.power, 5e-3)
+      expect(decoded.angle).to.be.closeTo(event.angle, 5e-4)
+      expect(decoded.power).to.be.closeTo(event.power, 5e-2)
       expect(decoded.pos.x).to.be.closeTo(event.pos.x, 5e-6)
       expect(decoded.pos.y).to.be.closeTo(event.pos.y, 5e-6)
       expect(decoded.pos.z).to.equal(0)
-      expect(decoded.offset.equals(new Vector3(0.1, -0.2, 0))).to.be.true
+      expect(decoded.offset.x).to.be.closeTo(event.offset.x, 5e-2)
+      expect(decoded.offset.y).to.be.closeTo(event.offset.y, 5e-2)
+      expect(decoded.offset.z).to.equal(0)
       expect(decoded.elevation).to.be.closeTo(0.15, 1e-9)
       expect(decoded.i).to.equal(1)
       done()

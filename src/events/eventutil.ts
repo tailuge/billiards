@@ -23,9 +23,10 @@ import { decodeCoords, encodeCoords, wireConfig } from "../utils/wire-codec"
  * snapshots keep full precision because they stringify their AimEvents
  * directly and never come through `serialise`.
  */
-const AIM_ANGLE_DP = 4
-const AIM_POWER_DP = 2
+const AIM_ANGLE_DP = 3
+const AIM_POWER_DP = 1
 const AIM_POS_DP = 5
+const AIM_OFFSET_DP = 1
 
 const roundTo = (v: number, places: number) =>
   Math.round(v * 10 ** places) / 10 ** places
@@ -37,6 +38,14 @@ export class EventUtil {
       // No handler reads the name on AIM: a spectator's names come from BEGIN
       // and WATCHAIM, so the chattiest message does not carry it.
       delete json.playername
+      if (json.offset) {
+        const offset = json.offset.map((v) => roundTo(v, AIM_OFFSET_DP))
+        if (offset[0] === 0 && offset[1] === 0) {
+          delete json.offset
+        } else {
+          json.offset = offset
+        }
+      }
       return JSON.stringify({
         ...json,
         angle: roundTo(json.angle, AIM_ANGLE_DP),
