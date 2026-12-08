@@ -21,7 +21,9 @@ export class ReplayEncoder {
     wholeGame: boolean = false,
     players?: { player1: string; player2: string },
     tableSize?: number,
-    image?: string
+    image?: string,
+    rulename?: string,
+    practice?: boolean
   ) {
     const state: any = {
       init: init,
@@ -40,6 +42,9 @@ export class ReplayEncoder {
     }
     if (image) {
       state.image = image
+    }
+    if (rulename === "threecushion" && practice === false) {
+      state.practice = false
     }
     return state
   }

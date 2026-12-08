@@ -177,34 +177,8 @@ export class BrowserContainer {
   }
 
   start() {
-    // If replay state embeds a non-default tableSize or an image URL and the
-    // URL doesn't have them yet, add them and redirect so that all subsystems
-    // see the correct values from the start.
-    if (this.replay) {
-      try {
-        const state = this.parse(this.replay)
-        const params = new URLSearchParams(globalThis.location.search)
-        const stateTableSize = state.tableSize
-        const stateImage: string | undefined = state.image
-        const needsTableSize =
-          stateTableSize !== undefined &&
-          stateTableSize !== 10 &&
-          !params.has("tableSize")
-        const needsImage = stateImage !== undefined && !params.has("image")
-        if (needsTableSize || needsImage) {
-          const url = new URL(globalThis.location.href)
-          if (needsTableSize) {
-            url.searchParams.set("tableSize", String(stateTableSize))
-          }
-          if (needsImage) {
-            url.searchParams.set("image", stateImage)
-          }
-          globalThis.location.href = url.toString()
-          return
-        }
-      } catch {
-        // If parsing fails, proceed normally
-      }
+    if (this.redirectForReplayState()) {
+      return
     }
 
     this.assets = new Assets(this.ruletype)
@@ -282,6 +256,52 @@ export class BrowserContainer {
 
     // Expose container for debugging/playwright verification
     globalThis.container = this.container
+  }
+
+  /**
+   * If the replay state embeds a non-default tableSize, an image URL or an
+   * explicit non-practice three-cushion flag and the URL doesn't have them yet,
+   * add them and redirect so that all subsystems see the correct values from
+   * the start. Returns true when a redirect was started.
+   */
+  private redirectForReplayState(): boolean {
+    if (!this.replay) return false
+    try {
+      const state = this.parse(this.replay)
+      const params = new URLSearchParams(globalThis.location.search)
+      const stateTableSize = state.tableSize
+      const stateImage: string | undefined = state.image
+      const needsTableSize =
+        stateTableSize !== undefined &&
+        stateTableSize !== 10 &&
+        !params.has("tableSize")
+      const needsImage = stateImage !== undefined && !params.has("image")
+      // `state.practice === false` only matches an explicit false (an absent
+      // field is undefined, `true` fails). The value check keeps the redirect
+      // from looping once `practice=false` is already in the URL.
+      const needsPractice =
+        this.ruletype === "threecushion" &&
+        state.practice === false &&
+        params.get("practice") !== "false"
+      if (!needsTableSize && !needsImage && !needsPractice) {
+        return false
+      }
+      const url = new URL(globalThis.location.href)
+      if (needsTableSize) {
+        url.searchParams.set("tableSize", String(stateTableSize))
+      }
+      if (needsImage) {
+        url.searchParams.set("image", stateImage)
+      }
+      if (needsPractice) {
+        url.searchParams.set("practice", "false")
+      }
+      globalThis.location.href = url.toString()
+      return true
+    } catch {
+      // If parsing fails, proceed normally
+      return false
+    }
   }
 
   private async connectRelay(): Promise<void> {

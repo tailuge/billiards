@@ -90,7 +90,9 @@ export class Recorder {
       true,
       this.getPlayerNames(),
       this.getTableSize(),
-      this.getImage()
+      this.getImage(),
+      this.container.rules.rulename,
+      Session.isPracticeMode()
     )
   }
 
@@ -134,7 +136,9 @@ export class Recorder {
       false,
       this.getPlayerNames(),
       this.getTableSize(),
-      this.getImage()
+      this.getImage(),
+      this.container.rules.rulename,
+      Session.isPracticeMode()
     )
   }
 
@@ -149,7 +153,9 @@ export class Recorder {
         false,
         this.getPlayerNames(),
         this.getTableSize(),
-        this.getImage()
+        this.getImage(),
+        this.container.rules.rulename,
+        Session.isPracticeMode()
       )
     }
     return undefined
