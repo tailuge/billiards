@@ -41,7 +41,6 @@ export class LobbyIndicator {
   private readonly tableSize: number
   private readonly freeAim: boolean
   private static readonly NCHAN_URL = "https://billiards-network.onrender.com"
-  private static readonly OFFLINE_ANNOUNCEMENT_DELAY_MS = 30_000
   private readonly messagingUrl: string
   private currentTableId: string | null = null
   private readonly replayMode: boolean
@@ -54,16 +53,16 @@ export class LobbyIndicator {
    * would label the watcher with the recorded player's name.
    */
   private readonly userName: string
-  private opponentOnline: boolean | null = null
-  /** Set once the opponent has been seen at our table, so their first
-   * appearance reads as "joined", not "reconnected". */
-  private opponentSeen = false
+  /**
+   * The dot's whole state, and the table's own opponent lifecycle is what sets
+   * it: red until both players are at the table, green while they are.
+   */
+  private opponentOnline = false
   private users: PresenceMessage[] = []
   private readonly onChatMessage: ((msg: string) => void) | undefined
-  private readonly isEnd: (() => boolean) | undefined
   private readonly offlineHandler: () => void
   private lobbyLeaveTimer: ReturnType<typeof setTimeout> | null = null
-  private offlineAnnouncementTimer: ReturnType<typeof setTimeout> | null = null
+  /** Whether the 🔌 note went out, so a return can answer with ⚡. */
   private offlineAnnounced = false
 
   constructor(
@@ -71,8 +70,7 @@ export class LobbyIndicator {
     replayMode: boolean,
     rules: Rules,
     onChatMessage?: (msg: string) => void,
-    messagingUrl?: string,
-    isEnd?: () => boolean
+    messagingUrl?: string
   ) {
     this.offlineHandler = () => {
       this.onChatMessage?.("🚫")
@@ -80,7 +78,6 @@ export class LobbyIndicator {
     this.rules = rules
     this.replayMode = replayMode
     this.onChatMessage = onChatMessage
-    this.isEnd = isEnd
     const isInsecure =
       messagingUrl?.startsWith("ws://") || messagingUrl?.startsWith("http://")
     const httpProtocol = isInsecure ? "http" : "https"
@@ -267,17 +264,11 @@ export class LobbyIndicator {
     NetworkLogger.logLobby("joined")
     globalThis.addEventListener?.("offline", this.offlineHandler)
 
+    // Presence feeds the count, the tooltip and challenges only. The status dot
+    // follows the table instead, through setOpponentOnline().
     this.lobby.onUsersChange((users) => {
       this.users = users
       this.count = users.length
-      const opponentId = Session.getInstance().opponentClientId
-      if (opponentId) {
-        const wasOnline = this.opponentOnline
-        this.opponentOnline = this.isOpponentPresent(users, opponentId)
-        this.handleOpponentStatusChange(wasOnline, opponentId)
-      } else {
-        this.opponentOnline = null
-      }
       this.updateDisplay()
     })
 
@@ -344,6 +335,26 @@ export class LobbyIndicator {
     }
   }
 
+  /**
+   * The dot's only input: the table's opponent lifecycle, which is the
+   * authority on whether the opponent is in this game. The transitions also
+   * become the 🔌 / ⚡ chat notes, but only after a real join, so waiting for
+   * the second player stays silent.
+   */
+  setOpponentOnline(online: boolean): void {
+    if (!this.isTwoPlayerGame()) return
+    const wasOnline = this.opponentOnline
+    this.opponentOnline = online
+    this.updateCountDisplay()
+    if (wasOnline && !online) {
+      this.offlineAnnounced = true
+      this.onChatMessage?.("🔌")
+    } else if (!wasOnline && online && this.offlineAnnounced) {
+      this.offlineAnnounced = false
+      this.onChatMessage?.("⚡")
+    }
+  }
+
   private updateDisplay(): void {
     if (!this.element) return
     const challenged = this.challenger !== null
@@ -376,17 +387,13 @@ export class LobbyIndicator {
     // than in markup because that is the element the dot is painted on, and the
     // one that outlives the per-part render below.
     //
-    // "unknown" is the neutral grey third state: no opponent id, a bot, replay
-    // or spectate, or a two-player game whose first presence snapshot has not
-    // landed yet. Kept rather than omitted so the dot is always present and the
-    // pill cannot change width when a real state arrives.
+    // "unknown" is the neutral grey state for everything that is not a
+    // two-player game: a bot, replay, spectate or solo practice, where there is
+    // no opponent to report on. A two-player game is red until the table says
+    // both players are there, so waiting for the second one reads as waiting.
     let opponent = "unknown"
     if (isTwoPlayer) {
-      if (this.opponentOnline === true) {
-        opponent = "online"
-      } else if (this.opponentOnline === false) {
-        opponent = "offline"
-      }
+      opponent = this.opponentOnline ? "online" : "offline"
     }
     this.countElement.dataset.opponent = opponent
 
@@ -537,18 +544,6 @@ export class LobbyIndicator {
     return url.toString()
   }
 
-  private isOpponentPresent(
-    users: PresenceMessage[],
-    opponentId: string
-  ): boolean {
-    const session = Session.getInstance()
-    return users.some(
-      (u) =>
-        u.userId === opponentId &&
-        u.tableId === (this.currentTableId || session.tableId)
-    )
-  }
-
   private isTwoPlayerGame(): boolean {
     const session = Session.getInstance()
     const opponentId = session.opponentClientId
@@ -563,67 +558,8 @@ export class LobbyIndicator {
     )
   }
 
-  private handleOpponentStatusChange(
-    wasOnline: boolean | null,
-    opponentId: string
-  ): void {
-    const isOnline = this.opponentOnline === true
-    const hadBeenSeen = this.opponentSeen
-    if (isOnline) {
-      this.opponentSeen = true
-    }
-    if (wasOnline !== false && this.opponentOnline === false) {
-      NetworkLogger.logLobby(`opponent offline: ${opponentId}`)
-    }
-    // Only announce real transitions: an initial offline read (no opponent in
-    // the lobby yet) must not look like a disconnect, and the opponent's first
-    // appearance must not look like a reconnect. Chat is informational —
-    // sending is deliberately left enabled.
-    if (!this.isTwoPlayerGame()) return
-    if (wasOnline === true && !isOnline) {
-      this.scheduleOfflineAnnouncement()
-    } else if (wasOnline === false && isOnline && hadBeenSeen) {
-      const hadAnnounced = this.offlineAnnounced
-      this.cancelOfflineAnnouncement()
-      if (hadAnnounced) {
-        this.onChatMessage?.("⚡")
-      }
-    }
-  }
-
-  /**
-   * A tab switch pauses the library's lobby heartbeat, which can briefly look
-   * like the opponent left. Keep the plug back long enough for a reconnect to
-   * cancel it, except once the game is over, where the disconnect is final.
-   */
-  private scheduleOfflineAnnouncement(): void {
-    this.cancelOfflineAnnouncement()
-    if (this.isEnd?.()) {
-      this.announceOffline()
-      return
-    }
-    this.offlineAnnouncementTimer = setTimeout(() => {
-      this.offlineAnnouncementTimer = null
-      this.announceOffline()
-    }, LobbyIndicator.OFFLINE_ANNOUNCEMENT_DELAY_MS)
-  }
-
-  private announceOffline(): void {
-    this.offlineAnnounced = true
-    this.onChatMessage?.("🔌")
-  }
-
-  private cancelOfflineAnnouncement(): void {
-    if (this.offlineAnnouncementTimer !== null) {
-      clearTimeout(this.offlineAnnouncementTimer)
-      this.offlineAnnouncementTimer = null
-    }
-    this.offlineAnnounced = false
-  }
-
   async stop(): Promise<void> {
     this.cancelScheduledLeave()
-    this.cancelOfflineAnnouncement()
     try {
       globalThis.removeEventListener?.("offline", this.offlineHandler)
       if (this.lobby) {

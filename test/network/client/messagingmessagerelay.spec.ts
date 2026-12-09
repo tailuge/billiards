@@ -7,11 +7,13 @@ const mockTable: {
   onOpponentLeft: jest.Mock
   onOpponentRejoined: jest.Mock
   publish: jest.Mock
+  opponentLeft?: boolean
   bothJoined?: Promise<void>
 } = {
   onOpponentLeft: jest.fn(),
   onOpponentRejoined: jest.fn(),
   publish: jest.fn().mockResolvedValue(undefined),
+  opponentLeft: false,
 }
 
 // Mock MessagingClient so joinTable returns our mock table
@@ -32,6 +34,7 @@ describe("MessagingMessageRelay", () => {
     mockTable.onOpponentLeft.mockClear()
     mockTable.onOpponentRejoined.mockClear()
     mockTable.publish.mockClear()
+    mockTable.opponentLeft = false
     Session.init("test-client", "TestPlayer", "test-table", false)
     mockClient = new (MessagingClient as any)({ baseUrl: "https://test" })
   })
@@ -58,6 +61,51 @@ describe("MessagingMessageRelay", () => {
     const registeredHandler = mockTable.onOpponentLeft.mock.calls[0][0]
     registeredHandler()
     expect(onOpponentLeft).toHaveBeenCalled()
+  })
+
+  it("should forward both-joined to the caller", async () => {
+    const relay = new MessagingMessageRelay()
+    const onBothJoined = jest.fn()
+    await relay.connect(
+      mockClient,
+      "test-table",
+      undefined,
+      undefined,
+      onBothJoined
+    )
+
+    const registeredHandler = mockClient.joinTable.mock.calls[0][2].onBothJoined
+    registeredHandler()
+    expect(onBothJoined).toHaveBeenCalled()
+  })
+
+  it("should not report both-joined once the opponent has already left", async () => {
+    const relay = new MessagingMessageRelay()
+    const onBothJoined = jest.fn()
+    await relay.connect(
+      mockClient,
+      "test-table",
+      undefined,
+      undefined,
+      onBothJoined
+    )
+
+    // A replayed leave landed before the handshake resolved: the dot must stay
+    // red rather than flip green on a table the opponent has quit.
+    mockTable.opponentLeft = true
+    const registeredHandler = mockClient.joinTable.mock.calls[0][2].onBothJoined
+    registeredHandler()
+    expect(onBothJoined).not.toHaveBeenCalled()
+  })
+
+  it("should forward opponent-rejoined to the caller", async () => {
+    const relay = new MessagingMessageRelay()
+    const onOpponentRejoined = jest.fn()
+    await relay.connect(mockClient, "test-table", undefined, onOpponentRejoined)
+
+    const registeredHandler = mockTable.onOpponentRejoined.mock.calls[0][0]
+    registeredHandler()
+    expect(onOpponentRejoined).toHaveBeenCalled()
   })
 
   it("should subscribe to channel and deliver payload data with envelope type and clientId", async () => {

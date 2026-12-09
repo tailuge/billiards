@@ -312,11 +312,17 @@ export class BrowserContainer {
     await li.init()
     const mc = li.getMessagingClient()
     if (!mc) return
-    // Opponent left/rejoined is announced from the presence transition in
-    // LobbyIndicator: that is the signal behind the status dot, and unlike the
-    // table's onOpponentLeft it also fires when the opponent navigates away
-    // (their teardown skips publishing table:leave).
-    await relay.connect(mc, this.tableId)
+    // The status dot and its 🔌 / ⚡ notes follow the table's own opponent
+    // lifecycle. A leave is authoritative: a tab close or crash makes the
+    // server publish one on unsubscribe, where lobby presence also goes quiet
+    // on a heartbeat prune and would read as a disconnect that never happened.
+    await relay.connect(
+      mc,
+      this.tableId,
+      () => li.setOpponentOnline(false),
+      () => li.setOpponentOnline(true),
+      () => li.setOpponentOnline(true)
+    )
   }
 
   private connectRelayIfNeeded(): void {

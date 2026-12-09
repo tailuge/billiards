@@ -346,7 +346,7 @@ describe("LobbyIndicator", () => {
     await indicator.stop()
   })
 
-  it("reports the opponent state that colours the status dot", async () => {
+  it("keys the status dot off the table's opponent lifecycle", async () => {
     Session.init("p1", "Player 1", "table-1", false)
     Session.getInstance().setOpponentClientId("p2")
 
@@ -359,28 +359,21 @@ describe("LobbyIndicator", () => {
 
     await indicator.init()
     expect(countElement?.textContent).toContain("Player 1")
-    // No presence snapshot yet: neutral, which must not read as either state.
-    expect(countElement.dataset.opponent).toBe("unknown")
+    // A two-player game waiting for the second player is red, not grey.
+    expect(countElement.dataset.opponent).toBe("offline")
 
-    // Access the mock lobby to trigger onUsersChange callback
-    const mockLobby = (indicator as any).lobby
-    const onUsersChangeCallback = mockLobby.onUsersChange.mock.calls[0][0]
+    indicator.setOpponentOnline(true)
+    expect(countElement.dataset.opponent).toBe("online")
 
-    // Opponent connected at the same table
+    indicator.setOpponentOnline(false)
+    expect(countElement.dataset.opponent).toBe("offline")
+
+    // Lobby presence no longer moves the dot, whatever it says.
+    const onUsersChangeCallback = (indicator as any).lobby.onUsersChange.mock
+      .calls[0][0]
     onUsersChangeCallback([
       { userId: "p1", tableId: "table-1" },
       { userId: "p2", tableId: "table-1" },
-    ])
-    expect(countElement.dataset.opponent).toBe("online")
-
-    // Opponent disconnected (not in list)
-    onUsersChangeCallback([{ userId: "p1", tableId: "table-1" }])
-    expect(countElement.dataset.opponent).toBe("offline")
-
-    // Present, but at another table: away from this game, not at it.
-    onUsersChangeCallback([
-      { userId: "p1", tableId: "table-1" },
-      { userId: "p2", tableId: "other-table" },
     ])
     expect(countElement.dataset.opponent).toBe("offline")
 
@@ -603,8 +596,7 @@ describe("LobbyIndicator", () => {
     await indicator.stop()
   })
 
-  it("announces the opponent disconnect only after 30 seconds", async () => {
-    jest.useFakeTimers()
+  it("announces a disconnect and its return from the table lifecycle", async () => {
     Session.init("p1", "Player 1", "table-1", false)
     Session.getInstance().setOpponentClientId("p2")
 
@@ -618,41 +610,21 @@ describe("LobbyIndicator", () => {
     )
     await indicator.init()
 
-    const mockLobby = (indicator as any).lobby
-    const onUsersChangeCallback = mockLobby.onUsersChange.mock.calls[0][0]
-
-    // Waiting for the opponent to join is not a disconnect.
-    onUsersChangeCallback([{ userId: "p1", tableId: "table-1" }])
+    // Both players at the table: green, and nothing said.
+    indicator.setOpponentOnline(true)
     expect(mockOnChatMessage).not.toHaveBeenCalled()
 
-    onUsersChangeCallback([
-      { userId: "p1", tableId: "table-1" },
-      { userId: "p2", tableId: "table-1" },
-    ])
-    expect(mockOnChatMessage).not.toHaveBeenCalled()
-
-    // The opponent leaving the table is the same transition the dot reports,
-    // but the plug waits so a tab switch cannot flood the chat.
-    onUsersChangeCallback([{ userId: "p1", tableId: "table-1" }])
-    jest.advanceTimersByTime(29_999)
-    expect(mockOnChatMessage).not.toHaveBeenCalled()
-
-    jest.advanceTimersByTime(1)
+    indicator.setOpponentOnline(false)
     expect(mockOnChatMessage).toHaveBeenCalledWith("🔌")
 
     mockOnChatMessage.mockClear()
-    onUsersChangeCallback([
-      { userId: "p1", tableId: "table-1" },
-      { userId: "p2", tableId: "table-1" },
-    ])
+    indicator.setOpponentOnline(true)
     expect(mockOnChatMessage).toHaveBeenCalledWith("⚡")
 
     await indicator.stop()
-    jest.useRealTimers()
   })
 
-  it("cancels the delayed disconnect when the opponent reconnects", async () => {
-    jest.useFakeTimers()
+  it("stays silent when the opponent left before this player joined", async () => {
     Session.init("p1", "Player 1", "table-1", false)
     Session.getInstance().setOpponentClientId("p2")
 
@@ -666,54 +638,11 @@ describe("LobbyIndicator", () => {
     )
     await indicator.init()
 
-    const mockLobby = (indicator as any).lobby
-    const onUsersChangeCallback = mockLobby.onUsersChange.mock.calls[0][0]
-
-    onUsersChangeCallback([
-      { userId: "p1", tableId: "table-1" },
-      { userId: "p2", tableId: "table-1" },
-    ])
-    onUsersChangeCallback([{ userId: "p1", tableId: "table-1" }])
-    jest.advanceTimersByTime(20_000)
-    onUsersChangeCallback([
-      { userId: "p1", tableId: "table-1" },
-      { userId: "p2", tableId: "table-1" },
-    ])
-    jest.advanceTimersByTime(30_000)
-
-    // The plug was never shown, so the return is not a reconnect either.
+    // The table reports the sticky leave before bothJoined resolves: this
+    // player never saw the opponent here, so it is not a disconnect.
+    indicator.setOpponentOnline(false)
+    indicator.setOpponentOnline(true)
     expect(mockOnChatMessage).not.toHaveBeenCalled()
-
-    await indicator.stop()
-    jest.useRealTimers()
-  })
-
-  it("announces the opponent disconnect immediately in End", async () => {
-    Session.init("p1", "Player 1", "table-1", false)
-    Session.getInstance().setOpponentClientId("p2")
-
-    const mockRules = { rulename: "nineball" } as any
-    const mockOnChatMessage = jest.fn()
-    const indicator = new LobbyIndicator(
-      false,
-      false,
-      mockRules,
-      mockOnChatMessage,
-      undefined,
-      () => true
-    )
-    await indicator.init()
-
-    const mockLobby = (indicator as any).lobby
-    const onUsersChangeCallback = mockLobby.onUsersChange.mock.calls[0][0]
-
-    onUsersChangeCallback([
-      { userId: "p1", tableId: "table-1" },
-      { userId: "p2", tableId: "table-1" },
-    ])
-    onUsersChangeCallback([{ userId: "p1", tableId: "table-1" }])
-
-    expect(mockOnChatMessage).toHaveBeenCalledWith("🔌")
 
     await indicator.stop()
   })

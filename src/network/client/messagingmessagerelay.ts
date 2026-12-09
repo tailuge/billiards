@@ -15,7 +15,8 @@ import { NetworkLogger } from "../../utils/network-logger"
  *  - Reconnect buffer replays are deduplicated internally via server `msgId`
  *    (never by `meta.ts`, which is only event time).
  *  - `joined`/`table:leave` are handled internally and filtered from
- *    `onMessage`; use `onOpponentLeft`/`onOpponentRejoined` for lifecycle.
+ *    `onMessage`; use `onBothJoined`/`onOpponentLeft`/`onOpponentRejoined`
+ *    for lifecycle.
  *  - `table.bothJoined` is a one-shot promise for the two-player handshake.
  *
  * Envelope fields are authoritative: `type` and `senderId` already travel with
@@ -37,7 +38,8 @@ export class MessagingMessageRelay implements MessageRelay {
     messagingClient: MessagingClient,
     tableId: string,
     onOpponentLeft?: () => void,
-    onOpponentRejoined?: () => void
+    onOpponentRejoined?: () => void,
+    onBothJoined?: () => void
   ): Promise<void> {
     if (this.table) return
     const session = Session.getInstance()
@@ -48,17 +50,23 @@ export class MessagingMessageRelay implements MessageRelay {
       const data = JSON.stringify(MessagingMessageRelay.withEnvelopeFields(msg))
       for (const cb of this.subscribers) cb(data, msg.meta?.msgId)
     }
-    const onBothJoined = () => {
+    const bothJoinedHandler = () => {
       NetworkLogger.logGame(`net: both joined table ${tableId}`)
+      // A replayed leave can be processed before bothJoined resolves — we
+      // joined a table the opponent had already quit — and the sticky
+      // opponentLeft is the truth then. Report nothing rather than turn the
+      // caller's opponent back on.
+      if (this.table?.opponentLeft) return
+      onBothJoined?.()
     }
     this.table = session.spectator
       ? await messagingClient.spectateTable(tableId, session.clientId, {
           onMessage,
-          onBothJoined,
+          onBothJoined: bothJoinedHandler,
         })
       : await messagingClient.joinTable(tableId, session.clientId, {
           onMessage,
-          onBothJoined,
+          onBothJoined: bothJoinedHandler,
         })
     this.table.onOpponentLeft(() => {
       NetworkLogger.logGame(`opponent left: table ${tableId}`)

@@ -193,8 +193,7 @@ export class Container {
       this.replayMode,
       this.rules,
       (msg) => this.chat.showMessage(msg),
-      config.messagingUrl,
-      () => this.controller instanceof End
+      config.messagingUrl
     )
     if (this.freeAim) {
       // "freeaim=true": hide the aim helper (no shot preview line) and apply
