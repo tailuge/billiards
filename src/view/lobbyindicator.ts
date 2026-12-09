@@ -219,6 +219,9 @@ export class LobbyIndicator {
 
     this.messagingClient = new MessagingClient({
       baseUrl: this.messagingUrl,
+      // Presence frames are the bulk of the lobby's traffic; slimPresence sends
+      // them in the server's compact name-table form instead of full JSON.
+      slimPresence: true,
     })
     this.messagingClient.setVersion(VERSION.slice(2))
     this.messagingClient.start()

@@ -510,6 +510,7 @@ describe("LobbyIndicator", () => {
 
     expect(MessagingClient).toHaveBeenCalledWith({
       baseUrl: "https://custom.server.com",
+      slimPresence: true,
     })
 
     await indicator.stop()
@@ -529,6 +530,7 @@ describe("LobbyIndicator", () => {
 
     expect(MessagingClient).toHaveBeenCalledWith({
       baseUrl: "https://custom.server.com",
+      slimPresence: true,
     })
 
     await indicator.stop()

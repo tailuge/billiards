@@ -1996,12 +1996,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tailuge/messaging@npm:1.55.0":
-  version: 1.55.0
-  resolution: "@tailuge/messaging@npm:1.55.0"
+"@tailuge/messaging@npm:1.56.0":
+  version: 1.56.0
+  resolution: "@tailuge/messaging@npm:1.56.0"
   dependencies:
     lit: "npm:^3.3.3"
-  checksum: 10c0/9e375e5d9b267f1d75e83577bd70c653e3175c8d964ec5fa0844485f2cc20a9b8952633c2c1b02c49a6b6a624744e9b15c412e1a4decd4286e22ef18cdb4cc15
+  checksum: 10c0/152005013949bd99e9129ad5a583fd752709a7f71435585232c2b99466fb21187b2886b634516ab81ad6cf27947792ff58e716b46eb244e332341dbd4d61c5a3
   languageName: node
   linkType: hard
 
@@ -3211,7 +3211,7 @@ __metadata:
     "@eslint/js": "npm:10.0.1"
     "@swc/core": "npm:1.16.30"
     "@swc/jest": "npm:0.2.39"
-    "@tailuge/messaging": "npm:1.55.0"
+    "@tailuge/messaging": "npm:1.56.0"
     "@testing-library/dom": "npm:10.4.2"
     "@types/chai": "npm:5.2.3"
     "@types/jest": "npm:30.0.0"
