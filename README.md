@@ -440,4 +440,5 @@ Carom3D, ShootersPool
 [RepoRank](https://reporank.net/en/repo/tailuge-billiards.html#repo-feedback),
 [IndexPage](https://indexpage.org/search?q=billiards),
 [Slowden](https://slowden.com/games/tailuge-billiards/),
-[Foundplay](https://foundplay.io/games/billiards)
+[Foundplay](https://foundplay.io/games/billiards),
+[Damoang](https://damoang.net/lecture/11746)
