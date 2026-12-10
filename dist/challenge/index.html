@@ -1327,26 +1327,28 @@
       </button>
     </div>
 
-    <!-- Shown instead of the toast when a run good enough for 하이런 뷔페 was
-         played under a generated `Anon…` name. The score is not uploaded, so
-         the player is sent to the name field in the top-right badge and asked
-         to reload and play again. -->
+    <!-- Shown instead of the toast when a scoring run was played under a
+         generated `Anon…` name, whether or not it would have reached 하이런 뷔페.
+         The score is not uploaded, so the player is sent to the name field in
+         the top-right badge. -->
     <dialog
       id="username-dialog"
       class="name-dialog"
       aria-labelledby="username-dialog-title"
     >
       <h2 id="username-dialog-title" class="name-dialog-title">
-        닉네임을 먼저 정해 주세요
+        나만의 닉네임을 만들어 보세요! 😊
       </h2>
-      <p class="name-dialog-en">Please choose a username before playing.</p>
+      <p class="name-dialog-en">Create your own nickname! 😊</p>
       <p class="name-dialog-text">
-        오른쪽 위 <strong>사용자 배지</strong>를 눌러 이름을 바꾼 뒤, 페이지를
-        새로고침하고 다시 도전해 주세요. 이번 기록은 저장되지 않습니다.
+        온라인에서 다른 플레이어와 함께할 때 사용할 이름이에요. 오른쪽 위
+        <strong>사용자 배지</strong>를 눌러 닉네임을 정해 주세요. 순위표에도 이
+        이름이 표시됩니다.
       </p>
       <p class="name-dialog-text name-dialog-text--en">
-        Tap the user badge in the top right to change your name, then reload the
-        page and try again. This score will not be saved.
+        It is the name you play under with other players online. Tap the user
+        badge in the top right to set it — your nickname shows on the
+        leaderboard too.
       </p>
       <button type="button" id="username-dialog-ok" class="play-btn">
         확인 · OK
