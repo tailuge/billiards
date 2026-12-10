@@ -71,6 +71,19 @@ describe("HiScoreUploader", () => {
     )
   })
 
+  it("allows a traditional threecushion break of 2", () => {
+    HiScoreUploader.upload(
+      candidate({
+        ruletype: "threecushion",
+        score: 2,
+        url: hiScoreUri("threecushion", 2),
+        practice: false,
+      })
+    )
+
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+  })
+
   it("leaves practice threecushion and other rules unsuffixed", () => {
     HiScoreUploader.upload(
       candidate({
@@ -117,6 +130,23 @@ describe("HiScoreUploader", () => {
 
   const blocked: [string, Partial<HiScoreUpload>][] = [
     ["snooker at the threshold", { score: 15 }],
+    [
+      "practice threecushion at the threshold",
+      {
+        ruletype: "threecushion",
+        score: 8,
+        url: hiScoreUri("threecushion", 8),
+      },
+    ],
+    [
+      "a traditional threecushion break of 1",
+      {
+        ruletype: "threecushion",
+        score: 1,
+        url: hiScoreUri("threecushion", 1),
+        practice: false,
+      },
+    ],
     ["the Anon fallback", { playername: "Anon" }],
     ["an Anon-prefixed name", { playername: "Anon-EN" }],
     ["an empty name", { playername: "" }],

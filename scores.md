@@ -8,6 +8,8 @@ Implemented in `src/utils/hiscore.ts`, `src/controller/end.ts` and
 At game end, automatically POST the current player's single highest break to the
 scoreboard, but only when it clears a per-rule-type threshold, the player is not
 `Anon`, the game is not on localhost, and it is not a sagu-eat speedrun.
+Traditional three-cushion (non-practice) is the exception: its threshold is 2,
+matching the tray's own floor.
 
 Everything that exists today keeps working unchanged: the game-over banner still
 lists the top three breaks with their trophy buttons, and `hiscore.html` still
@@ -44,10 +46,10 @@ export interface HiScoreUpload {
 }
 
 export class HiScoreUploader {
-  // Strictly greater than.
+  // Strictly greater than; traditional threecushion uses >= 2 instead.
   private static readonly MIN_BREAK: Record<string, number> = {
     snooker: 15, // 16+
-    threecushion: 8, // 9+
+    threecushion: 8, // 9+ (practice only)
     sagu: 3, // 4+
     nineball: 4, // 5+
     libre: 5, // 6+
@@ -85,11 +87,12 @@ export class HiScoreUploader {
   }
 
   static qualifies(candidate: HiScoreUpload): boolean {
-    const min = this.MIN_BREAK[candidate.ruletype]
-    const { playername, score, speedrun, hostname } = candidate
+    const { playername, ruletype, score, speedrun, hostname } = candidate
+    const min = this.MIN_BREAK[ruletype]
+    // Traditional three-cushion (practice=false) shares the tray's floor of 2.
+    const traditional = ruletype === "threecushion" && !candidate.practice
     return (
-      min !== undefined &&
-      score > min &&
+      (traditional ? score >= 2 : min !== undefined && score > min) &&
       playername.length > 0 &&
       !playername.startsWith("Anon") && // case-sensitive
       hostname !== "localhost" &&
@@ -187,11 +190,14 @@ One new file, `test/utils/hiscore.spec.ts`, mocking `fetch`:
 - Traditional: threecushion score 9 with `practice: false` → one POST to
   `/api/hiscore?ruletype=threecushion:traditional&id=Alice` (literal colon) with
   body `?ruletype=threecushion&state=…&score=9&v=1&practice=false`.
+- Traditional floor: threecushion score 2 with `practice: false` is allowed, 1 is
+  blocked.
 - Not traditional: threecushion with `practice: true`, and snooker with
   `practice: false`, both stay unsuffixed and carry no `practice` in the body.
 - The fixture defaults to `practice: true`, so no other case changes.
-- Blocked, no fetch: snooker 15; `"Anon"` and `"Anon-EN"`; empty name;
-  `localhost`/`127.0.0.1`; sagu + speedrun.
+- Blocked, no fetch: snooker 15; practice threecushion 8; traditional
+  threecushion 1; `"Anon"` and `"Anon-EN"`; empty name; `localhost`/`127.0.0.1`;
+  sagu + speedrun.
 - Allowed edge: lowercase `"anon"` is not the `Anon` prefix.
 
 Existing banner/trophy tests need no changes. Run `yarn lint && yarn test` and
