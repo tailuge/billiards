@@ -27,6 +27,7 @@ describe("HiScoreUploader", () => {
     score: 16,
     url: hiScoreUri("snooker", 16),
     speedrun: false,
+    practice: true,
     hostname: "billiards.tailuge.workers.dev",
     ...overrides,
   })
@@ -48,6 +49,56 @@ describe("HiScoreUploader", () => {
     expect((init.headers as Record<string, string>)["Content-Type"]).toBe(
       "text/plain;charset=UTF-8"
     )
+  })
+
+  it("marks non-practice threecushion as traditional in the query only", () => {
+    HiScoreUploader.upload(
+      candidate({
+        ruletype: "threecushion",
+        score: 9,
+        url: hiScoreUri("threecushion", 9),
+        practice: false,
+      })
+    )
+
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+    const [url, init] = mockFetch.mock.calls[0] as [URL, RequestInit]
+    expect(url.toString()).toBe(
+      "https://scoreboard-tailuge.vercel.app/api/hiscore?ruletype=threecushion:traditional&id=Alice"
+    )
+    expect(init.body).toBe(
+      "?ruletype=threecushion&state=f~abc&score=9&v=1&practice=false"
+    )
+  })
+
+  it("leaves practice threecushion and other rules unsuffixed", () => {
+    HiScoreUploader.upload(
+      candidate({
+        ruletype: "threecushion",
+        score: 9,
+        url: hiScoreUri("threecushion", 9),
+      })
+    )
+    HiScoreUploader.upload(
+      candidate({
+        score: 17,
+        url: hiScoreUri("snooker", 17),
+        practice: false,
+      })
+    )
+
+    expect(mockFetch).toHaveBeenCalledTimes(2)
+    const [practice, snooker] = mockFetch.mock.calls as [URL, RequestInit][]
+    expect(practice[0].toString()).toBe(
+      "https://scoreboard-tailuge.vercel.app/api/hiscore?ruletype=threecushion&id=Alice"
+    )
+    expect(practice[1].body).toBe(
+      "?ruletype=threecushion&state=f~abc&score=9&v=1"
+    )
+    expect(snooker[0].toString()).toBe(
+      "https://scoreboard-tailuge.vercel.app/api/hiscore?ruletype=snooker&id=Alice"
+    )
+    expect(snooker[1].body).toBe("?ruletype=snooker&state=f~abc&score=17&v=1")
   })
 
   it("allows a lowercase anon name", () => {

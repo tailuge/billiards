@@ -4,6 +4,7 @@ export interface HiScoreUpload {
   score: number
   url: string
   speedrun: boolean
+  practice: boolean
   hostname: string
 }
 
@@ -27,8 +28,20 @@ export class HiScoreUploader {
 
     const hiscore = new URL(candidate.url)
     const api = new URL("/api/hiscore", hiscore.origin)
-    api.searchParams.set("ruletype", candidate.ruletype)
+    // Non-practice three-cushion games are keyed off a "threecushion:traditional"
+    // ruletype. Only the query carries the suffix; the body keeps the plain
+    // ruletype that the scoreboard stores for replays.
+    const traditional =
+      candidate.ruletype === "threecushion" && !candidate.practice
+    api.searchParams.set(
+      "ruletype",
+      traditional ? "threecushion:traditional" : candidate.ruletype
+    )
     api.searchParams.set("id", candidate.playername)
+    if (traditional) {
+      // URLSearchParams escapes ':' as %3A; the scoreboard wants it literal.
+      api.search = api.search.replace("%3A", ":")
+    }
 
     void fetch(api, {
       method: "POST",
@@ -36,7 +49,7 @@ export class HiScoreUploader {
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
       // The scoreboard appends this body straight to the replay base URL, so it
       // must keep a leading '?' for the state to stay a query parameter.
-      body: hiscore.search,
+      body: traditional ? `${hiscore.search}&practice=false` : hiscore.search,
       keepalive: true,
     }).catch((error) => console.error("Hi-score upload failed", error))
   }

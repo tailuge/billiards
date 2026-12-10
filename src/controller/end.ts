@@ -151,6 +151,7 @@ export class End extends Controller {
         score: topBreak.score,
         url: topBreak.url,
         speedrun: Session.isSpeedrunMode(),
+        practice: Session.isPracticeMode(),
         hostname: globalThis.location?.hostname ?? "",
       })
     }

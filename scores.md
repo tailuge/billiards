@@ -39,6 +39,7 @@ export interface HiScoreUpload {
   score: number
   url: string // the existing hiScoreUri
   speedrun: boolean
+  practice: boolean
   hostname: string
 }
 
@@ -59,14 +60,26 @@ export class HiScoreUploader {
 
     const hiscore = new URL(candidate.url)
     const api = new URL("/api/hiscore", hiscore.origin)
-    api.searchParams.set("ruletype", candidate.ruletype)
+    // Non-practice three-cushion games are keyed off a "threecushion:traditional"
+    // ruletype. Only the query carries the suffix; the body keeps the plain
+    // ruletype that the scoreboard stores for replays.
+    const traditional =
+      candidate.ruletype === "threecushion" && !candidate.practice
+    api.searchParams.set(
+      "ruletype",
+      traditional ? "threecushion:traditional" : candidate.ruletype
+    )
     api.searchParams.set("id", candidate.playername)
+    if (traditional) {
+      // URLSearchParams escapes ':' as %3A; the scoreboard wants it literal.
+      api.search = api.search.replace("%3A", ":")
+    }
 
     void fetch(api, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: hiscore.search.slice(1),
+      body: traditional ? `${hiscore.search}&practice=false` : hiscore.search,
       keepalive: true,
     }).catch((error) => console.error("Hi-score upload failed", error))
   }
@@ -110,6 +123,7 @@ if (top && this.result && !Session.isSpectator()) {
     score: top.score,
     url: top.url,
     speedrun: Session.isSpeedrunMode(),
+    practice: Session.isPracticeMode(),
     hostname: globalThis.location?.hostname ?? "",
   })
 }
@@ -126,6 +140,23 @@ if (top && this.result && !Session.isSpectator()) {
 - The body is the existing `hiScoreUri` query string, exactly what
   `hiscore.html` forwards: `ruletype=…&state=…&score=…&v=1`. The scoreboard reads
   `request.text()` and parses it with `URLSearchParams`, so no JSON is needed.
+  It keeps its leading `?` so the scoreboard can append it to the replay base URL
+  unchanged.
+- Non-practice three-cushion is marked on the query only: `ruletype` becomes
+  `threecushion:traditional`, and the body gains a trailing `practice=false`. The
+  body's own `ruletype` stays the plain `threecushion`, which is exactly what the
+  scoreboard needs to return a working replay. Result:
+  `POST /api/hiscore?ruletype=threecushion:traditional&id=Alice` with body
+  `?ruletype=threecushion&state=…&score=9&v=1&practice=false`.
+- The colon has to survive literally. `URLSearchParams` serialises it as `%3A`,
+  so the query is patched back with `api.search.replace("%3A", ":")`; nothing
+  else is re-encoded or re-serialised, so `state` stays byte-identical.
+- The suffix is applied after `qualifies()` and only on the request: `MIN_BREAK`
+  and every other lookup keep using the plain `threecushion` name.
+- `practice` is `Session.isPracticeMode()`: true for every rule by default, false
+  only for a three-cushion URL carrying `practice=false` (and for nineball, which
+  never reaches this path as traditional). Practice three-cushion and every other
+  rule type upload exactly as before, with no `practice` param in the body.
 - `id` is the current username; the scoreboard uses it as the row name.
 - `mode: "no-cors"` is required: the success response is a redirect to
   `/leaderboard.html` without CORS headers, so a `cors` fetch fails after the
@@ -153,6 +184,12 @@ One new file, `test/utils/hiscore.spec.ts`, mocking `fetch`:
 - Allowed: `snooker` score 16, player `"Alice"` → exactly one POST to
   `/api/hiscore?ruletype=snooker&id=Alice`, `mode: "no-cors"`, `keepalive: true`,
   body containing `v=1`, `state` and `score`.
+- Traditional: threecushion score 9 with `practice: false` → one POST to
+  `/api/hiscore?ruletype=threecushion:traditional&id=Alice` (literal colon) with
+  body `?ruletype=threecushion&state=…&score=9&v=1&practice=false`.
+- Not traditional: threecushion with `practice: true`, and snooker with
+  `practice: false`, both stay unsuffixed and carry no `practice` in the body.
+- The fixture defaults to `practice: true`, so no other case changes.
 - Blocked, no fetch: snooker 15; `"Anon"` and `"Anon-EN"`; empty name;
   `localhost`/`127.0.0.1`; sagu + speedrun.
 - Allowed edge: lowercase `"anon"` is not the `Anon` prefix.
