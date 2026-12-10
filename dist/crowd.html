@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crucible Snooker Arena — Three.js</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #090b10;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #f1f5f9;
+      user-select: none;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Sleek HUD Overlay */
+    .hud-panel {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgb(15 23 42 / 78%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 12px;
+      padding: 14px 18px;
+      min-width: 210px;
+      box-shadow: 0 10px 25px rgb(0 0 0 / 45%);
+      pointer-events: auto;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-title-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .hud-stats {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 16px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .hud-stat-value {
+      font-family: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      font-weight: 600;
+      color: #f8fafc;
+      text-align: right;
+    }
+
+    /* Cheer Button Container */
+    .controls-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .cheer-btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px rgb(225 29 72 / 40%), inset 0 1px 1px rgb(255 255 255 / 30%);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cheer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgb(225 29 72 / 55%), inset 0 1px 1px rgb(255 255 255 / 35%);
+      filter: brightness(1.08);
+    }
+
+    .cheer-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .cheer-btn.cheering {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 8px 24px rgb(245 158 11 / 55%);
+    }
+
+    .hint-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgb(15 23 42 / 65%);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 9999px;
+      padding: 8px 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    @media (width <= 600px) {
+      .hint-badge {
+        display: none;
+      }
+
+      .hud-panel {
+        top: 10px;
+        left: 10px;
+        padding: 10px 14px;
+        min-width: 175px;
+      }
+
+      .cheer-btn {
+        padding: 12px 26px;
+        font-size: 14px;
+      }
+    }
+  </style>
+
+  <!-- Three.js v0.187.0 Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container">
+    <!-- Performance & Scene HUD -->
+    <div class="hud-panel">
+      <div class="hud-title">
+        <span class="hud-title-dot"></span>
+        Crucible Arena
+      </div>
+      <div class="hud-stats">
+        <span>Triangles</span>
+        <span class="hud-stat-value" id="stat-triangles">0</span>
+        <span>Draw Calls</span>
+        <span class="hud-stat-value" id="stat-calls">0</span>
+        <span>FPS</span>
+        <span class="hud-stat-value" id="stat-fps">60</span>
+        <span>Spectators</span>
+        <span class="hud-stat-value" id="stat-crowd">0</span>
+      </div>
+    </div>
+
+    <div class="hint-badge">Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan</div>
+
+    <!-- Cheer Button -->
+    <div class="controls-bar">
+      <button id="cheer-btn" class="cheer-btn" type="button">
+        <span>👏</span>
+        <span id="cheer-btn-text">Cheer!</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // Set Z as the global up axis for all Three.js objects
+    THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+
+    // =========================================================================
+    // 1. SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x090b10);
+    scene.fog = new THREE.FogExp2(0x090b10, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(
+      50,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      120
+    );
+    camera.up.set(0, 0, 1);
+    camera.position.set(0, -11, 7.5);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = false; // Explicitly disabled per requirements
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    container.appendChild(renderer.domElement);
+
+    // OrbitControls with damping and floor-clipping constraint (Z-up)
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 0, 1.5);
+    controls.minDistance = 2.5;
+    controls.maxDistance = 24;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04; // Prevent clipping below XY floor
+
+    // =========================================================================
+    // 2. LIGHTING (ARENA AMBIENT & CROWD FILL)
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0x94a3b8, 0x1e1b24, 0.7);
+    scene.add(hemiLight);
+
+    const ambientLight = new THREE.AmbientLight(0x404050, 0.45);
+    scene.add(ambientLight);
+
+    // Subtle rim light for crowd depth (positioned along +Z)
+    const crowdFill = new THREE.PointLight(0x60a5fa, 18, 28, 1.4);
+    crowdFill.position.set(0, 0, 8);
+    scene.add(crowdFill);
+
+    // =========================================================================
+    // 3. ARENA FLOOR & CARPET (XY PLANE, Z = 0)
+    // =========================================================================
+    const arenaFloorGeo = new THREE.PlaneGeometry(36, 36);
+    const arenaFloorMat = new THREE.MeshLambertMaterial({ color: 0x14171f });
+    const arenaFloor = new THREE.Mesh(arenaFloorGeo, arenaFloorMat);
+    scene.add(arenaFloor);
+
+    // Subtle dark-red carpet in the center of the arena
+    const carpetGeo = new THREE.PlaneGeometry(6.4, 4.6);
+    const carpetMat = new THREE.MeshLambertMaterial({ color: 0x3b1219 });
+    const carpet = new THREE.Mesh(carpetGeo, carpetMat);
+    carpet.position.z = 0.01;
+    scene.add(carpet);
+
+    const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
+
+    // =========================================================================
+    // 4. 4-TIER CRUCIBLE ARENA & INSTANCED SEATED CROWD (Z-UP)
+    // =========================================================================
+    const tiers = 4;
+    const tierHeight = 0.65;
+    const tierDepth = 0.95;
+    const innerHalfW = 3.8; // Distance from center to first tier on X
+    const innerHalfD = 2.9; // Distance from center to first tier on Y
+
+    // Custom open L-shaped riser BufferGeometry in Z-up
+    // Top tread (+Z) + inner vertical face (+Y) only, 4 triangles
+    const riserGeo = new THREE.BufferGeometry();
+    const riserPositions = new Float32Array([
+      // Top tread (z = +0.5, normal +Z)
+      -0.5, -0.5,  0.5,
+       0.5, -0.5,  0.5,
+       0.5,  0.5,  0.5,
+
+      -0.5, -0.5,  0.5,
+       0.5,  0.5,  0.5,
+      -0.5,  0.5,  0.5,
+
+      // Inner vertical riser (y = +0.5, normal +Y)
+      -0.5,  0.5, -0.5,
+       0.5,  0.5,  0.5,
+       0.5,  0.5, -0.5,
+
+      -0.5,  0.5, -0.5,
+      -0.5,  0.5,  0.5,
+       0.5,  0.5,  0.5
+    ]);
+    riserGeo.setAttribute('position', new THREE.BufferAttribute(riserPositions, 3));
+    riserGeo.computeVertexNormals();
+
+    const riserMat = new THREE.MeshLambertMaterial({ color: 0x1e293b, flatShading: true });
+    const riserMesh = new THREE.InstancedMesh(riserGeo, riserMat, tiers * 4);
+    let riserIdx = 0;
+
+    // Collect spectator seat positions & orientations
+    const spectatorSeats = [];
+    const seatSpacing = 0.46;
+
+    for (let t = 0; t < tiers; t++) {
+      const h = (t + 1) * tierHeight;
+      const offsetX = innerHalfW + t * tierDepth;
+      const offsetY = innerHalfD + t * tierDepth;
+
+      const spanX = (innerHalfW + t * tierDepth) * 2 + tierDepth * 2;
+      const spanY = (innerHalfD + t * tierDepth) * 2;
+
+      // South riser (y < 0, faces +Y toward center)
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(spanX, tierDepth, h);
+      dummy.position.set(0, -(offsetY + tierDepth / 2), h / 2);
+      dummy.updateMatrix();
+      riserMesh.setMatrixAt(riserIdx++, dummy.matrix);
+
+      // North riser (y > 0, rotated 180 deg around Z to face -Y toward center)
+      dummy.rotation.set(0, 0, Math.PI);
+      dummy.position.set(0, offsetY + tierDepth / 2, h / 2);
+      dummy.updateMatrix();
+      riserMesh.setMatrixAt(riserIdx++, dummy.matrix);
+
+      // West riser (x < 0, rotated -90 deg around Z to face +X toward center)
+      dummy.rotation.set(0, 0, -Math.PI / 2);
+      dummy.scale.set(spanY, tierDepth, h);
+      dummy.position.set(-(offsetX + tierDepth / 2), 0, h / 2);
+      dummy.updateMatrix();
+      riserMesh.setMatrixAt(riserIdx++, dummy.matrix);
+
+      // East riser (x > 0, rotated +90 deg around Z to face -X toward center)
+      dummy.rotation.set(0, 0, Math.PI / 2);
+      dummy.position.set(offsetX + tierDepth / 2, 0, h / 2);
+      dummy.updateMatrix();
+      riserMesh.setMatrixAt(riserIdx++, dummy.matrix);
+
+      // Populate seats along South & North tiers
+      const countX = Math.floor((spanX - 0.6) / seatSpacing);
+      for (let i = 0; i < countX; i++) {
+        const sx = -((countX - 1) * seatSpacing) / 2 + i * seatSpacing;
+        // South (facing +Y) — leave ~15% of seats empty
+        if (Math.random() > 0.15) {
+          spectatorSeats.push({
+            x: sx,
+            y: -(offsetY + tierDepth * 0.5),
+            z: h,
+            rotZ: 0,
+            scaleW: 0.88 + Math.random() * 0.26,
+            scaleH: 0.88 + Math.random() * 0.26
+          });
+        }
+        // North (facing -Y) — leave ~15% of seats empty
+        if (Math.random() > 0.15) {
+          spectatorSeats.push({
+            x: sx,
+            y: offsetY + tierDepth * 0.5,
+            z: h,
+            rotZ: Math.PI,
+            scaleW: 0.88 + Math.random() * 0.26,
+            scaleH: 0.88 + Math.random() * 0.26
+          });
+        }
+      }
+
+      // Populate seats along West & East tiers
+      const countY = Math.floor((spanY - 0.4) / seatSpacing);
+      for (let i = 0; i < countY; i++) {
+        const sy = -((countY - 1) * seatSpacing) / 2 + i * seatSpacing;
+        // West (facing +X) — leave ~15% of seats empty
+        if (Math.random() > 0.15) {
+          spectatorSeats.push({
+            x: -(offsetX + tierDepth * 0.5),
+            y: sy,
+            z: h,
+            rotZ: -Math.PI / 2,
+            scaleW: 0.88 + Math.random() * 0.26,
+            scaleH: 0.88 + Math.random() * 0.26
+          });
+        }
+        // East (facing -X) — leave ~15% of seats empty
+        if (Math.random() > 0.15) {
+          spectatorSeats.push({
+            x: offsetX + tierDepth * 0.5,
+            y: sy,
+            z: h,
+            rotZ: Math.PI / 2,
+            scaleW: 0.88 + Math.random() * 0.26,
+            scaleH: 0.88 + Math.random() * 0.26
+          });
+        }
+      }
+    }
+
+    riserMesh.instanceMatrix.needsUpdate = true;
+    scene.add(riserMesh);
+
+    // Instanced Seated Crowd (Bodies + Heads = 2 Draw Calls total)
+    const crowdCount = spectatorSeats.length;
+    document.getElementById('stat-crowd').textContent = crowdCount.toString();
+
+    // Helper: Z-up Box BufferGeometry with back-facing (-Y) face removed (5 faces = 10 triangles)
+    function createOpenBackBox(w, d, h) {
+      const hw = w / 2, hd = d / 2, hh = h / 2;
+      const positions = new Float32Array([
+        // Front (+Y)
+        -hw,  hd, -hh,   hw,  hd,  hh,   hw,  hd, -hh,
+        -hw,  hd, -hh,  -hw,  hd,  hh,   hw,  hd,  hh,
+        // Right (+X)
+         hw,  hd, -hh,   hw, -hd,  hh,   hw, -hd, -hh,
+         hw,  hd, -hh,   hw,  hd,  hh,   hw, -hd,  hh,
+        // Left (-X)
+        -hw, -hd, -hh,  -hw,  hd,  hh,  -hw,  hd, -hh,
+        -hw, -hd, -hh,  -hw, -hd,  hh,  -hw,  hd,  hh,
+        // Top (+Z)
+        -hw, -hd,  hh,   hw, -hd,  hh,   hw,  hd,  hh,
+        -hw, -hd,  hh,   hw,  hd,  hh,  -hw,  hd,  hh,
+        // Bottom (-Z)
+        -hw, -hd, -hh,   hw,  hd, -hh,   hw, -hd, -hh,
+        -hw, -hd, -hh,  -hw,  hd, -hh,   hw,  hd, -hh
+      ]);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // 5-face cube body (no back face)
+    const bodyGeo = createOpenBackBox(0.34, 0.24, 0.44);
+
+    const bodyMat = new THREE.MeshLambertMaterial({ flatShading: true });
+    const bodiesMesh = new THREE.InstancedMesh(bodyGeo, bodyMat, crowdCount);
+
+    // 5-face cube head (no back face)
+    const headGeo = createOpenBackBox(0.18, 0.18, 0.18);
+
+    const headMat = new THREE.MeshLambertMaterial({ flatShading: true });
+    const headsMesh = new THREE.InstancedMesh(headGeo, headMat, crowdCount);
+
+    const shirtPalette = [
+      0x1d4ed8, 0xb91c1c, 0x047857, 0x6d28d9, 0xd97706,
+      0x334155, 0xbe185d, 0x0f766e, 0xe2e8f0, 0x1e293b
+    ];
+    const skinPalette = [0xfde68a, 0xfcd34d, 0xd97706, 0x92400e, 0xfecaca];
+
+    // Precompute per-spectator random phase & amplitude for cheering
+    const cheerPhases = new Float32Array(crowdCount);
+    const cheerSpeeds = new Float32Array(crowdCount);
+
+    for (let i = 0; i < crowdCount; i++) {
+      const seat = spectatorSeats[i];
+      cheerPhases[i] = Math.random() * Math.PI * 2;
+      cheerSpeeds[i] = 10 + Math.random() * 6;
+
+      // Body
+      dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH);
+      dummy.rotation.set(0, 0, seat.rotZ);
+      dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH);
+      dummy.updateMatrix();
+      bodiesMesh.setMatrixAt(i, dummy.matrix);
+      bodiesMesh.setColorAt(
+        i,
+        color.setHex(shirtPalette[Math.floor(Math.random() * shirtPalette.length)])
+      );
+
+      // Head
+      dummy.position.set(seat.x, seat.y, seat.z + 0.46 * seat.scaleH);
+      dummy.updateMatrix();
+      headsMesh.setMatrixAt(i, dummy.matrix);
+      headsMesh.setColorAt(
+        i,
+        color.setHex(skinPalette[Math.floor(Math.random() * skinPalette.length)])
+      );
+    }
+
+    bodiesMesh.instanceMatrix.needsUpdate = true;
+    bodiesMesh.instanceColor.needsUpdate = true;
+    headsMesh.instanceMatrix.needsUpdate = true;
+    headsMesh.instanceColor.needsUpdate = true;
+
+    scene.add(bodiesMesh);
+    scene.add(headsMesh);
+
+    // =========================================================================
+    // 5. CHEER ANIMATION LOGIC (Z-UP)
+    // =========================================================================
+    const cheerBtn = document.getElementById('cheer-btn');
+    const cheerBtnText = document.getElementById('cheer-btn-text');
+
+    let isCheering = false;
+    let cheerElapsed = 0;
+    const cheerDuration = 3.2; // seconds
+
+    cheerBtn.addEventListener('click', () => {
+      isCheering = true;
+      cheerElapsed = 0;
+      cheerBtn.classList.add('cheering');
+      cheerBtnText.textContent = 'Cheering!';
+    });
+
+    function updateCrowdAnimation(dt) {
+      if (!isCheering) return;
+
+      cheerElapsed += dt;
+      if (cheerElapsed >= cheerDuration) {
+        isCheering = false;
+        cheerElapsed = 0;
+        cheerBtn.classList.remove('cheering');
+        cheerBtnText.textContent = 'Cheer!';
+
+        // Reset all spectators cleanly to their seated positions
+        for (let i = 0; i < crowdCount; i++) {
+          const seat = spectatorSeats[i];
+          dummy.rotation.set(0, 0, seat.rotZ);
+          dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH);
+
+          dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH);
+          dummy.updateMatrix();
+          bodiesMesh.setMatrixAt(i, dummy.matrix);
+
+          dummy.position.set(seat.x, seat.y, seat.z + 0.46 * seat.scaleH);
+          dummy.updateMatrix();
+          headsMesh.setMatrixAt(i, dummy.matrix);
+        }
+        bodiesMesh.instanceMatrix.needsUpdate = true;
+        headsMesh.instanceMatrix.needsUpdate = true;
+        return;
+      }
+
+      // Smooth envelope: quick ramp up, gradual settle down
+      const progress = cheerElapsed / cheerDuration;
+      const envelope = Math.sin(progress * Math.PI) * (1 - progress * 0.35);
+
+      for (let i = 0; i < crowdCount; i++) {
+        const seat = spectatorSeats[i];
+        const phase = cheerPhases[i];
+        const speed = cheerSpeeds[i];
+
+        const jump = Math.abs(Math.sin(cheerElapsed * speed + phase)) * 0.13 * envelope;
+        const sway = Math.sin(cheerElapsed * (speed * 0.6) + phase) * 0.11 * envelope;
+
+        dummy.rotation.set(0, sway, seat.rotZ);
+        dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH);
+
+        // Body
+        dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH + jump);
+        dummy.updateMatrix();
+        bodiesMesh.setMatrixAt(i, dummy.matrix);
+
+        // Head
+        dummy.position.set(seat.x, seat.y, seat.z + 0.46 * seat.scaleH + jump * 1.08);
+        dummy.updateMatrix();
+        headsMesh.setMatrixAt(i, dummy.matrix);
+      }
+
+      bodiesMesh.instanceMatrix.needsUpdate = true;
+      headsMesh.instanceMatrix.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // 6. HUD STATS & RENDER LOOP
+    // =========================================================================
+    const statTriangles = document.getElementById('stat-triangles');
+    const statCalls = document.getElementById('stat-calls');
+    const statFps = document.getElementById('stat-fps');
+
+    let lastTime = performance.now();
+    let frameCount = 0;
+    let fpsAccumulator = 0;
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      // Update FPS counter every ~0.25s
+      frameCount++;
+      fpsAccumulator += dt;
+      if (fpsAccumulator >= 0.25) {
+        const fps = Math.round(frameCount / fpsAccumulator);
+        statFps.textContent = fps.toString();
+        frameCount = 0;
+        fpsAccumulator = 0;
+      }
+
+      updateCrowdAnimation(dt);
+      controls.update();
+
+      renderer.render(scene, camera);
+
+      // Update live renderer stats
+      statTriangles.textContent = renderer.info.render.triangles.toLocaleString();
+      statCalls.textContent = renderer.info.render.calls.toString();
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Start loop
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
