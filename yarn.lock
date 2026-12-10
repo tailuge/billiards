@@ -1996,12 +1996,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tailuge/messaging@npm:1.57.0":
-  version: 1.57.0
-  resolution: "@tailuge/messaging@npm:1.57.0"
+"@tailuge/messaging@npm:1.58.0":
+  version: 1.58.0
+  resolution: "@tailuge/messaging@npm:1.58.0"
   dependencies:
     lit: "npm:^3.3.3"
-  checksum: 10c0/410ad8007066359641657fcd9a9af8304d7d8658fea0d86865d33979b9cd2ef4b23023124e1af168d63606a39f0f1326585ce04c53c861b847884b3f9dee9021
+  checksum: 10c0/a759a1a5fa7452faee48ef0aa76eb390ec2fdeb23ef0d4d48dd0e442cd1f965fc353db729fb17582053d377b631bbeaf3c9b7385150df7487f69a43ad4a4ff2f
   languageName: node
   linkType: hard
 
@@ -3211,20 +3211,20 @@ __metadata:
     "@eslint/js": "npm:10.0.1"
     "@swc/core": "npm:1.16.30"
     "@swc/jest": "npm:0.2.39"
-    "@tailuge/messaging": "npm:1.57.0"
+    "@tailuge/messaging": "npm:1.58.0"
     "@testing-library/dom": "npm:10.4.2"
     "@types/chai": "npm:5.2.3"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:26.6.11"
     "@types/three": "npm:0.187.0"
-    canvas: "npm:3.2.4"
+    canvas: "npm:3.2.5"
     chai: "npm:6.3.0"
     concurrently: "npm:10.1.0"
     eslint: "npm:10.16.0"
     eslint-plugin-html: "npm:8.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     fflate: "npm:0.8.4"
-    html-validate: "npm:11.27.0"
+    html-validate: "npm:11.28.0"
     http-server: "npm:^14.1.1"
     interactjs: "npm:1.10.29"
     jest: "npm:30.5.2"
@@ -3462,14 +3462,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"canvas@npm:3.2.4":
-  version: 3.2.4
-  resolution: "canvas@npm:3.2.4"
+"canvas@npm:3.2.5":
+  version: 3.2.5
+  resolution: "canvas@npm:3.2.5"
   dependencies:
     node-addon-api: "npm:^7.0.0"
     node-gyp: "npm:latest"
     prebuild-install: "npm:^7.1.3"
-  checksum: 10c0/78e7f5cf927935c1dfef8e03792186d4b8022c4bed679b6f5bdbb8c096a8e76e356cac9bebe49dc9f7a65cd27e009f7de8a1d226024f06575439378f41b84aa1
+  checksum: 10c0/89ee35237f68421cc35e09c351202650b963db94b9de6b26f17fec193e60ab57026acbaf7a374e9809ac620ba84823ceed5808dbfc766501b40beb58018dc0c9
   languageName: node
   linkType: hard
 
@@ -4897,9 +4897,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-validate@npm:11.27.0":
-  version: 11.27.0
-  resolution: "html-validate@npm:11.27.0"
+"html-validate@npm:11.28.0":
+  version: 11.28.0
+  resolution: "html-validate@npm:11.28.0"
   dependencies:
     "@html-validate/stylish": "npm:^6.0.0"
     "@sidvind/better-ajv-errors": "npm:7.0.0"
@@ -4926,7 +4926,7 @@ __metadata:
       optional: true
   bin:
     html-validate: bin/html-validate.mjs
-  checksum: 10c0/e8f94d2bdfb853d1da6b05dc52398dc92f28afd2bfd0a08af48e30fcdeccf41ddeb744992db683815311e34cd9fd32f4dbf5e25f8f3c19fe0560cd2d99022e57
+  checksum: 10c0/39090bafa43a5b113dd85f09391c9aca3986ffe934c803c8426ac2aeb9f56498d8bdfc505d158fcc756ebc471e199c6a931a931a102804be613ad0d18ea79e60
   languageName: node
   linkType: hard
 
