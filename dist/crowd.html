@@ -16,7 +16,7 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background-color: #090b10;
+        background-color: #000;
         font-family:
           Inter,
           -apple-system,
@@ -345,6 +345,7 @@
     <script type="module">
       import * as THREE from "three"
       import { OrbitControls } from "three/addons/controls/OrbitControls.js"
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
 
       // Set Z as the global up axis for all Three.js objects
       THREE.Object3D.DEFAULT_UP.set(0, 0, 1)
@@ -378,7 +379,7 @@
       const container = document.getElementById("canvas-container")
 
       const scene = new THREE.Scene()
-      scene.background = new THREE.Color(0x090b10)
+      scene.background = new THREE.Color(0x000000)
 
       const camera = new THREE.PerspectiveCamera(
         45, // the game camera's base fov (Camera.aimView narrows it to 40)
@@ -411,82 +412,73 @@
       controls.maxPolarAngle = Math.PI / 2 - 0.04 // never below the floor
 
       // =========================================================================
-      // 2. LIGHTING — the game's own rig, exactly as View.initialiseScene and
-      //    TableMesh.generateTable build it: green ambient under a warm point
-      //    light R * 50 above the bed. Crowd.ts adds no lights of its own.
+      // 2. LIGHTING — View.initialiseScene adds the green ambient and nothing
+      //    else: the warm lights come with the table model itself
+      //    (KHR_lights_punctual), so adding one here doubles the brightness.
       // =========================================================================
       scene.add(new THREE.AmbientLight(0x009922, 0.3))
 
-      const tableLight = new THREE.PointLight(0xf0f0e8, 22)
-      tableLight.position.set(0, 0, R * 50)
-      scene.add(tableLight)
-
       // =========================================================================
-      // 3. TABLE — the table from TableMesh.generateTable at `params.tableSize`:
-      //    a 20R cloth slab whose top face sits one radius under the ball
-      //    centres, plus six cushion blocks gapped either side of each pocket.
+      // 3. TABLE — the game's own model, models/p8.min.gltf: the asset
+      //    eightball and nineball load, with its cloth, cushion and wood
+      //    materials and the two warm lights baked in. `importGltf` scales it
+      //    by R / 0.5. The 6 ft bed is not a uniform scale: eightball.ts
+      //    stretches the model with scaleTableModel(scene, -2800, -1350),
+      //    reproduced here so the preview matches the game.
       // =========================================================================
-      let tableGroup = null
+      const MODEL_EXTENT_X = 16000
+      const MODEL_EXTENT_Y = 9200
 
-      function createTable() {
-        const group = new THREE.Group()
-        const cloth = new THREE.MeshPhongMaterial({
-          color: 0x243599,
-          flatShading: true,
+      /** src/utils/table-scaler.ts, applied the way eightball.ts applies it. */
+      function stretchTableModel(model, stretchX, stretchY) {
+        const group = model.children[0]
+        if (!group) return
+
+        model.traverse((child) => {
+          if (!child.isMesh || !child.geometry?.attributes.position) return
+          // Clone: the glTF shares geometry between meshes.
+          const geometry = child.geometry.clone()
+          child.geometry = geometry
+          const position = geometry.attributes.position
+
+          for (let i = 0; i < position.count; i++) {
+            const x = position.getX(i)
+            const y = position.getY(i)
+            if (x > MODEL_EXTENT_X * 0.6) {
+              position.setX(i, x + 2 * stretchX)
+            } else if (x > MODEL_EXTENT_X * 0.4) {
+              position.setX(i, x + stretchX)
+            }
+            if (y > MODEL_EXTENT_Y * 0.75) {
+              position.setY(i, y + 2 * stretchY)
+            } else if (y > MODEL_EXTENT_Y * 0.25) {
+              position.setY(i, y + stretchY)
+            }
+          }
+
+          position.needsUpdate = true
+          geometry.computeBoundingBox()
+          geometry.computeBoundingSphere()
         })
-        const cushion = new THREE.MeshPhongMaterial({
-          color: 0x4455a9,
-          flatShading: true,
-        })
 
-        const thickness = (R * 10) / 0.5
-        const bed = new THREE.Mesh(
-          new THREE.BoxGeometry(2 * X, 2 * Y, thickness),
-          cloth
-        )
-        bed.position.set(0, 0, -R - thickness / 2)
-        group.add(bed)
-
-        // Cushion cross-section and the pocket gaps, TableMesh's own numbers.
-        const d = (R * 1) / 0.5
-        const h = (R * 0.75) / 0.5
-        const e = (-R * 0.25) / 0.5 / 2
-        const knuckleInset = (R * 1.6) / 0.5
-        const middleInset = (R * 1.385) / 0.5
-        const lengthN = Math.abs(middleInset + knuckleInset - X)
-        const lengthE = 2 * Y - 2 * knuckleInset
-
-        const block = (x, y, w, depth) => {
-          const mesh = new THREE.Mesh(
-            new THREE.BoxGeometry(w, depth, h),
-            cushion
-          )
-          mesh.position.set(x, y, e)
-          group.add(mesh)
-        }
-
-        block(X + d / 2, 0, d, lengthE)
-        block(-X - d / 2, 0, d, lengthE)
-        block(-X / 2, Y + d / 2, lengthN, d)
-        block(-X / 2, -Y - d / 2, lengthN, d)
-        block(X / 2, Y + d / 2, lengthN, d)
-        block(X / 2, -Y - d / 2, lengthN, d)
-
-        return group
+        group.position.x -= stretchX * group.scale.x
+        group.position.y -= stretchY * group.scale.y
       }
 
-      /** Swap the table for the current `params.tableSize` and free the old one. */
+      let tableGroup = null
+
+      /** Load the pool table for the current `params.tableSize`. */
       function rebuildTable() {
-        if (tableGroup) {
-          tableGroup.traverse((object) => {
-            if (!object.isMesh) return
-            object.geometry.dispose()
-            object.material.dispose()
-          })
-          scene.remove(tableGroup)
-        }
-        tableGroup = createTable()
-        scene.add(tableGroup)
+        new GLTFLoader().load("models/p8.min.gltf", (gltf) => {
+          if (tableGroup) scene.remove(tableGroup)
+          const scale = R / 0.5
+          gltf.scene.scale.set(scale, scale, scale)
+          if (params.tableSize === 6) {
+            stretchTableModel(gltf.scene, -2800, -1350)
+          }
+          tableGroup = gltf.scene
+          scene.add(tableGroup)
+        })
       }
 
       // =========================================================================
@@ -559,15 +551,15 @@
       // Lengths marked `inR` are multiples of the ball radius, as in crowd.ts.
       const params = {
         spectators: 135,
-        frontRow: 115, // R * 115 clearance from the cushion to tier one
+        frontRow: 80, // R * 80 clearance from the cushion to tier one
         tiers: 3,
         firstRowHeight: 0.41, // metres from the arena floor to tier one
         tierHeight: 0.36, // metres of rise per row
         tierDepth: 0.4, // metres of tread depth per row
         minPitch: 12.5, // R * 12.5 closest allowed seat spacing
         floorZ: -0.55, // arena floor this far under the bed, in metres
-        maxSize: 0.9, // tallest random figure scale, 0.9x a plain 1 m member
-        tableSize: 10, // feet; the table button switches 10ft and 6ft
+        maxSize: 0.7, // random figure scale runs from this up to 0.88
+        tableSize: 6, // feet; the table button switches 6ft and 10ft
       }
       applyTableSize()
 
@@ -639,7 +631,7 @@
         {
           key: "maxSize",
           label: "Max member size",
-          min: 0.9,
+          min: 0.5,
           max: 1.8,
           step: 0.01,
           text: (v) => `${v.toFixed(2)}×`,
@@ -656,7 +648,7 @@
         params[spec.key] = Math.min(spec.max, Math.max(spec.min, value))
       }
       // The table size is not a slider: only the two buttons' values are valid.
-      params.tableSize = query.get("tableSize") === "6" ? 6 : 10
+      params.tableSize = query.get("tableSize") === "10" ? 10 : 6
       applyTableSize()
 
       function syncUrl() {
@@ -664,7 +656,7 @@
         for (const spec of sliderSpecs) {
           search.set(spec.key, `${params[spec.key]}`)
         }
-        if (params.tableSize !== 10) {
+        if (params.tableSize !== 6) {
           search.set("tableSize", `${params.tableSize}`)
         }
         history.replaceState(null, "", `?${search}`)
@@ -675,7 +667,7 @@
         tableBtn.textContent = `Table: ${params.tableSize} ft`
       }
       tableBtn.addEventListener("click", () => {
-        params.tableSize = params.tableSize === 10 ? 6 : 10
+        params.tableSize = params.tableSize === 6 ? 10 : 6
         applyTableSize()
         rebuildTable()
         build()
@@ -815,7 +807,12 @@
       // =========================================================================
       // 7. GEOMETRY — floor mat, open L riser and 4-face figure from crowd.ts
       // =========================================================================
-      /** Arena floor and table mat as one vertex-coloured, single-draw-call mesh. */
+      /**
+       * Arena floor as one vertex-coloured, single-draw-call mesh: dark floor
+       * with the table footprint cut out, so the void under the table reads as
+       * its shadow, and a red carpet ring of `carpetWidth` around the hole that
+       * marks the floorline.
+       */
       function floorMesh() {
         const tiers = Math.round(params.tiers)
         const outer =
@@ -825,15 +822,15 @@
         const positions = []
         const colors = []
 
-        const quad = (halfW, halfD, z, hex) => {
+        const rect = (x0, y0, x1, y1, z, hex) => {
           tint.setHex(hex)
           const corners = [
-            [-halfW, -halfD],
-            [halfW, -halfD],
-            [halfW, halfD],
-            [-halfW, -halfD],
-            [halfW, halfD],
-            [-halfW, halfD],
+            [x0, y0],
+            [x1, y0],
+            [x1, y1],
+            [x0, y0],
+            [x1, y1],
+            [x0, y1],
           ]
           for (const [x, y] of corners) {
             positions.push(x, y, z)
@@ -841,8 +838,28 @@
           }
         }
 
-        quad(half, half, params.floorZ, 0x14171f)
-        quad(X + R * 12, Y + R * 12, params.floorZ + 0.005, 0x3b1219)
+        // The hole is the table's footprint plus 0.3 m per axis (0.15 m per side)
+        // for the cushions and rails beyond the bed, so it follows the 6ft and
+        // 10ft tables.
+        const holeX = X + 0.15
+        const holeY = Y + 0.15
+        const floorZ = params.floorZ
+
+        // Floor around the hole: two full-width strips plus the side strips.
+        rect(-half, holeY, half, half, floorZ, 0x14171f)
+        rect(-half, -half, half, -holeY, floorZ, 0x14171f)
+        rect(-half, -holeY, -holeX, holeY, floorZ, 0x14171f)
+        rect(holeX, -holeY, half, holeY, floorZ, 0x14171f)
+
+        // Carpet: the hole scaled up by `carpetWidth` on every side.
+        const carpetWidth = 0.7
+        const cx = holeX + carpetWidth
+        const cy = holeY + carpetWidth
+        const carpetZ = floorZ + 0.005
+        rect(-cx, holeY, cx, cy, carpetZ, 0x3b1219)
+        rect(-cx, -cy, cx, -holeY, carpetZ, 0x3b1219)
+        rect(-cx, -holeY, -holeX, holeY, carpetZ, 0x3b1219)
+        rect(holeX, -holeY, cx, holeY, carpetZ, 0x3b1219)
 
         const geometry = new THREE.BufferGeometry()
         geometry.setAttribute(

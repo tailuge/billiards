@@ -166,7 +166,7 @@ export class BrowserContainer {
       isSinglePlayer,
       examMode: this.examMode,
       portraitMode: {
-        roomVisible: !this.localMesh,
+        roomVisible: !this.localMesh && !Session.getInstance().tournamentId,
         singlePlayer: isSinglePlayer,
         replay: !!this.replay,
       },

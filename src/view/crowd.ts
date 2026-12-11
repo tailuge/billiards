@@ -26,17 +26,17 @@ const shirtPalette = [
   0x0f766e, 0xe2e8f0, 0x1e293b,
 ]
 const skinPalette = [0xfde68a, 0xfcd34d, 0xd97706, 0x92400e, 0xfecaca]
-const tournamentShirtPalette = [0x111827, 0x1f2937, 0x0b0f14, 0x374151]
 
 /**
- * Tiered stands that stand in for the room when the page is opened with
- * `?crowd=N`: the floor the table stands on, three rows of risers and an
- * instanced seated crowd of N spectators, all facing the table.
+ * Tiered stands that stand in for the room in arena mode: the floor the table
+ * stands on, three rows of risers and an instanced seated crowd of spectators,
+ * all facing the table.
  *
  * Seating is solved around the configured table, so the arena is the right size
- * for any rule or `?tableSize=`. Only the seat count comes from outside; the
- * measurements below are tuned here, and the crowd is clamped to what the tiers
- * hold rather than growing more rows than a stand would have.
+ * for any rule or `?tableSize=`. The seat count defaults to
+ * `defaultSpectators`; the measurements below are tuned here, and the crowd is
+ * clamped to what the tiers hold rather than growing more rows than a stand
+ * would have.
  *
  * The crowd only moves while a cheer runs, which `cheer()` starts and the
  * render update ticks with `update()`, so idle frames cost a guard and the
@@ -44,8 +44,9 @@ const tournamentShirtPalette = [0x111827, 0x1f2937, 0x0b0f14, 0x374151]
  */
 export class Crowd {
   // Layout knobs, in metres. Tune these; callers only choose how many people.
+  private static readonly defaultSpectators = 135
   private static readonly floorZ = -0.55
-  private static readonly frontRow = R * 115
+  private static readonly frontRow = R * 80
   private static readonly tiers = 3
   // Height of the first tread over the arena floor, then the rise and tread
   // depth of each further row.
@@ -53,8 +54,8 @@ export class Crowd {
   private static readonly tierHeight = 0.36
   private static readonly tierDepth = 0.4
   private static readonly minPitch = R * 12.5
-  // Tallest random figure scale; widths and heights draw from 0.88 up to this.
-  private static readonly maxSize = 0.9
+  // Random figure scale; widths and heights draw between this and 0.88.
+  private static readonly maxSize = 0.7
   private static readonly cheerDuration = 3.2
 
   readonly seats: readonly CrowdSeat[]
@@ -75,7 +76,7 @@ export class Crowd {
   private elapsed = 0
   private cheering = false
 
-  constructor(spectators: number) {
+  constructor(spectators: number = Crowd.defaultSpectators) {
     const outer = Crowd.frontRow + Crowd.tiers * Crowd.tierDepth
     this.xWall = TableGeometry.X + outer
     this.yWall = TableGeometry.Y + outer
@@ -92,19 +93,9 @@ export class Crowd {
     this.phases = new Float32Array(this.placed)
     this.speeds = new Float32Array(this.placed)
     for (let i = 0; i < this.placed; i++) {
-      this.phases[i] = Crowd.noise(i) * Math.PI * 2
-      this.speeds[i] = 10 + Crowd.noise(i + 137) * 6
+      this.phases[i] = Math.random() * Math.PI * 2
+      this.speeds[i] = 10 + Math.random() * 6
     }
-  }
-
-  /** The arena named by `?crowd=N`, or undefined when the parameter is absent. */
-  static fromUrl(): Crowd | undefined {
-    const params = new URLSearchParams(globalThis.location?.search ?? "")
-    const raw = params.get("crowd")
-    if (raw === null) return undefined
-    const count = Number.parseInt(raw, 10)
-    if (!Number.isFinite(count) || count < 1) return undefined
-    return new Crowd(count)
   }
 
   /** Seat lines for each tier, sized from the current table geometry. */
@@ -155,10 +146,12 @@ export class Crowd {
     for (let t = 0; t < slots.length; t++) {
       const { ring, count } = slots[t]
       const empty = count - filled[t]
-      // Rank the slots, then leave the lowest ranks standing empty.
-      const order = Array.from({ length: count }, (_, i) => i).sort(
-        (a, b) => Crowd.noise(a + t * 1013.7) - Crowd.noise(b + t * 1013.7)
-      )
+      // Shuffle the slots, then leave the first ones standing empty.
+      const order = Array.from({ length: count }, (_, i) => i)
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[order[i], order[j]] = [order[j], order[i]]
+      }
       const holes = new Set(order.slice(0, empty))
       const spread = Crowd.maxSize - 0.88
 
@@ -170,8 +163,8 @@ export class Crowd {
           y: seat.y,
           z: ring.z,
           rotZ: seat.rotZ,
-          scaleW: 0.88 + Crowd.noise(seats.length * 2) * spread,
-          scaleH: 0.88 + Crowd.noise(seats.length * 2 + 1) * spread,
+          scaleW: 0.88 + Math.random() * spread,
+          scaleH: 0.88 + Math.random() * spread,
         })
       }
     }
@@ -190,12 +183,6 @@ export class Crowd {
     if (d < sideX) return { x: rx - d, y: ry, rotZ: Math.PI }
     d -= sideX
     return { x: -rx, y: ry - d, rotZ: -Math.PI / 2 }
-  }
-
-  /** Deterministic 0..1 from an index, so every reload seats the same crowd. */
-  private static noise(n: number): number {
-    const value = Math.sin(n * 12.9898) * 43758.5453
-    return value - Math.floor(value)
   }
 
   /** The arena: floor mat, risers and the seated crowd. No lights of its own. */
@@ -263,17 +250,18 @@ export class Crowd {
         new MeshLambertMaterial({ flatShading: true }),
         this.placed
       )
-      const shirts = tournament ? tournamentShirtPalette : shirtPalette
       const color = new Color()
       for (let i = 0; i < this.placed; i++) {
         bodies.setColorAt(
           i,
-          color.setHex(shirts[Math.floor(Crowd.noise(i + 7) * shirts.length)])
+          color.setHex(
+            shirtPalette[Math.floor(Math.random() * shirtPalette.length)]
+          )
         )
         heads.setColorAt(
           i,
           color.setHex(
-            skinPalette[Math.floor(Crowd.noise(i + 71) * skinPalette.length)]
+            skinPalette[Math.floor(Math.random() * skinPalette.length)]
           )
         )
       }
@@ -288,10 +276,19 @@ export class Crowd {
     return group
   }
 
-  /** Start the celebration; calling it again while one runs restarts it. */
+  /** Start the celebration. It loops until `stopCheer()`.
+   * Calling it again while one runs restarts it. */
   cheer(): void {
     this.cheering = true
     this.elapsed = 0
+  }
+
+  /** End the celebration and put everyone back in their seat. */
+  stopCheer(): void {
+    if (!this.cheering) return
+    this.cheering = false
+    this.elapsed = 0
+    this.seatAll()
   }
 
   get isCheering(): boolean {
@@ -299,22 +296,16 @@ export class Crowd {
   }
 
   /**
-   * Advance an active cheer. Callers tick this from the render update, which a
-   * caller should only do while the balls are stationary, so the animation can
-   * never overlap a shot.
+   * Advance an active cheer. `View.update` ticks this every frame. A cheer loops
+   * for as long as it is on, so the envelope returns to zero at each lap and the
+   * crowd never pops.
    */
   update(elapsed: number): void {
     const bodies = this.bodies
     const heads = this.heads
     if (!this.cheering || !bodies || !heads) return
 
-    this.elapsed += elapsed
-    if (this.elapsed >= Crowd.cheerDuration) {
-      this.cheering = false
-      this.elapsed = 0
-      this.seatAll()
-      return
-    }
+    this.elapsed = (this.elapsed + elapsed) % Crowd.cheerDuration
 
     const progress = this.elapsed / Crowd.cheerDuration
     const envelope = Math.sin(progress * Math.PI) * (1 - progress * 0.35)
@@ -369,7 +360,11 @@ export class Crowd {
     heads.instanceMatrix.needsUpdate = true
   }
 
-  /** Arena floor and table mat as one vertex-coloured, single-draw-call mesh. */
+  /**
+   * Arena floor as one vertex-coloured, single-draw-call mesh: the dark floor
+   * with the table footprint cut out, so the void under the table reads as its
+   * shadow, and a red carpet ring around the hole that marks the floorline.
+   */
   private floorMesh(tournament: boolean): Mesh {
     const outer =
       Crowd.frontRow + Crowd.tiers * Crowd.tierDepth + Crowd.tierDepth * 2
@@ -378,17 +373,22 @@ export class Crowd {
     const positions: number[] = []
     const colors: number[] = []
 
-    // Both quads are centred on the origin. The mat is lifted a hair off the
-    // floor so the two coplanar surfaces cannot z-fight.
-    const quad = (halfW: number, halfD: number, z: number, hex: number) => {
+    const rect = (
+      x0: number,
+      y0: number,
+      x1: number,
+      y1: number,
+      z: number,
+      hex: number
+    ) => {
       tint.setHex(hex)
       const corners = [
-        [-halfW, -halfD],
-        [halfW, -halfD],
-        [halfW, halfD],
-        [-halfW, -halfD],
-        [halfW, halfD],
-        [-halfW, halfD],
+        [x0, y0],
+        [x1, y0],
+        [x1, y1],
+        [x0, y0],
+        [x1, y1],
+        [x0, y1],
       ]
       for (const [x, y] of corners) {
         positions.push(x, y, z)
@@ -396,13 +396,28 @@ export class Crowd {
       }
     }
 
-    quad(half, half, Crowd.floorZ, tournament ? 0x000000 : 0x14171f)
-    quad(
-      TableGeometry.X + R * 12,
-      TableGeometry.Y + R * 12,
-      Crowd.floorZ + 0.005,
-      tournament ? 0x000000 : 0x3b1219
-    )
+    // The hole is the table's footprint plus 0.15 m per side for the cushions and
+    // rails beyond the bed, so it follows the 6 ft and 10 ft tables.
+    const holeX = TableGeometry.X + 0.15
+    const holeY = TableGeometry.Y + 0.15
+    const floorHex = tournament ? 0x000000 : 0x14171f
+
+    // Floor around the hole: two full-width strips plus the side strips.
+    rect(-half, holeY, half, half, Crowd.floorZ, floorHex)
+    rect(-half, -half, half, -holeY, Crowd.floorZ, floorHex)
+    rect(-half, -holeY, -holeX, holeY, Crowd.floorZ, floorHex)
+    rect(holeX, -holeY, half, holeY, Crowd.floorZ, floorHex)
+
+    // Carpet: the hole scaled up by `carpetWidth` on every side. It is lifted a
+    // hair off the floor so the two coplanar surfaces cannot z-fight.
+    const carpetWidth = 0.7
+    const cx = holeX + carpetWidth
+    const cy = holeY + carpetWidth
+    const carpetZ = Crowd.floorZ + 0.005
+    rect(-cx, holeY, cx, cy, carpetZ, 0x3b1219)
+    rect(-cx, -cy, cx, -holeY, carpetZ, 0x3b1219)
+    rect(-cx, -holeY, -holeX, holeY, carpetZ, 0x3b1219)
+    rect(holeX, -holeY, cx, holeY, carpetZ, 0x3b1219)
 
     const geometry = new BufferGeometry()
     geometry.setAttribute(

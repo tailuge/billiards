@@ -130,13 +130,14 @@ export class End extends Controller {
     this.container.lobbyIndicator.setTableId(undefined)
     this.container.lobbyIndicator.scheduleLeave(LOBBY_LEAVE_DELAY_MS)
 
+    // Both players get the same celebration. The arena crowd loops for as long
+    // as the End screen is up; outside the arena `crowd` is undefined and this
+    // is a no-op.
+    this.container.view.assets.crowd?.cheer()
+
     const wasBotWin = !this.result && Session.isBotMode()
     if (wasBotWin) {
       return
-    }
-
-    if (!this.result || MatchResultHelper.isWinner(this.result)) {
-      this.container.particles.initParticles(this.container.view.scene)
     }
 
     const highBreaks = MatchResultHelper.getHighBreaks(this.container)
@@ -160,12 +161,14 @@ export class End extends Controller {
   }
 
   override handleBegin(_: BeginEvent): Controller {
+    this.container.view.assets.crowd?.stopCheer()
     this.container.particles.dispose()
     return new Init(this.container)
   }
 
   override handleBreak(event: BreakEvent): Controller {
     if (event.init) {
+      this.container.view.assets.crowd?.stopCheer()
       this.container.table.updateFromShortSerialised(event.init)
       return new Replay(
         this.container,

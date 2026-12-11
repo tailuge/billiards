@@ -15,6 +15,8 @@ import { Sound } from "./sound"
 import { TableMesh } from "./tablemesh"
 import { TableGeometry } from "./tablegeometry"
 import { Room } from "./room"
+import { Crowd } from "./crowd"
+import { Session } from "../network/client/session"
 
 type TableCustomization = {
   texturePath?: string
@@ -69,7 +71,8 @@ export class Assets {
   ready
   rules: Rules
   background: Group
-  room: Room
+  room?: Room
+  crowd?: Crowd
   table: Mesh
 
   sound: Sound
@@ -90,8 +93,13 @@ export class Assets {
   loadFromWeb(ready) {
     this.ready = ready
     this.sound = new Sound(true, this.rules.rulename)
-    this.room = new Room()
-    this.background = this.room.generateRoom()
+    if (Session.getInstance().tournamentId) {
+      this.crowd = new Crowd()
+      this.background = this.crowd.generateRoom()
+    } else {
+      this.room = new Room()
+      this.background = this.room.generateRoom()
+    }
     importGltf(this.rules.asset, (m) => {
       this.rules.scaleTableModel?.(m.scene)
       const cfg = this.tableCustomizationForSize(this.tableSizeFromUrl())
