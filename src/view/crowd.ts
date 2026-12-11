@@ -44,15 +44,17 @@ const tournamentShirtPalette = [0x111827, 0x1f2937, 0x0b0f14, 0x374151]
  */
 export class Crowd {
   // Layout knobs, in metres. Tune these; callers only choose how many people.
-  private static readonly floorZ = -0.75
-  // The arena floor sits 0.75 m under the table bed; lifting the stands half
-  // that far keeps the front row below the bed without it sinking out of sight.
-  private static readonly plinth = -Crowd.floorZ / 2
-  private static readonly frontRow = R * 36
+  private static readonly floorZ = -0.55
+  private static readonly frontRow = R * 115
   private static readonly tiers = 3
-  private static readonly tierHeight = R * 5
-  private static readonly tierDepth = R * 14.5
-  private static readonly minPitch = R * 14
+  // Height of the first tread over the arena floor, then the rise and tread
+  // depth of each further row.
+  private static readonly firstRowHeight = 0.41
+  private static readonly tierHeight = 0.36
+  private static readonly tierDepth = 0.4
+  private static readonly minPitch = R * 12.5
+  // Tallest random figure scale; widths and heights draw from 0.88 up to this.
+  private static readonly maxSize = 0.9
   private static readonly cheerDuration = 3.2
 
   readonly seats: readonly CrowdSeat[]
@@ -116,58 +118,60 @@ export class Crowd {
         rx,
         ry,
         length: 4 * (rx + ry),
-        z: Crowd.floorZ + Crowd.plinth + (t + 1) * Crowd.tierHeight,
+        z: Crowd.floorZ + Crowd.firstRowHeight + t * Crowd.tierHeight,
       })
     }
     return rings
   }
 
   /**
-   * Seat the crowd around each tier's perimeter at an even pitch, so the
-   * requested count is honoured exactly until the stands run out of room at
-   * `minPitch`. Each tier's share is proportional to its perimeter.
+   * Fixed-pitch seating: every tier is a regular grid of slots at `minPitch`,
+   * and the spectators who did not come leave random empty seats in that grid.
+   * Spacing between neighbours never grows, which is what makes it read as a
+   * real stand instead of a scatter of people. Each tier is filled roughly in
+   * proportion to the slots it holds.
    */
   private static layout(
     rings: { rx: number; ry: number; length: number; z: number }[],
     wanted: number
   ): CrowdSeat[] {
-    const perimeter = rings.reduce((total, ring) => total + ring.length, 0)
-    const counts = rings.map((ring) =>
-      Math.floor((wanted * ring.length) / perimeter)
+    const slots = rings.map((ring) => ({
+      ring,
+      count: Math.floor(ring.length / Crowd.minPitch),
+    }))
+    const capacity = slots.reduce((total, tier) => total + tier.count, 0)
+    const filled = slots.map((tier) =>
+      capacity > 0 ? Math.floor((wanted * tier.count) / capacity) : 0
     )
 
-    let spare = wanted - counts.reduce((total, count) => total + count, 0)
-    let tier = 0
-    while (spare > 0) {
-      counts[tier % counts.length]++
-      tier++
-      spare--
-    }
-
-    // A proportional share can overshoot a small tier's own capacity; push the
-    // excess one tier further out.
-    for (let i = 0; i < counts.length - 1; i++) {
-      const limit = Math.floor(rings[i].length / Crowd.minPitch)
-      if (counts[i] <= limit) continue
-      counts[i + 1] += counts[i] - limit
-      counts[i] = limit
+    let spare = wanted - filled.reduce((total, count) => total + count, 0)
+    for (let t = 0; t < filled.length && spare > 0; t++) {
+      const add = Math.min(spare, slots[t].count - filled[t])
+      filled[t] += add
+      spare -= add
     }
 
     const seats: CrowdSeat[] = []
-    for (let t = 0; t < rings.length; t++) {
-      const ring = rings[t]
-      const count = counts[t]
-      if (count === 0) continue
-      const pitch = ring.length / count
+    for (let t = 0; t < slots.length; t++) {
+      const { ring, count } = slots[t]
+      const empty = count - filled[t]
+      // Rank the slots, then leave the lowest ranks standing empty.
+      const order = Array.from({ length: count }, (_, i) => i).sort(
+        (a, b) => Crowd.noise(a + t * 1013.7) - Crowd.noise(b + t * 1013.7)
+      )
+      const holes = new Set(order.slice(0, empty))
+      const spread = Crowd.maxSize - 0.88
+
       for (let i = 0; i < count; i++) {
-        const seat = Crowd.seatAt(ring.rx, ring.ry, (i + 0.5) * pitch)
+        if (holes.has(i)) continue
+        const seat = Crowd.seatAt(ring.rx, ring.ry, (i + 0.5) * Crowd.minPitch)
         seats.push({
           x: seat.x,
           y: seat.y,
           z: ring.z,
           rotZ: seat.rotZ,
-          scaleW: 0.88 + Crowd.noise(seats.length * 2) * 0.26,
-          scaleH: 0.88 + Crowd.noise(seats.length * 2 + 1) * 0.26,
+          scaleW: 0.88 + Crowd.noise(seats.length * 2) * spread,
+          scaleH: 0.88 + Crowd.noise(seats.length * 2 + 1) * spread,
         })
       }
     }
@@ -216,7 +220,7 @@ export class Crowd {
     )
     let index = 0
     for (let t = 0; t < tiers; t++) {
-      const h = Crowd.plinth + (t + 1) * tierHeight
+      const h = Crowd.firstRowHeight + t * tierHeight
       const offsetX = innerHalfW + t * tierDepth
       const offsetY = innerHalfD + t * tierDepth
       const spanX = offsetX * 2 + tierDepth * 2

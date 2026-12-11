@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crucible Snooker Arena — Three.js</title>
+    <title>Crucible Crowd — Three.js (crowd.ts layout)</title>
     <style>
       * {
         box-sizing: border-box;
@@ -91,6 +91,107 @@
         text-align: right;
       }
 
+      /* Layout tuner */
+      .tuner {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 264px;
+        background: rgb(15 23 42 / 78%);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: 0 10px 25px rgb(0 0 0 / 45%);
+        pointer-events: auto;
+      }
+
+      .tuner-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 8px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+
+      .tuner-row output {
+        font-family:
+          SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        font-weight: 600;
+        color: #f8fafc;
+        text-align: right;
+      }
+
+      .tuner input[type="range"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 4px;
+        accent-color: #38bdf8;
+        cursor: pointer;
+      }
+
+      .tuner-note {
+        font-size: 11px;
+        color: #94a3b8;
+        line-height: 1.4;
+      }
+
+      .table-btn {
+        appearance: none;
+        cursor: pointer;
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 8px 0;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #0f172a;
+        background: #38bdf8;
+        border: 1px solid #38bdf8;
+        border-radius: 8px;
+      }
+
+      .table-btn:hover {
+        filter: brightness(1.08);
+      }
+
+      /* Game camera presets */
+      .cam-bar {
+        position: absolute;
+        bottom: 92px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+
+      .cam-btn {
+        appearance: none;
+        cursor: pointer;
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #cbd5e1;
+        background: rgb(15 23 42 / 78%);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 9999px;
+      }
+
+      .cam-btn:hover {
+        color: #f8fafc;
+        border-color: rgb(56 189 248 / 60%);
+      }
+
+      .cam-btn.active {
+        color: #0f172a;
+        background: #38bdf8;
+        border-color: #38bdf8;
+      }
+
       /* Cheer Button Container */
       .controls-bar {
         position: absolute;
@@ -152,6 +253,27 @@
           min-width: 175px;
         }
 
+        .tuner {
+          top: auto;
+          right: 10px;
+          bottom: 84px;
+          width: 220px;
+          max-height: 56vh;
+          overflow-y: auto;
+          padding: 10px 12px;
+        }
+
+        .tuner-row {
+          margin-bottom: 8px;
+        }
+
+        .cam-bar {
+          bottom: 88px;
+          left: 10px;
+          transform: none;
+          flex-wrap: wrap;
+        }
+
         .cheer-btn {
           padding: 12px 26px;
           font-size: 14px;
@@ -185,8 +307,30 @@
           <span>FPS</span>
           <span class="hud-stat-value" id="stat-fps">60</span>
           <span>Spectators</span>
-          <span class="hud-stat-value" id="stat-crowd">0</span>
+          <span class="hud-stat-value" id="stat-crowd">0 / 0</span>
         </div>
+      </div>
+
+      <!-- Layout Tuner: every slider rebuilds the stands from scratch -->
+      <div class="tuner">
+        <div class="hud-title">Layout</div>
+        <button id="table-btn" class="table-btn" type="button">
+          Table: 10 ft
+        </button>
+        <div id="tuner-rows"></div>
+        <div class="tuner-note">
+          Fixed seat pitch around the table; missing spectators leave random
+          empty seats. Every knob is stored in the URL, so copying the address
+          shares the exact tuning.
+        </div>
+      </div>
+
+      <!-- Game camera presets (Camera.aimView / aimzView and CameraTop) -->
+      <div class="cam-bar">
+        <button class="cam-btn active" data-cam="aim" type="button">Aim</button>
+        <button class="cam-btn" data-cam="aimz" type="button">Aim-Z</button>
+        <button class="cam-btn" data-cam="top" type="button">Top</button>
+        <button class="cam-btn" data-cam="arena" type="button">Arena</button>
       </div>
 
       <!-- Cheer Button -->
@@ -206,17 +350,27 @@
       THREE.Object3D.DEFAULT_UP.set(0, 0, 1)
 
       // =========================================================================
-      // 0. GAME SCALE (matches src/model/physics/constants.ts + TableGeometry)
+      // 0. GAME SCALE (src/model/physics/constants.ts + TableGeometry)
       // =========================================================================
-      // The game works in metres sized in ball radii: R is the ball radius, and
-      // a full-size (10ft) table is 43R x 21R of play area plus an R cushion all
-      // round, so its footprint is 2.88 m x 1.44 m.
       const R = 0.03275
-      const tableHalfW = R * 43 + R // 1.44 m, table edge along X
-      const tableHalfD = R * 21 + R // 0.72 m, table edge along Y
-      const clearance = R * 36 // walkway from the table edge to tier one
-      const carpetHalfW = tableHalfW + R * 12 // 1.83 m
-      const carpetHalfD = tableHalfD + R * 12 // 1.11 m
+      // Play area and cushion edge, re-derived by `applyTableSize()` because the
+      // table button switches between the 10ft and 6ft pool table.
+      let tableX, tableY, X, Y
+
+      /** TableGeometry.configureForRule for the pool table at `params.tableSize`. */
+      function applyTableSize() {
+        const sizeScale = params.tableSize / 10
+        tableX = R * 43 * sizeScale // 1.41 m along X at 10 ft
+        tableY = R * 21 * sizeScale // 0.69 m along Y at 10 ft
+        X = tableX + R
+        Y = tableY + R
+      }
+
+      const shirtPalette = [
+        0x1d4ed8, 0xb91c1c, 0x047857, 0x6d28d9, 0xd97706, 0x334155, 0xbe185d,
+        0x0f766e, 0xe2e8f0, 0x1e293b,
+      ]
+      const skinPalette = [0xfde68a, 0xfcd34d, 0xd97706, 0x92400e, 0xfecaca]
 
       // =========================================================================
       // 1. SCENE, CAMERA, RENDERER & ORBIT CONTROLS
@@ -225,16 +379,14 @@
 
       const scene = new THREE.Scene()
       scene.background = new THREE.Color(0x090b10)
-      scene.fog = new THREE.FogExp2(0x090b10, 0.018)
 
       const camera = new THREE.PerspectiveCamera(
         45, // the game camera's base fov (Camera.aimView narrows it to 40)
         window.innerWidth / window.innerHeight,
-        R, // the game's near and far planes, R and R * 1000
+        R,
         R * 1000
       )
-      camera.up.set(0, 0, 1) // Z-up, as the game's camera and physics use
-      camera.position.set(0, -R * 420, R * 255)
+      camera.up.set(0, 0, 1)
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
@@ -243,53 +395,437 @@
         alpha: false,
       })
       renderer.setSize(window.innerWidth, window.innerHeight)
-      // Cap the backing-store scale: fragment cost grows with the pixel ratio squared,
-      // so 1.5 keeps ~44% fewer fragments than 2 on a 2x display.
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
-      // Same output pipeline as src/utils/webgl.ts: sRGB, no tone mapping, no shadows
+      // Same output pipeline as src/utils/webgl.ts
       renderer.outputColorSpace = THREE.SRGBColorSpace
       renderer.toneMapping = THREE.NoToneMapping
       renderer.shadowMap.enabled = false
       container.appendChild(renderer.domElement)
 
-      // OrbitControls with damping and floor-clipping constraint (Z-up)
       const controls = new OrbitControls(camera, renderer.domElement)
       controls.enableDamping = true
       controls.dampingFactor = 0.06
-      controls.target.set(0, 0, R * 46) // 1.5 m, the table area at centre stage
-      controls.minDistance = R * 76
-      controls.maxDistance = R * 700
-      controls.maxPolarAngle = Math.PI / 2 - 0.04 // Prevent clipping below XY floor
+      controls.target.set(0, 0, R * 20)
+      controls.minDistance = R * 2 // the aim preset sits only R * 22 out
+      controls.maxDistance = R * 500
+      controls.maxPolarAngle = Math.PI / 2 - 0.04 // never below the floor
 
       // =========================================================================
-      // 2. LIGHTING — the game's own rig (View.initialiseScene plus
-      //    TableMesh.generateTable): a green ambient wash under a warm point
-      //    light R * 50 above the table bed.
+      // 2. LIGHTING — the game's own rig, exactly as View.initialiseScene and
+      //    TableMesh.generateTable build it: green ambient under a warm point
+      //    light R * 50 above the bed. Crowd.ts adds no lights of its own.
       // =========================================================================
-      const ambientLight = new THREE.AmbientLight(0x009922, 0.3)
-      scene.add(ambientLight)
+      scene.add(new THREE.AmbientLight(0x009922, 0.3))
 
       const tableLight = new THREE.PointLight(0xf0f0e8, 22)
       tableLight.position.set(0, 0, R * 50)
       scene.add(tableLight)
 
-      // The game scene has no stands, so the tiers get a low fill of their own
-      // to stay readable from the back rows.
-      const standFill = new THREE.HemisphereLight(0x94a3b8, 0x1e1b24, 0.35)
-      scene.add(standFill)
+      // =========================================================================
+      // 3. TABLE — the table from TableMesh.generateTable at `params.tableSize`:
+      //    a 20R cloth slab whose top face sits one radius under the ball
+      //    centres, plus six cushion blocks gapped either side of each pocket.
+      // =========================================================================
+      let tableGroup = null
+
+      function createTable() {
+        const group = new THREE.Group()
+        const cloth = new THREE.MeshPhongMaterial({
+          color: 0x243599,
+          flatShading: true,
+        })
+        const cushion = new THREE.MeshPhongMaterial({
+          color: 0x4455a9,
+          flatShading: true,
+        })
+
+        const thickness = (R * 10) / 0.5
+        const bed = new THREE.Mesh(
+          new THREE.BoxGeometry(2 * X, 2 * Y, thickness),
+          cloth
+        )
+        bed.position.set(0, 0, -R - thickness / 2)
+        group.add(bed)
+
+        // Cushion cross-section and the pocket gaps, TableMesh's own numbers.
+        const d = (R * 1) / 0.5
+        const h = (R * 0.75) / 0.5
+        const e = (-R * 0.25) / 0.5 / 2
+        const knuckleInset = (R * 1.6) / 0.5
+        const middleInset = (R * 1.385) / 0.5
+        const lengthN = Math.abs(middleInset + knuckleInset - X)
+        const lengthE = 2 * Y - 2 * knuckleInset
+
+        const block = (x, y, w, depth) => {
+          const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(w, depth, h),
+            cushion
+          )
+          mesh.position.set(x, y, e)
+          group.add(mesh)
+        }
+
+        block(X + d / 2, 0, d, lengthE)
+        block(-X - d / 2, 0, d, lengthE)
+        block(-X / 2, Y + d / 2, lengthN, d)
+        block(-X / 2, -Y - d / 2, lengthN, d)
+        block(X / 2, Y + d / 2, lengthN, d)
+        block(X / 2, -Y - d / 2, lengthN, d)
+
+        return group
+      }
+
+      /** Swap the table for the current `params.tableSize` and free the old one. */
+      function rebuildTable() {
+        if (tableGroup) {
+          tableGroup.traverse((object) => {
+            if (!object.isMesh) return
+            object.geometry.dispose()
+            object.material.dispose()
+          })
+          scene.remove(tableGroup)
+        }
+        tableGroup = createTable()
+        scene.add(tableGroup)
+      }
 
       // =========================================================================
-      // 3. ARENA FLOOR & CARPET (XY PLANE, Z = 0)
+      // 4. GAME CAMERA PRESETS — the numbers from src/view/camera.ts and
+      //    src/view/cameratop.ts. Aim is the game's default view.
       // =========================================================================
-      // Floor and carpet are baked into one vertex-coloured geometry, so the two
-      // coplanar quads cost a single draw call (4 triangles) instead of two.
-      function createArenaFloorGeometry() {
+      const CAM_ANGLE = -Math.PI / 2 // viewed from +Y, across the table
+      let camPreset = "aim"
+
+      function applyCameraPreset(name) {
+        camPreset = name
+        const portrait = camera.aspect < 0.8
+        camera.up.set(0, 0, 1)
+
+        if (name === "top") {
+          // CameraTop.viewPoint: fov 20, distance derived from the table size.
+          camera.fov = 20
+          const dist = 1 / (2 * Math.tan((10 * Math.PI) / 180))
+          if (camera.aspect > 0.95) {
+            const factor =
+              camera.aspect > 1.78
+                ? 2.75 * tableY
+                : (2.4 * tableX) / camera.aspect
+            camera.position.set(0, -0.01 * R, dist * factor)
+          } else {
+            const factor =
+              camera.aspect > 1 / 1.78
+                ? 4.9 * tableY
+                : (1.35 * tableX) / camera.aspect
+            camera.position.set(-0.01 * R, 0, dist * factor)
+          }
+          controls.target.set(0, 0, 0)
+        } else if (name === "arena") {
+          // Not a game view: pulled back to fit the whole stand for tuning.
+          camera.fov = 45
+          camera.position.set(0, -R * 300, R * 175)
+          controls.target.set(0, 0, R * 20)
+        } else {
+          // aimView: R * 8 high, R * 22 back, looking R * 4 up. aimzView: R * 40
+          // high at the game's R * 95 distance ceiling, looking R * 2 up.
+          const aimz = name === "aimz"
+          const height = aimz ? R * 40 : R * 8
+          const distance = aimz ? R * 95 : R * 22
+          const look = aimz ? R * 2 : R * 4
+          camera.fov = portrait ? 60 : 40
+          camera.position.set(
+            -Math.cos(CAM_ANGLE) * distance,
+            -Math.sin(CAM_ANGLE) * distance,
+            height
+          )
+          controls.target.set(0, 0, look)
+        }
+
+        camera.updateProjectionMatrix()
+        camera.lookAt(controls.target)
+        controls.update()
+
+        for (const btn of document.querySelectorAll(".cam-btn")) {
+          btn.classList.toggle("active", btn.dataset.cam === name)
+        }
+      }
+
+      for (const btn of document.querySelectorAll(".cam-btn")) {
+        btn.addEventListener("click", () => applyCameraPreset(btn.dataset.cam))
+      }
+
+      // =========================================================================
+      // 5. TUNABLE LAYOUT KNOBS (the private statics in crowd.ts)
+      // =========================================================================
+      // Lengths marked `inR` are multiples of the ball radius, as in crowd.ts.
+      const params = {
+        spectators: 135,
+        frontRow: 115, // R * 115 clearance from the cushion to tier one
+        tiers: 3,
+        firstRowHeight: 0.41, // metres from the arena floor to tier one
+        tierHeight: 0.36, // metres of rise per row
+        tierDepth: 0.4, // metres of tread depth per row
+        minPitch: 12.5, // R * 12.5 closest allowed seat spacing
+        floorZ: -0.55, // arena floor this far under the bed, in metres
+        maxSize: 0.9, // tallest random figure scale, 0.9x a plain 1 m member
+        tableSize: 10, // feet; the table button switches 10ft and 6ft
+      }
+      applyTableSize()
+
+      const sliderSpecs = [
+        {
+          key: "spectators",
+          label: "Spectators",
+          min: 0,
+          max: 800,
+          step: 5,
+          text: (v) => `${Math.round(v)}`,
+        },
+        {
+          key: "frontRow",
+          label: "Front row",
+          min: 20,
+          max: 200,
+          step: 1,
+          inR: true,
+        },
+        {
+          key: "tiers",
+          label: "Tiers",
+          min: 1,
+          max: 6,
+          step: 1,
+          text: (v) => `${Math.round(v)}`,
+        },
+        {
+          key: "firstRowHeight",
+          label: "First row height",
+          min: 0.1,
+          max: 2,
+          step: 0.01,
+          text: (v) => `${v.toFixed(2)} m`,
+        },
+        {
+          key: "tierHeight",
+          label: "Tier height",
+          min: 0.1,
+          max: 1.2,
+          step: 0.01,
+          text: (v) => `${v.toFixed(2)} m`,
+        },
+        {
+          key: "tierDepth",
+          label: "Tier depth",
+          min: 0.25,
+          max: 2,
+          step: 0.05,
+          text: (v) => `${v.toFixed(2)} m`,
+        },
+        {
+          key: "minPitch",
+          label: "Min seat pitch",
+          min: 8,
+          max: 20,
+          step: 0.5,
+          inR: true,
+        },
+        {
+          key: "floorZ",
+          label: "Floor Z",
+          min: -1.5,
+          max: 0,
+          step: 0.05,
+          text: (v) => `${v.toFixed(2)} m`,
+        },
+        {
+          key: "maxSize",
+          label: "Max member size",
+          min: 0.9,
+          max: 1.8,
+          step: 0.01,
+          text: (v) => `${v.toFixed(2)}×`,
+        },
+      ]
+
+      // Settings travel in the query string, so a tuned link can be shared.
+      const query = new URLSearchParams(location.search)
+      for (const spec of sliderSpecs) {
+        const raw = query.get(spec.key)
+        if (raw === null) continue
+        const value = Number(raw)
+        if (!Number.isFinite(value)) continue
+        params[spec.key] = Math.min(spec.max, Math.max(spec.min, value))
+      }
+      // The table size is not a slider: only the two buttons' values are valid.
+      params.tableSize = query.get("tableSize") === "6" ? 6 : 10
+      applyTableSize()
+
+      function syncUrl() {
+        const search = new URLSearchParams()
+        for (const spec of sliderSpecs) {
+          search.set(spec.key, `${params[spec.key]}`)
+        }
+        if (params.tableSize !== 10) {
+          search.set("tableSize", `${params.tableSize}`)
+        }
+        history.replaceState(null, "", `?${search}`)
+      }
+
+      const tableBtn = document.getElementById("table-btn")
+      function renderTableBtn() {
+        tableBtn.textContent = `Table: ${params.tableSize} ft`
+      }
+      tableBtn.addEventListener("click", () => {
+        params.tableSize = params.tableSize === 10 ? 6 : 10
+        applyTableSize()
+        rebuildTable()
+        build()
+        applyCameraPreset(camPreset)
+        renderTableBtn()
+        syncUrl()
+      })
+      renderTableBtn()
+
+      const tunerRows = document.getElementById("tuner-rows")
+      for (const spec of sliderSpecs) {
+        const row = document.createElement("label")
+        row.className = "tuner-row"
+        const name = document.createElement("span")
+        name.textContent = spec.label
+        const out = document.createElement("output")
+        const input = document.createElement("input")
+        input.type = "range"
+        input.min = spec.min
+        input.max = spec.max
+        input.step = spec.step
+        input.value = params[spec.key]
+
+        const render = () => {
+          const value = params[spec.key]
+          out.textContent = spec.inR
+            ? `${value}R · ${(value * R).toFixed(2)} m`
+            : spec.text(value)
+        }
+        input.addEventListener("input", () => {
+          params[spec.key] = Number(input.value)
+          render()
+          build()
+          syncUrl()
+        })
+
+        render()
+        row.append(name, out, input)
+        tunerRows.append(row)
+      }
+      syncUrl()
+
+      // =========================================================================
+      // 6. LAYOUT — the rings, proportional seating and perimeter walk of
+      //    crowd.ts, driven by `params` instead of its private statics.
+      // =========================================================================
+      /** Deterministic 0..1 from an index, so the crowd is stable across builds. */
+      function noise(n) {
+        const value = Math.sin(n * 12.9898) * 43758.5453
+        return value - Math.floor(value)
+      }
+
+      /** Walk a tier's seat line anticlockwise from its -X/-Y corner. */
+      function seatAt(rx, ry, distance) {
+        const sideX = 2 * rx
+        const sideY = 2 * ry
+        let d = distance
+        if (d < sideX) return { x: -rx + d, y: -ry, rotZ: 0 }
+        d -= sideX
+        if (d < sideY) return { x: rx, y: -ry + d, rotZ: Math.PI / 2 }
+        d -= sideY
+        if (d < sideX) return { x: rx - d, y: ry, rotZ: Math.PI }
+        d -= sideX
+        return { x: -rx, y: ry - d, rotZ: -Math.PI / 2 }
+      }
+
+      /** Seat lines for each tier, sized from the current table geometry. */
+      function rings() {
+        const tiers = Math.round(params.tiers)
+        const out = []
+        for (let t = 0; t < tiers; t++) {
+          const tread =
+            params.frontRow * R + t * params.tierDepth + params.tierDepth / 2
+          const rx = X + tread
+          const ry = Y + tread
+          out.push({
+            rx,
+            ry,
+            length: 4 * (rx + ry),
+            z: params.floorZ + params.firstRowHeight + t * params.tierHeight,
+          })
+        }
+        return out
+      }
+
+      /**
+       * Fixed-pitch seating: every tier is a regular grid of slots, and the
+       * missing spectators leave random empty seats in that grid. Spacing
+       * between neighbours never grows, which is what makes it read as a real
+       * stand rather than a scatter of people.
+       */
+      function layout(ringList, wanted) {
+        const pitch = params.minPitch * R
+        const slots = ringList.map((ring) => ({
+          ring,
+          count: Math.floor(ring.length / pitch),
+        }))
+        const capacity = slots.reduce((total, tier) => total + tier.count, 0)
+        const filled = slots.map((tier) =>
+          capacity > 0 ? Math.floor((wanted * tier.count) / capacity) : 0
+        )
+
+        let spare = wanted - filled.reduce((total, count) => total + count, 0)
+        for (let t = 0; t < filled.length && spare > 0; t++) {
+          const add = Math.min(spare, slots[t].count - filled[t])
+          filled[t] += add
+          spare -= add
+        }
+
+        const seats = []
+        for (let t = 0; t < slots.length; t++) {
+          const { ring, count } = slots[t]
+          const empty = count - filled[t]
+          // Rank the slots, then leave the lowest ranks standing empty.
+          const order = [...Array(count).keys()].sort(
+            (a, b) => noise(a + t * 1013.7) - noise(b + t * 1013.7)
+          )
+          const holes = new Set(order.slice(0, empty))
+
+          for (let i = 0; i < count; i++) {
+            if (holes.has(i)) continue
+            const seat = seatAt(ring.rx, ring.ry, (i + 0.5) * pitch)
+            const spread = params.maxSize - 0.88
+            seats.push({
+              x: seat.x,
+              y: seat.y,
+              z: ring.z,
+              rotZ: seat.rotZ,
+              scaleW: 0.88 + noise(seats.length * 2) * spread,
+              scaleH: 0.88 + noise(seats.length * 2 + 1) * spread,
+            })
+          }
+        }
+        return seats
+      }
+
+      // =========================================================================
+      // 7. GEOMETRY — floor mat, open L riser and 4-face figure from crowd.ts
+      // =========================================================================
+      /** Arena floor and table mat as one vertex-coloured, single-draw-call mesh. */
+      function floorMesh() {
+        const tiers = Math.round(params.tiers)
+        const outer =
+          params.frontRow * R + tiers * params.tierDepth + params.tierDepth * 2
+        const half = X + outer
         const tint = new THREE.Color()
         const positions = []
         const colors = []
 
-        // Both quads are centred on the origin: half width, half depth, z, colour
-        function quad(halfW, halfD, z, hex) {
+        const quad = (halfW, halfD, z, hex) => {
           tint.setHex(hex)
           const corners = [
             [-halfW, -halfD],
@@ -305,184 +841,60 @@
           }
         }
 
-        quad(R * 250, R * 250, 0, 0x14171f) // arena floor, 8.2 m to each side
-        quad(carpetHalfW, carpetHalfD, 0.01, 0x3b1219) // carpet under the table
+        quad(half, half, params.floorZ, 0x14171f)
+        quad(X + R * 12, Y + R * 12, params.floorZ + 0.005, 0x3b1219)
 
-        const geo = new THREE.BufferGeometry()
-        geo.setAttribute(
+        const geometry = new THREE.BufferGeometry()
+        geometry.setAttribute(
           "position",
           new THREE.BufferAttribute(new Float32Array(positions), 3)
         )
-        geo.setAttribute(
+        geometry.setAttribute(
           "color",
           new THREE.BufferAttribute(new Float32Array(colors), 3)
         )
-        geo.computeVertexNormals()
-        geo.computeBoundingSphere()
-        return geo
+        geometry.computeVertexNormals()
+        geometry.computeBoundingSphere()
+
+        return new THREE.Mesh(
+          geometry,
+          new THREE.MeshLambertMaterial({ vertexColors: true })
+        )
       }
 
-      const arenaFloor = new THREE.Mesh(
-        createArenaFloorGeometry(),
-        new THREE.MeshLambertMaterial({ vertexColors: true })
-      )
-      scene.add(arenaFloor)
-
-      const dummy = new THREE.Object3D()
-      const color = new THREE.Color()
-
-      // =========================================================================
-      // 4. 4-TIER CRUCIBLE ARENA & INSTANCED SEATED CROWD (Z-UP)
-      // =========================================================================
-      const tiers = 4
-      const tierHeight = R * 20 // 0.65 m rise per row
-      const tierDepth = R * 29 // 0.95 m tread depth
-      // Tier one sits one walkway clear of the table's cushions: the opening is
-      // 5.24 m x 3.80 m, so the 2.88 m x 1.44 m table fits with ~1.18 m all round.
-      const innerHalfW = tableHalfW + clearance // 2.62 m to the first tier on X
-      const innerHalfD = tableHalfD + clearance // 1.90 m to the first tier on Y
-
-      // Custom open L-shaped riser BufferGeometry in Z-up
-      // Top tread (+Z) + inner vertical face (+Y) only, 4 triangles
-      const riserGeo = new THREE.BufferGeometry()
-      const riserPositions = new Float32Array([
-        // Top tread (z = +0.5, normal +Z)
-        -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5,
-
-        -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
-
-        // Inner vertical riser (y = +0.5, normal +Y)
-        -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5,
-
-        -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5,
-      ])
-      riserGeo.setAttribute(
-        "position",
-        new THREE.BufferAttribute(riserPositions, 3)
-      )
-      riserGeo.computeVertexNormals()
-
-      const riserMat = new THREE.MeshLambertMaterial({
-        color: 0x1e293b,
-        flatShading: true,
-      })
-      const riserMesh = new THREE.InstancedMesh(riserGeo, riserMat, tiers * 4)
-      let riserIdx = 0
-
-      // Collect spectator seat positions & orientations
-      const spectatorSeats = []
-      const seatSpacing = 0.5
-
-      for (let t = 0; t < tiers; t++) {
-        const h = (t + 1) * tierHeight
-        const offsetX = innerHalfW + t * tierDepth
-        const offsetY = innerHalfD + t * tierDepth
-
-        const spanX = (innerHalfW + t * tierDepth) * 2 + tierDepth * 2
-        const spanY = (innerHalfD + t * tierDepth) * 2
-
-        // South riser (y < 0, faces +Y toward center)
-        dummy.rotation.set(0, 0, 0)
-        dummy.scale.set(spanX, tierDepth, h)
-        dummy.position.set(0, -(offsetY + tierDepth / 2), h / 2)
-        dummy.updateMatrix()
-        riserMesh.setMatrixAt(riserIdx++, dummy.matrix)
-
-        // North riser (y > 0, rotated 180 deg around Z to face -Y toward center)
-        dummy.rotation.set(0, 0, Math.PI)
-        dummy.position.set(0, offsetY + tierDepth / 2, h / 2)
-        dummy.updateMatrix()
-        riserMesh.setMatrixAt(riserIdx++, dummy.matrix)
-
-        // West riser (x < 0, rotated -90 deg around Z to face +X toward center)
-        dummy.rotation.set(0, 0, -Math.PI / 2)
-        dummy.scale.set(spanY, tierDepth, h)
-        dummy.position.set(-(offsetX + tierDepth / 2), 0, h / 2)
-        dummy.updateMatrix()
-        riserMesh.setMatrixAt(riserIdx++, dummy.matrix)
-
-        // East riser (x > 0, rotated +90 deg around Z to face -X toward center)
-        dummy.rotation.set(0, 0, Math.PI / 2)
-        dummy.position.set(offsetX + tierDepth / 2, 0, h / 2)
-        dummy.updateMatrix()
-        riserMesh.setMatrixAt(riserIdx++, dummy.matrix)
-
-        // Populate seats along South & North tiers
-        const countX = Math.floor((spanX - 0.6) / seatSpacing)
-        for (let i = 0; i < countX; i++) {
-          const sx = -((countX - 1) * seatSpacing) / 2 + i * seatSpacing
-          // South (facing +Y) — leave ~15% of seats empty
-          if (Math.random() > 0.15) {
-            spectatorSeats.push({
-              x: sx,
-              y: -(offsetY + tierDepth * 0.5),
-              z: h,
-              rotZ: 0,
-              scaleW: 0.88 + Math.random() * 0.26,
-              scaleH: 0.88 + Math.random() * 0.26,
-            })
-          }
-          // North (facing -Y) — leave ~15% of seats empty
-          if (Math.random() > 0.15) {
-            spectatorSeats.push({
-              x: sx,
-              y: offsetY + tierDepth * 0.5,
-              z: h,
-              rotZ: Math.PI,
-              scaleW: 0.88 + Math.random() * 0.26,
-              scaleH: 0.88 + Math.random() * 0.26,
-            })
-          }
-        }
-
-        // Populate seats along West & East tiers
-        const countY = Math.floor((spanY - 0.4) / seatSpacing)
-        for (let i = 0; i < countY; i++) {
-          const sy = -((countY - 1) * seatSpacing) / 2 + i * seatSpacing
-          // West (facing +X) — leave ~15% of seats empty
-          if (Math.random() > 0.15) {
-            spectatorSeats.push({
-              x: -(offsetX + tierDepth * 0.5),
-              y: sy,
-              z: h,
-              rotZ: -Math.PI / 2,
-              scaleW: 0.88 + Math.random() * 0.26,
-              scaleH: 0.88 + Math.random() * 0.26,
-            })
-          }
-          // East (facing -X) — leave ~15% of seats empty
-          if (Math.random() > 0.15) {
-            spectatorSeats.push({
-              x: offsetX + tierDepth * 0.5,
-              y: sy,
-              z: h,
-              rotZ: Math.PI / 2,
-              scaleW: 0.88 + Math.random() * 0.26,
-              scaleH: 0.88 + Math.random() * 0.26,
-            })
-          }
-        }
+      /** Open L tread: the walking surface plus the inner face seen from the table. */
+      function riserGeometry() {
+        const geometry = new THREE.BufferGeometry()
+        geometry.setAttribute(
+          "position",
+          new THREE.BufferAttribute(
+            new Float32Array([
+              // Top tread (+Z)
+              -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5,
+              0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
+              // Inner vertical face (+Y)
+              -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5,
+              -0.5, 0.5, 0.5, 0.5, 0.5, 0.5,
+            ]),
+            3
+          )
+        )
+        geometry.computeVertexNormals()
+        return geometry
       }
 
-      riserMesh.instanceMatrix.needsUpdate = true
-      scene.add(riserMesh)
-
-      // Instanced Seated Crowd (Bodies + Heads = 2 Draw Calls total)
-      const crowdCount = spectatorSeats.length
-      document.getElementById("stat-crowd").textContent = crowdCount.toString()
-
-      // Helper: Z-up box built from only the faces a seated spectator can show.
-      // The outward back face (-Y) is never seen because every spectator is turned
-      // towards the arena, and the bottom (-Z) is hidden by the riser under a body
-      // and by the body under a head. 4 faces = 8 triangles instead of 12.
-      function createFigureGeometry(w, d, h) {
+      /**
+       * Box built from only the faces a seated spectator can show: 4 faces,
+       * 8 triangles. The back is turned to the outside, the bottom hidden.
+       */
+      function figureGeometry(w, d, h) {
         const hw = w / 2
         const hd = d / 2
         const hh = h / 2
         const positions = []
 
-        function quad(a, b, c, d) {
-          positions.push(...a, ...b, ...c, ...a, ...c, ...d)
+        const quad = (a, b, c, e) => {
+          positions.push(...a, ...b, ...c, ...a, ...c, ...e)
         }
 
         // Front (+Y), right (+X), left (-X) and top (+Z), wound anticlockwise
@@ -491,160 +903,224 @@
         quad([-hw, -hd, -hh], [-hw, -hd, hh], [-hw, hd, hh], [-hw, hd, -hh])
         quad([-hw, -hd, hh], [hw, -hd, hh], [hw, hd, hh], [-hw, hd, hh])
 
-        const geo = new THREE.BufferGeometry()
-        geo.setAttribute(
+        const geometry = new THREE.BufferGeometry()
+        geometry.setAttribute(
           "position",
           new THREE.BufferAttribute(new Float32Array(positions), 3)
         )
-        geo.computeVertexNormals()
-        geo.computeBoundingSphere()
-        return geo
+        geometry.computeVertexNormals()
+        geometry.computeBoundingSphere()
+        return geometry
       }
 
-      // 4-face box body
-      const bodyGeo = createFigureGeometry(0.34, 0.24, 0.44)
+      // =========================================================================
+      // 8. BUILD — rebuilt on every slider move
+      // =========================================================================
+      const statCrowd = document.getElementById("stat-crowd")
+      const dummy = new THREE.Object3D()
+      const color = new THREE.Color()
 
-      const bodyMat = new THREE.MeshLambertMaterial({ flatShading: true })
-      const bodiesMesh = new THREE.InstancedMesh(bodyGeo, bodyMat, crowdCount)
+      let arena = null
+      let seats = []
+      let bodies = null
+      let heads = null
+      let phases = []
+      let speeds = []
+      let cheering = false
+      let elapsed = 0
+      const cheerDuration = 3.2
 
-      // 4-face box head
-      const headGeo = createFigureGeometry(0.18, 0.18, 0.18)
-
-      const headMat = new THREE.MeshLambertMaterial({ flatShading: true })
-      const headsMesh = new THREE.InstancedMesh(headGeo, headMat, crowdCount)
-
-      const shirtPalette = [
-        0x1d4ed8, 0xb91c1c, 0x047857, 0x6d28d9, 0xd97706, 0x334155, 0xbe185d,
-        0x0f766e, 0xe2e8f0, 0x1e293b,
-      ]
-      const skinPalette = [0xfde68a, 0xfcd34d, 0xd97706, 0x92400e, 0xfecaca]
-
-      // Precompute per-spectator random phase & amplitude for cheering
-      const cheerPhases = new Float32Array(crowdCount)
-      const cheerSpeeds = new Float32Array(crowdCount)
-
-      for (let i = 0; i < crowdCount; i++) {
-        const seat = spectatorSeats[i]
-        cheerPhases[i] = Math.random() * Math.PI * 2
-        cheerSpeeds[i] = 10 + Math.random() * 6
-
-        // Body
-        dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH)
-        dummy.rotation.set(0, 0, seat.rotZ)
-        dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH)
-        dummy.updateMatrix()
-        bodiesMesh.setMatrixAt(i, dummy.matrix)
-        bodiesMesh.setColorAt(
-          i,
-          color.setHex(
-            shirtPalette[Math.floor(Math.random() * shirtPalette.length)]
-          )
-        )
-
-        // Head
-        dummy.position.set(seat.x, seat.y, seat.z + 0.46 * seat.scaleH)
-        dummy.updateMatrix()
-        headsMesh.setMatrixAt(i, dummy.matrix)
-        headsMesh.setColorAt(
-          i,
-          color.setHex(
-            skinPalette[Math.floor(Math.random() * skinPalette.length)]
-          )
-        )
+      function disposeArena() {
+        if (!arena) return
+        arena.traverse((object) => {
+          if (!object.isMesh) return
+          object.geometry.dispose()
+          object.material.dispose()
+        })
+        scene.remove(arena)
+        arena = null
       }
 
-      bodiesMesh.instanceMatrix.needsUpdate = true
-      bodiesMesh.instanceColor.needsUpdate = true
-      headsMesh.instanceMatrix.needsUpdate = true
-      headsMesh.instanceColor.needsUpdate = true
+      function build() {
+        disposeArena()
+        cheering = false
+        elapsed = 0
+        document.getElementById("cheer-btn").classList.remove("cheering")
+        document.getElementById("cheer-btn-text").textContent = "Cheer!"
 
-      scene.add(bodiesMesh)
-      scene.add(headsMesh)
+        const tiers = Math.round(params.tiers)
+        const tierHeight = params.tierHeight
+        const tierDepth = params.tierDepth
+        const frontRow = params.frontRow * R
+        const pitchMin = params.minPitch * R
 
-      // =========================================================================
-      // 5. CHEER ANIMATION LOGIC (Z-UP)
-      // =========================================================================
-      const cheerBtn = document.getElementById("cheer-btn")
-      const cheerBtnText = document.getElementById("cheer-btn-text")
+        const ringList = rings()
+        const capacity = ringList.reduce(
+          (total, ring) => total + Math.floor(ring.length / pitchMin),
+          0
+        )
+        const wanted = Math.min(
+          Math.max(0, Math.floor(params.spectators)),
+          capacity
+        )
+        seats = layout(ringList, wanted)
+        statCrowd.textContent = `${seats.length} / ${capacity}`
 
-      let isCheering = false
-      let cheerElapsed = 0
-      const cheerDuration = 3.2 // seconds
+        arena = new THREE.Group()
+        arena.add(floorMesh())
 
-      cheerBtn.addEventListener("click", () => {
-        isCheering = true
-        cheerElapsed = 0
-        cheerBtn.classList.add("cheering")
-        cheerBtnText.textContent = "Cheering!"
-      })
-
-      function updateCrowdAnimation(dt) {
-        if (!isCheering) return
-
-        cheerElapsed += dt
-        if (cheerElapsed >= cheerDuration) {
-          isCheering = false
-          cheerElapsed = 0
-          cheerBtn.classList.remove("cheering")
-          cheerBtnText.textContent = "Cheer!"
-
-          // Reset all spectators cleanly to their seated positions
-          for (let i = 0; i < crowdCount; i++) {
-            const seat = spectatorSeats[i]
-            dummy.rotation.set(0, 0, seat.rotZ)
-            dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH)
-
-            dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH)
+        // Risers: one open L per side per tier, all in a single instanced mesh.
+        const risers = new THREE.InstancedMesh(
+          riserGeometry(),
+          new THREE.MeshLambertMaterial({ color: 0x1e293b, flatShading: true }),
+          tiers * 4
+        )
+        let index = 0
+        for (let t = 0; t < tiers; t++) {
+          const h = params.firstRowHeight + t * tierHeight
+          const offsetX = X + frontRow + t * tierDepth
+          const offsetY = Y + frontRow + t * tierDepth
+          const spanX = offsetX * 2 + tierDepth * 2
+          const spanY = offsetY * 2
+          const sides = [
+            { x: 0, y: -(offsetY + tierDepth / 2), rotZ: 0, span: spanX },
+            { x: 0, y: offsetY + tierDepth / 2, rotZ: Math.PI, span: spanX },
+            {
+              x: -(offsetX + tierDepth / 2),
+              y: 0,
+              rotZ: -Math.PI / 2,
+              span: spanY,
+            },
+            {
+              x: offsetX + tierDepth / 2,
+              y: 0,
+              rotZ: Math.PI / 2,
+              span: spanY,
+            },
+          ]
+          for (const side of sides) {
+            dummy.rotation.set(0, 0, side.rotZ)
+            dummy.scale.set(side.span, tierDepth, h)
+            dummy.position.set(side.x, side.y, params.floorZ + h / 2)
             dummy.updateMatrix()
-            bodiesMesh.setMatrixAt(i, dummy.matrix)
-
-            dummy.position.set(seat.x, seat.y, seat.z + 0.46 * seat.scaleH)
-            dummy.updateMatrix()
-            headsMesh.setMatrixAt(i, dummy.matrix)
+            risers.setMatrixAt(index++, dummy.matrix)
           }
-          bodiesMesh.instanceMatrix.needsUpdate = true
-          headsMesh.instanceMatrix.needsUpdate = true
+        }
+        risers.instanceMatrix.needsUpdate = true
+        arena.add(risers)
+
+        bodies = null
+        heads = null
+        phases = []
+        speeds = []
+
+        if (seats.length > 0) {
+          bodies = new THREE.InstancedMesh(
+            figureGeometry(0.34, 0.24, 0.44),
+            new THREE.MeshLambertMaterial({ flatShading: true }),
+            seats.length
+          )
+          heads = new THREE.InstancedMesh(
+            figureGeometry(0.18, 0.18, 0.18),
+            new THREE.MeshLambertMaterial({ flatShading: true }),
+            seats.length
+          )
+          for (let i = 0; i < seats.length; i++) {
+            bodies.setColorAt(
+              i,
+              color.setHex(
+                shirtPalette[Math.floor(noise(i + 7) * shirtPalette.length)]
+              )
+            )
+            heads.setColorAt(
+              i,
+              color.setHex(
+                skinPalette[Math.floor(noise(i + 71) * skinPalette.length)]
+              )
+            )
+            phases.push(noise(i) * Math.PI * 2)
+            speeds.push(10 + noise(i + 137) * 6)
+          }
+          if (bodies.instanceColor) bodies.instanceColor.needsUpdate = true
+          if (heads.instanceColor) heads.instanceColor.needsUpdate = true
+          arena.add(bodies, heads)
+          seatAll()
+        }
+
+        scene.add(arena)
+      }
+
+      /** Write the resting pose into the instance matrices. */
+      function seatAll() {
+        if (!bodies || !heads) return
+        for (let i = 0; i < seats.length; i++) {
+          const seat = seats[i]
+          dummy.rotation.set(0, 0, seat.rotZ)
+          dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH)
+          dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH)
+          dummy.updateMatrix()
+          bodies.setMatrixAt(i, dummy.matrix)
+          dummy.position.set(seat.x, seat.y, seat.z + 0.46 * seat.scaleH)
+          dummy.updateMatrix()
+          heads.setMatrixAt(i, dummy.matrix)
+        }
+        bodies.instanceMatrix.needsUpdate = true
+        heads.instanceMatrix.needsUpdate = true
+      }
+
+      /** Advance an active cheer, mirroring Crowd.update in crowd.ts. */
+      function updateCrowd(dt) {
+        if (!cheering || !bodies || !heads) return
+
+        elapsed += dt
+        if (elapsed >= cheerDuration) {
+          cheering = false
+          elapsed = 0
+          document.getElementById("cheer-btn").classList.remove("cheering")
+          document.getElementById("cheer-btn-text").textContent = "Cheer!"
+          seatAll()
           return
         }
 
-        // Smooth envelope: quick ramp up, gradual settle down
-        const progress = cheerElapsed / cheerDuration
+        const progress = elapsed / cheerDuration
         const envelope = Math.sin(progress * Math.PI) * (1 - progress * 0.35)
 
-        for (let i = 0; i < crowdCount; i++) {
-          const seat = spectatorSeats[i]
-          const phase = cheerPhases[i]
-          const speed = cheerSpeeds[i]
-
+        for (let i = 0; i < seats.length; i++) {
+          const seat = seats[i]
+          const phase = phases[i]
+          const speed = speeds[i]
           const jump =
-            Math.abs(Math.sin(cheerElapsed * speed + phase)) * 0.13 * envelope
+            Math.abs(Math.sin(elapsed * speed + phase)) * 0.13 * envelope
           const sway =
-            Math.sin(cheerElapsed * (speed * 0.6) + phase) * 0.11 * envelope
+            Math.sin(elapsed * (speed * 0.6) + phase) * 0.11 * envelope
 
           dummy.rotation.set(0, sway, seat.rotZ)
           dummy.scale.set(seat.scaleW, seat.scaleW, seat.scaleH)
-
-          // Body
           dummy.position.set(seat.x, seat.y, seat.z + 0.18 * seat.scaleH + jump)
           dummy.updateMatrix()
-          bodiesMesh.setMatrixAt(i, dummy.matrix)
-
-          // Head
+          bodies.setMatrixAt(i, dummy.matrix)
           dummy.position.set(
             seat.x,
             seat.y,
             seat.z + 0.46 * seat.scaleH + jump * 1.08
           )
           dummy.updateMatrix()
-          headsMesh.setMatrixAt(i, dummy.matrix)
+          heads.setMatrixAt(i, dummy.matrix)
         }
-
-        bodiesMesh.instanceMatrix.needsUpdate = true
-        headsMesh.instanceMatrix.needsUpdate = true
+        bodies.instanceMatrix.needsUpdate = true
+        heads.instanceMatrix.needsUpdate = true
       }
 
+      document.getElementById("cheer-btn").addEventListener("click", () => {
+        if (seats.length === 0) return
+        cheering = true
+        elapsed = 0
+        document.getElementById("cheer-btn").classList.add("cheering")
+        document.getElementById("cheer-btn-text").textContent = "Cheering!"
+      })
+
       // =========================================================================
-      // 6. HUD STATS & RENDER LOOP
+      // 9. HUD STATS & RENDER LOOP
       // =========================================================================
       const statTriangles = document.getElementById("stat-triangles")
       const statCalls = document.getElementById("stat-calls")
@@ -653,9 +1129,6 @@
       let lastTime = performance.now()
       let frameCount = 0
       let statsElapsed = 0
-
-      // The HUD is DOM text, so it is refreshed ~4 times a second and only when a
-      // value actually changed, instead of on every frame.
       let hudFps = -1
       let hudTriangles = -1
       let hudCalls = -1
@@ -690,32 +1163,24 @@
         frameCount++
         statsElapsed += dt
 
-        updateCrowdAnimation(dt)
+        updateCrowd(dt)
         controls.update()
-
         renderer.render(scene, camera)
 
         if (statsElapsed >= 0.25) refreshStats()
       }
 
-      // The game camera widens its field of view on portrait screens, where
-      // Camera.aimView switches 40 -> 60 below an aspect of 0.8.
-      function updateProjection() {
-        const aspect = window.innerWidth / window.innerHeight
-        camera.aspect = aspect
-        camera.fov = aspect < 0.8 ? 60 : 45
-        camera.updateProjectionMatrix()
-      }
-
-      // Handle window resize
+      // Re-derive the preset on resize: the top view's distance and the aim fov
+      // both depend on the aspect ratio.
       window.addEventListener("resize", () => {
-        updateProjection()
+        camera.aspect = window.innerWidth / window.innerHeight
         renderer.setSize(window.innerWidth, window.innerHeight)
+        applyCameraPreset(camPreset)
       })
 
-      updateProjection()
-
-      // Start loop
+      rebuildTable()
+      build()
+      applyCameraPreset("aim")
       renderer.setAnimationLoop(animate)
     </script>
   </body>
