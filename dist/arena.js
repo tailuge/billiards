@@ -828,7 +828,7 @@
   }
   .top-row .hiscores .tbl {
     min-width: 0;
-    max-width: 120px;
+    max-width: 128px;
     margin: 0.0625rem 0.05rem;
   }
   /* Fixed layout lets the columns shrink to the grid track instead of forcing
@@ -1143,7 +1143,7 @@
       gap: 0.2rem;
       flex: 1;
     }
-  `];var Ke=1700,Ve=r=>`v${Math.floor(r/100)}.${String(r%100).padStart(2,"0")}`;var gt=typeof localStorage<"u"&&localStorage.getItem("useProxy")==="true"?"nchanproxy.tailuge.workers.dev":"billiards-network.onrender.com",de=typeof window<"u"&&(window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"),bt=de?`ws://${window.location.hostname}:80`:`wss://${gt}`;var w=de?"":"https://billiards-network.onrender.com",C=typeof window<"u"&&window.location.hostname.includes("vercel"),mi=`${bt.replace(/^ws/,"http")}/health`;var ui=de?`http://${window.location.hostname}:8080/`:"https://billiards.tailuge.workers.dev/";var ft={eightball:"eightball",snooker:"snooker",threecushion:"threecushion","threecushion:traditional":"threecushion",nineball:"nineball",sagu:"sagu",libre:"libre"},xt={eightball:"\u{1F3B1}",snooker:"\u{1F534}",threecushion:"\u2462",nineball:"\u2468",sagu:"\u2463"},vt=r=>{let t=(typeof location>"u"?"":location.pathname.replace(/[^/]*$/,"")).split("/").filter(Boolean).length;return`${"../".repeat(t)}assets/${r}`},yt={"-club":"\u26E9\uFE0F","-bot":"\u{1F916}","-exam":"\u{1F4DC}","-speedrun":"\u{1F45F}"},wt=r=>{if(r==="reveal")return s`<span title="reveal" aria-label="reveal">🂡</span>`;for(let[t,i]of Object.entries(yt))if(r.endsWith(t)){let a=r.slice(0,-t.length),n=xt[a];if(n)return s`<span title="${r}" aria-label="${r}"
+  `];var Ke=1703,Ve=r=>`v${Math.floor(r/100)}.${String(r%100).padStart(2,"0")}`;var gt=typeof localStorage<"u"&&localStorage.getItem("useProxy")==="true"?"nchanproxy.tailuge.workers.dev":"billiards-network.onrender.com",de=typeof window<"u"&&(window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"),bt=de?`ws://${window.location.hostname}:80`:`wss://${gt}`;var w=de?"":"https://billiards-network.onrender.com",C=typeof window<"u"&&window.location.hostname.includes("vercel"),mi=`${bt.replace(/^ws/,"http")}/health`;var ui=de?`http://${window.location.hostname}:8080/`:"https://billiards.tailuge.workers.dev/";var ft={eightball:"eightball",snooker:"snooker",threecushion:"threecushion","threecushion:traditional":"threecushion",nineball:"nineball",sagu:"sagu",libre:"libre"},xt={eightball:"\u{1F3B1}",snooker:"\u{1F534}",threecushion:"\u2462",nineball:"\u2468",sagu:"\u2463"},vt=r=>{let t=(typeof location>"u"?"":location.pathname.replace(/[^/]*$/,"")).split("/").filter(Boolean).length;return`${"../".repeat(t)}assets/${r}`},yt={"-club":"\u26E9\uFE0F","-bot":"\u{1F916}","-exam":"\u{1F4DC}","-speedrun":"\u{1F45F}"},wt=r=>{if(r==="reveal")return s`<span title="reveal" aria-label="reveal">🂡</span>`;for(let[t,i]of Object.entries(yt))if(r.endsWith(t)){let a=r.slice(0,-t.length),n=xt[a];if(n)return s`<span title="${r}" aria-label="${r}"
           >${n}${i}</span
         >`}let e=ft[r];return e?s`<img
         src=${vt(`${e}.png`)}
