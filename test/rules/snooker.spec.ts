@@ -141,6 +141,11 @@ describe("Snooker", () => {
     setupTableWithPot(table.balls[7])
     playShotWaitForOutcome()
 
+    // The cue ball stopped on the pocket lip, so the cue clearance pass gives
+    // the next shot a side offset. Shoot the black with a clean, slightly
+    // raised cue instead.
+    table.cue.aim.offset.set(0, 0)
+    table.cue.aim.elevation = 0.01
     // pot black
     setupTableWithPot(table.balls[6])
     playShotWaitForOutcome()

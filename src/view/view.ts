@@ -178,19 +178,40 @@ export class View {
     this.scene.add(new AmbientLight(0x009922, 0.3))
     if (this.assets.background) {
       this.scene.add(this.assets.background)
+      this.freezeTransforms(this.assets.background)
     }
     this.scene.add(this.assets.table)
     this.table.mesh = this.assets.table
+    if (this.assets.table) {
+      this.freezeTransforms(this.assets.table)
+    }
     const isSnooker = this.assets.rules.asset === Snooker.tablemodel
-    this.scene.add(
-      new Grid(this.assets.gridLineColor).generateLineSegments(isSnooker)
+    const grid = new Grid(this.assets.gridLineColor).generateLineSegments(
+      isSnooker
     )
+    this.scene.add(grid)
+    this.freezeTransforms(grid)
     this.portraits = new Portraits(
       this.scene,
       this.portraitMode,
       this.assets.room?.xWall ?? 0
     )
     this.applyRevealTexture()
+  }
+
+  /**
+   * Scenery that never moves after setup: bake each transform once, then stop
+   * three from recomposing the local and world matrices on every render. Same
+   * freeze the portraits use (src/view/portrait.ts). Only call this after the
+   * object is in the scene, so its world matrix is composed against the scene.
+   */
+  private freezeTransforms(root) {
+    root.traverse((o) => o.updateMatrix())
+    root.updateMatrixWorld(true)
+    root.traverse((o) => {
+      o.matrixAutoUpdate = false
+      o.matrixWorldAutoUpdate = false
+    })
   }
 
   /**
