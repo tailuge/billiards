@@ -34,7 +34,7 @@ p {
   font-size: 32px;
   color: yellow;
   text-align: center;
-  filter: drop-shadow(0.08em 0.08em black);
+  text-shadow: 0.08em 0.08em 0 black;
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
@@ -90,7 +90,6 @@ p {
 canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  border-radius: 5px;
   -webkit-user-drag: none;
   user-select: none;
 }

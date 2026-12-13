@@ -508,14 +508,20 @@
       }
     </script>
 
-    <!-- The page's three subresource origins, warmed up before the parser
+    <!-- The page's subresource origins, warmed up before the parser
          reaches the Leaflet tags below: unpkg serves the stylesheet and the
          blocking script (on the critical path), basemaps serves the tiles the
-         map paints, and fonts.gstatic is only discovered once the inline CSS
-         is parsed. The crossorigin attribute matches each origin's request
+         map paints, billiards-network serves the usage ping and the top bar's
+         presence fetch, and fonts.gstatic is only discovered once the inline
+         CSS is parsed. The crossorigin attribute matches each origin's request
          mode — the Leaflet CSS/JS and the @font-face fetches are CORS reads,
          Leaflet's tile <img>s are not — because a mismatch opens a second
          connection instead of reusing the preconnected one. -->
+    <link
+      rel="preconnect"
+      href="https://billiards-network.onrender.com"
+      crossorigin
+    />
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://basemaps.cartocdn.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1742,11 +1748,16 @@
               スリークッションは、手玉で的玉に当てて得点を重ねるキャロム・ビリヤードです。手玉がクッションに3回以上当たってから2つ目の的玉に当てれば1点。送り出しや引き球、サイドスピンまで、本物の台と同じように効きます。
             </p>
             <figure>
+              <!-- The screenshot sits in the folded directory below the first
+                   screen, so it stays out of the first load. width and height
+                   are set, so the reserved box does not shift on arrival. -->
               <img
                 src="https://billiards.tailuge.workers.dev/images/three630x500.png"
                 alt="3クッション オンラインビリヤードの実際のプレイ画面"
                 width="630"
                 height="500"
+                loading="lazy"
+                decoding="async"
               />
               <figcaption>実際のゲーム画面</figcaption>
             </figure>

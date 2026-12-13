@@ -106,8 +106,6 @@ export class View {
 
   update(elapsed, aim: AimEvent) {
     this.camera.update(elapsed, aim)
-    // Only the arena has a crowd; outside it the optional chain is a no-op.
-    this.assets.crowd?.update(elapsed)
   }
 
   sizeChanged() {
