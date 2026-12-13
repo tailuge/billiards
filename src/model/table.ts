@@ -14,6 +14,8 @@ import { bounceHanBlend } from "./physics/physics"
 import { zero } from "../utils/three-utils"
 import { R } from "./physics/constants"
 import { ProximityIndicator } from "../view/proximityindicator"
+import { BallMesh } from "../view/ballmesh"
+import { BallShadows } from "../view/ballshadows"
 import { checkProximity } from "../utils/proximity"
 import { ShotStartUtils, type ShotStartConditions } from "../utils/shotstart"
 
@@ -31,6 +33,8 @@ export class Table {
   outcome: Outcome[] = []
   time = 0
   cueball: Ball
+  /** One instanced mesh draws every ball shadow; created in addToScene(). */
+  ballShadows?: BallShadows
   cushionModel = bounceHanBlend
   mesh
   /** Initial conditions of the current shot, captured in `hit()` so a depth-
@@ -70,6 +74,7 @@ export class Table {
     this.balls.forEach((a) => {
       a.updateMesh(t)
     })
+    this.ballShadows?.commit()
   }
 
   advance(t: number) {
@@ -236,6 +241,7 @@ export class Table {
   }
 
   addToScene(scene) {
+    this.addBallShadows(scene)
     this.balls.forEach((b) => {
       b.ballmesh?.addToScene(scene)
     })
@@ -245,6 +251,28 @@ export class Table {
     if (this.proximityIndicator) {
       scene.add(this.proximityIndicator.group)
     }
+  }
+
+  /** One draw call for every ball shadow, added before the ball meshes so the
+   * depth order matches the old per-ball shadow meshes. */
+  private addBallShadows(scene) {
+    const balls = this.balls.filter((b) => b.ballmesh)
+    if (balls.length === 0) {
+      return
+    }
+    const ballShadows = new BallShadows(
+      BallMesh.shadowGeometry(),
+      BallMesh.shadowMaterial(),
+      balls.length
+    )
+    balls.forEach((ball, i) => {
+      ball.ballmesh.shadows = ballShadows
+      ball.ballmesh.shadowSlot = i
+      ballShadows.setSlot(i, ball.pos)
+    })
+    ballShadows.commit()
+    this.ballShadows = ballShadows
+    scene.add(ballShadows.mesh)
   }
 
   showTraces(bool) {

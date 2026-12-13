@@ -21,6 +21,7 @@ import { Trace } from "./trace"
 import { BallMaterialFactory } from "./ballmaterialfactory"
 import { Session } from "../network/client/session"
 import { BallAppearance } from "./ballappearance"
+import { BallShadows } from "./ballshadows"
 
 export class BallMesh {
   private static _ballGeometry: IcosahedronGeometry
@@ -41,7 +42,7 @@ export class BallMesh {
     return this._ballGeometry
   }
 
-  private static getShadowGeometry() {
+  static shadowGeometry() {
     if (!this._shadowGeometry) {
       this._shadowGeometry = new CircleGeometry(
         R * 0.9,
@@ -54,7 +55,7 @@ export class BallMesh {
     return this._shadowGeometry
   }
 
-  private static getShadowMaterial() {
+  static shadowMaterial() {
     if (!this._shadowMaterial) {
       this._shadowMaterial = new MeshBasicMaterial({ color: 0x111122 })
     }
@@ -62,7 +63,9 @@ export class BallMesh {
   }
 
   mesh: Mesh
-  shadow: Mesh
+  /** Shadow slot in the Table's instanced shadow mesh; unset when headless. */
+  shadows?: BallShadows
+  shadowSlot = 0
   spinAxisArrow: ArrowHelper
   trace: Trace
   color: Color
@@ -105,7 +108,7 @@ export class BallMesh {
 
   updatePosition(pos) {
     this.mesh.position.copy(pos)
-    this.shadow.position.copy(pos)
+    this.shadows?.setSlot(this.shadowSlot, pos)
   }
 
   readonly m = new Matrix4()
@@ -157,10 +160,6 @@ export class BallMesh {
     this.mesh.name = "ball"
     this.updateRotation(new Vector3().random(), 100)
 
-    this.shadow = new Mesh(
-      BallMesh.getShadowGeometry(),
-      BallMesh.getShadowMaterial()
-    )
     // Zero length until updateArrows() gives it a direction: it is created at
     // the origin and made visible by showSpin(), so a real length here would
     // draw a stray arrow across the table centre.
@@ -198,7 +197,6 @@ export class BallMesh {
 
   addToScene(scene) {
     scene.add(this.mesh)
-    scene.add(this.shadow)
     scene.add(this.spinAxisArrow)
     scene.add(this.trace.line)
   }
