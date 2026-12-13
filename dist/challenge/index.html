@@ -1180,7 +1180,10 @@
         }
       }
 
-      /* Sagu game overlay. */
+      /* Sagu game overlay. The background is the page colour with no alpha, so
+         it fully hides the page behind it: an opaque layer lets the browser
+         skip painting and blending the panels underneath while the game runs.
+         A see-through background kept them in the paint path every frame. */
       .overlay {
         position: fixed;
         inset: 0;
@@ -1189,7 +1192,7 @@
         align-items: center;
         justify-content: center;
         padding: 1rem;
-        background: rgb(26 26 26 / 95%);
+        background: var(--bg);
       }
 
       .overlay.active {
