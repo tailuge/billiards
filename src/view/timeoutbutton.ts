@@ -65,8 +65,10 @@ export class TimeoutButton {
     const remaining = this.duration - elapsed
     const progress = Math.max(0, remaining / this.duration)
 
-    this.setProperty("--sweep", `${progress * 360}deg`)
-    this.setProperty("--progress", `${progress * 100}%`)
+    // Round to whole degrees and percent: about 100 writes per timer instead of
+    // one per frame.
+    this.setProperty("--sweep", `${Math.round(progress * 360)}deg`)
+    this.setProperty("--progress", `${Math.round(progress * 100)}%`)
 
     if (remaining <= this.criticalMs) {
       this.setProperty("--timer-color", "#ef4444")

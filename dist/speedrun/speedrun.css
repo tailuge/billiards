@@ -1,12 +1,4 @@
-/*
- * Speedrun board: ten fixed layouts, a stopwatch and a score sheet.
- *
- * The room is unlit and the tables are the only bright things, so the ground is
- * a near-black carrying a trace of baize, and the single accent the UI spends is
- * the cushion blue the diagrams already draw. Times are set in a fixed-width
- * face with tabular figures so the clock holds still and the leaderboard's
- * seconds line up down the column.
- */
+/* Speedrun board: near-black baize ground, one cushion-blue accent, tabular times. */
 
 :root {
   --room-950: #0b100f;
@@ -63,9 +55,7 @@ header {
   text-align: center;
 }
 
-/* The inline padding keeps the title clear of the corner Lobby button, and the
-   min-height makes that row taller than the button so the tagline below never
-   runs under it on a narrow screen. */
+/* Inline padding clears the Lobby button; min-height keeps the tagline below it. */
 header h1 {
   min-height: 2.4rem;
   padding-inline: 4.5rem;
@@ -164,11 +154,7 @@ header h1 {
   display: block;
 }
 
-/*
- * The cue speed under each diagram is set by the simulation as SVG text with a
- * grey fill that sat too close to the card. It is the one caption on the card,
- * so it takes the body face and the muted ink instead.
- */
+/* Cue-speed caption: body face and muted ink, not the simulation's grey fill. */
 .speedrun-card .worker-status {
   fill: var(--text-dim);
   font-family: inherit;
@@ -515,10 +501,7 @@ header h1 {
   color: var(--ok);
 }
 
-/*
- * ?run=id filtering. display: none rather than a zero-sized absolute box: the
- * hidden cards' Play buttons would otherwise stay in the tab order.
- */
+/* ?run=id filter. display: none, not a zero-sized box, to drop the tab stops. */
 html[data-run] .card-grid > .speedrun-card:not(.active-run) {
   display: none;
 }

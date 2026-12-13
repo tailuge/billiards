@@ -21,13 +21,7 @@ body {
   padding: 0.5rem;
 }
 
-/*
- * Headings had no rules of their own, so they took the UA sizes (2em / 1.5em /
- * 1.17em) on the loose leading set for body copy: the title read as one more
- * block of prose, and short Korean section headings (초급 / 중급 / 고급) sat
- * almost a line clear of their own shots. One scale, one leading, and balance
- * so a long title breaks into even lines instead of a widow.
- */
+/* One heading scale and leading, so the title reads as a title, not body copy. */
 h1,
 h2,
 h3 {
@@ -36,10 +30,7 @@ h3 {
   text-wrap: balance;
 }
 
-/*
- * Links were still on the UA's #0000EE, a second blue competing with every
- * button on the page. #1d4ed8 is the play-button blue and clears 6.4:1.
- */
+/* The play-button blue #1d4ed8 (6.4:1), not the UA's second blue. */
 a {
   color: #1d4ed8;
 }
@@ -66,12 +57,7 @@ header h1 a:hover {
   opacity: 0.7;
 }
 
-/*
- * Wraps rather than overflows. Once a few shots are played the three labels
- * read "Assessment: Novice / completion: 45% / score: 38%", which is wider
- * than a 320px phone - without wrapping, the Reset button is clipped and the
- * page gains a horizontal scrollbar.
- */
+/* Wraps so Reset is not clipped on a 320px phone. */
 .assessment-line {
   display: flex;
   flex-wrap: wrap;
@@ -105,11 +91,7 @@ header h1 a:hover {
   box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
 }
 
-/*
- * Section headings (Basic / Intermediate / Advanced) are direct children of
- * main. Centred so they sit over the middle of the question column rather
- * than hugging the left edge of the viewport.
- */
+/* Centred over the question column, not at the viewport edge. */
 main > h2 {
   max-width: 1200px;
   margin: 1rem auto 0.5rem;
@@ -132,11 +114,7 @@ main > h2 {
   font-weight: bold;
 }
 
-/*
- * Assessment levels are small bold text on a white background, so each shade
- * is darkened to >= 4.5:1 contrast while keeping its original hue and
- * saturation. Do not swap these back for the brighter Tailwind 500 shades.
- */
+/* Each level at 4.5:1 or more, same hue. Do not use the brighter 500 shades. */
 .assessment.unknown {
   color: #757575;
 }
@@ -181,11 +159,7 @@ main > h2 {
   color: #8453f5;
 }
 
-/*
- * Attribution under the video. #555 keeps 7.5:1 on the white card.
- * Declared before the #shotList link rules: stylelint's
- * no-descending-specificity wants the less specific selector first.
- */
+/* #555 is 7.5:1 on the white card; before #shotList for specificity order. */
 .summary-video-credit {
   margin-top: 0.4rem;
   font-size: 0.7rem;
@@ -202,17 +176,7 @@ main > h2 {
   list-style: none;
   font-size: 0.85rem;
 
-  /*
-   * buildSummaryList() appends one <li> per .question-block, and it runs from
-   * a deferred module script, so it lands after first paint. Without a
-   * reserved height the Shot List card grows by the full list height and
-   * pushes every question block down the page, which is this page's CLS.
-   *
-   * A row is 0.85rem x 1.6 line-height + 0.4rem padding + 1px border. Each
-   * paper states its own row count with --shot-rows in its own style block;
-   * 20 rows is threecushion.html, the longest paper, so it is the default.
-   * Update a page's number when it gains shots.
-   */
+  /* Reserved height stops the CLS when the list fills in after first paint. */
   --shot-row-height: 25.64px;
   --shot-rows: 20;
 
@@ -247,12 +211,7 @@ main > h2 {
   text-decoration: underline;
 }
 
-/*
- * Optional video beside the shot list. The exam pages have no
- * .summary-with-video, .summary-body or .summary-video element, so none of
- * these rules match there and their layout is unchanged. Only the positional
- * page opts in, by adding those classes to its summary section.
- */
+/* Opt-in only: the exam pages lack these classes, so their layout is unchanged. */
 .summary-with-video {
   max-width: 1200px;
 }
@@ -319,11 +278,7 @@ main > h2 {
   flex-direction: column;
   gap: 0.75rem;
 
-  /*
-   * Clears the sticky bar, which is two rows tall on a narrow phone once a
-   * shot has been scored - a link from the shot list would otherwise land
-   * with the shot name tucked under the bar.
-   */
+  /* Clears the two-row sticky bar on a narrow phone. */
   scroll-margin-top: 5.5rem;
 }
 
@@ -365,13 +320,7 @@ main > h2 {
   stroke-dasharray: 0.06 0.03;
 }
 
-/*
- * A flat blue rectangle does not read as something to press, so the button
- * gets a shallow bevel: a light inset line along the top edge, a soft drop
- * shadow underneath, and a tinted glow that lifts it off the white card. The
- * :active state inverts the bevel and nudges the button down a pixel, so the
- * click itself is felt.
- */
+/* Shallow bevel so the blue reads as pressable; :active inverts it and moves 1px. */
 .play-btn {
   display: inline-block;
   margin-top: 1rem;
@@ -418,8 +367,7 @@ main > h2 {
   outline-offset: 2px;
 }
 
-/* Attempt stats sit beside the button; the class carries what the script
- * used to set as inline styles. */
+/* Stats beside the button, in place of the script's inline styles. */
 .q-stats {
   display: inline-block;
   margin-left: 0.75rem;
@@ -466,12 +414,7 @@ main > h2 {
   animation: ring-expand-red 2s ease-out 2;
 }
 
-/*
- * The three controls in the assessment bar - Guide, Lobby and Reset - are one
- * size, so their box metrics live here once. A <button> does not inherit the
- * page font and its UA line-height is `normal`, which made Reset come out in a
- * different typeface and taller than the <a> and <summary> beside it.
- */
+/* Shared box for Guide/Lobby/Reset: a <button> does not inherit the page font. */
 .guide summary,
 .lobby-btn,
 .reset-btn {
@@ -506,33 +449,20 @@ main > h2 {
   background-color: #1d4ed8;
 }
 
-/*
- * "Guide" disclosure. The copy lives in the served HTML inside a <details>, so
- * a crawler reads it without running the script, and it opens as a card pinned
- * under the sticky assessment bar instead of pushing the shot list down. The
- * wrapper above it supplies the positioning context; .guide stays static so the
- * card hangs off the right-hand edge of the button group rather than off the
- * trigger, which would overflow a narrow viewport.
- */
+/* Card pinned under the sticky bar; the wrapper holds the position. */
 .assessment-line > div {
   position: relative;
 
   /* Keeps Guide/Lobby/Reset hard right when the bar wraps onto two lines. */
   margin-left: auto;
 
-  /*
-   * The three controls used to be spaced by whatever whitespace happened to
-   * sit between them in the markup, plus a margin-left on Reset alone, so the
-   * gaps came out uneven (Guide-Lobby tight, Lobby-Reset wide). One flex row
-   * and one gap, and whitespace text nodes stop being flex items.
-   */
+  /* One gap instead of markup whitespace, so the three gaps match. */
   display: flex;
   align-items: center;
   gap: 0.35rem;
 }
 
-/* `<details>` is display: block in the UA stylesheet, which would put the
- * trigger on its own line above Lobby and Reset. */
+/* UA says display: block, which would put the trigger on its own line. */
 .guide {
   display: inline-block;
 }
@@ -631,10 +561,7 @@ main > h2 {
   font-weight: bold;
 }
 
-/*
- * The ring on a scored shot answers a click, but it is decoration; anyone who
- * has asked for less motion gets the score without the animation.
- */
+/* The ring is decoration, so less-motion users get the score without it. */
 @media (prefers-reduced-motion: reduce) {
   .play-btn {
     transition: none;

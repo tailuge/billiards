@@ -28,7 +28,6 @@
       name="description"
       content="Play free online pool, snooker and 3-cushion billiards with realistic 3D physics. 8-ball, 9-ball and practice modes, no download or sign-up."
     />
-    <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#0b1611" />
     <link rel="canonical" href="https://billiards.tailuge.workers.dev/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -119,16 +118,16 @@
         }
       }
     </script>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css" />
-    <link rel="stylesheet" type="text/css" href="css/index.css" />
-    <link rel="stylesheet" type="text/css" href="css/aiminputs.css" />
-    <link rel="stylesheet" type="text/css" href="css/powerinput.css" />
-    <link rel="stylesheet" type="text/css" href="css/notification.css" />
-    <link rel="stylesheet" type="text/css" href="css/tray.css" />
-    <link rel="stylesheet" type="text/css" href="css/chat.css" />
-    <link rel="stylesheet" type="text/css" href="css/lobby.css" />
-    <link rel="stylesheet" type="text/css" href="css/menu.css" />
-    <link rel="stylesheet" type="text/css" href="css/wood.css" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/aiminputs.css" />
+    <link rel="stylesheet" href="css/powerinput.css" />
+    <link rel="stylesheet" href="css/notification.css" />
+    <link rel="stylesheet" href="css/tray.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/lobby.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/wood.css" />
   </head>
 
   <body>
@@ -142,13 +141,7 @@
           id="aboutClose"
           aria-label="Close"
         >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            aria-hidden="true"
-            focusable="false"
-          >
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <path
               d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"
               stroke="currentColor"
@@ -642,7 +635,11 @@
             aria-live="polite"
           ></div>
         </div>
-        <dialog id="inputTextDiv" contenteditable="false">
+        <dialog
+          id="inputTextDiv"
+          contenteditable="false"
+          aria-label="Chat input"
+        >
           <div id="inputTextDivInner">
             <input
               id="inputText"

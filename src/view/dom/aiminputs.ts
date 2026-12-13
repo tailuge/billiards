@@ -283,10 +283,10 @@ export class AimInputs {
 
   private updatePowerProgress() {
     if (this.cuePowerElement) {
-      const percent = Number(this.cuePowerElement.value) * 100
+      const percent = Math.round(Number(this.cuePowerElement.value) * 100)
       this.cuePowerElement.style.setProperty("--p", percent + "%")
       if (this.cuePowerPercentElement) {
-        this.cuePowerPercentElement.innerText = Math.round(percent) + "%"
+        this.cuePowerPercentElement.innerText = percent + "%"
       }
     }
   }
@@ -440,12 +440,8 @@ export class AimInputs {
    * Updates both the CSS variable and the input value for visual consistency.
    */
   private setSliderVisual(val: number) {
-    const percent = val * 100
     this.cuePowerElement.value = val.toString()
-    this.cuePowerElement.style.setProperty("--p", percent + "%")
-    if (this.cuePowerPercentElement) {
-      this.cuePowerPercentElement.innerText = Math.round(percent) + "%"
-    }
+    this.updatePowerProgress()
   }
 
   mousewheel = (e) => {
