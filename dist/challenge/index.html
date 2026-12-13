@@ -674,6 +674,54 @@
         margin-top: 0.35rem;
       }
 
+      /* Desktop share: the short link in a field, so the player can read what
+         they shared and copy it again. The clipboard write leaves no mark on
+         the page, so this dialog is the sign the button did something. */
+      .share-dialog-url {
+        width: 100%;
+        margin: 0.35rem 0 0.6rem;
+        padding: 0.4rem 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.78rem;
+      }
+
+      .share-dialog-actions {
+        display: flex;
+        gap: 0.4rem;
+      }
+
+      .share-dialog-actions .play-btn {
+        flex: 1 1 0;
+        margin-top: 0;
+      }
+
+      .share-dialog-cancel {
+        flex: 0 0 auto;
+        padding: 7px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .share-dialog-cancel:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      .share-dialog-cancel:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
       .score {
         flex-shrink: 0;
         text-align: right;
@@ -779,6 +827,40 @@
       .score-popover-rest:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
+      }
+
+      /* Share sits beside the exit link and looks the same: a quiet control
+         under the replay button, with its icon on the label's baseline. */
+      .score-popover-share {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .score-popover-share:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      .score-popover-share:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .score-popover-share svg {
+        flex: 0 0 auto;
+        width: 14px;
+        height: 14px;
       }
 
       .score-popover-link {
@@ -1355,6 +1437,32 @@
       </button>
     </dialog>
 
+    <!-- The finished run's short link, handed over on desktop. Mobile never
+         sees this: the same link goes to the OS share sheet instead. -->
+    <dialog id="share-dialog" class="name-dialog" aria-labelledby="share-title">
+      <h2 id="share-title" class="name-dialog-title">리플레이 링크</h2>
+      <p class="name-dialog-en">Replay link</p>
+      <input
+        id="share-dialog-url"
+        class="share-dialog-url"
+        type="text"
+        readonly
+        aria-label="공유할 리플레이 주소"
+      />
+      <div class="share-dialog-actions">
+        <button type="button" id="share-dialog-copy" class="play-btn">
+          복사
+        </button>
+        <button
+          type="button"
+          id="share-dialog-close"
+          class="share-dialog-cancel"
+        >
+          닫기
+        </button>
+      </div>
+    </dialog>
+
     <main>
       <!-- Dashboard -->
       <section class="panel dashboard" aria-label="사구 챌린지">
@@ -1418,6 +1526,33 @@
                 >
                   한 판 더 시키기
                 </button>
+                <!-- Send the run on to a friend: the card's third answer,
+                     beside retrying and leaving. The link is the replay the
+                     game sent with this run, shortened the same way the
+                     game's own end-of-game banner does it. -->
+                <button
+                  type="button"
+                  id="share-run"
+                  class="score-popover-share"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                  혼자 먹기 아까워요! 🍜 공유하기
+                </button>
                 <!-- The way out when the player has had enough: a plain link,
                      so it navigates like any other page link and the browser
                      can back out of it. The page sends its leave on unload,
@@ -1471,32 +1606,24 @@
       <section class="panel guide-panel" aria-labelledby="guide-title">
         <h2 id="guide-title" class="guide-title">사구(4구) 당구 게임 안내</h2>
         <p class="guide-text">
-          사구는 4구 당구의 우리말 이름으로, 수구 두 개와 빨간 공 두 개, 모두 네
-          개의 공으로 즐기는 당구 종목입니다. 내 수구로 두 개의 공을 연속해서
-          맞히면 득점하는 방식이라 한 번 익혀 두면 오래 즐길 수 있습니다.
+          사구는 수구 두 개와 빨간 공 두 개, 총 네 개의 공으로 즐기는 한국식
+          당구입니다. 내 수구로 두 개의 공을 연속해서 맞히면 득점하는
+          방식입니다.
         </p>
         <p class="guide-text">
-          한국 음식 탐험은 그 4구 당구를 한 번의 브레이크로 즐기는 무료
-          미니게임입니다. 시간 제한은 없고, 공을 맞히지 못해 차례가 끝날 때까지
-          계속해서 칠 수 있습니다. 수구를 쿠션 가까이에 붙여 두고 다음 공을
-          맞히기 좋은 자리를 만들어 가며, 실수 없이 오래 이어가는 것이 이 게임의
-          목표입니다.
+          한국 음식 탐험은 사구(4구) 당구를 한 번의 브레이크로 즐기는 무료
+          미니게임입니다. 시간 제한 없이 계속 도전하고, 공을 맞히지 못하면
+          브레이크가 끝납니다. 쿠션을 활용해 다음 득점 기회를 만들고 최대한 높은
+          점수에 도전해 보세요.
         </p>
         <p class="guide-text">
-          브레이크가 끝나면 그동안 쌓은 점수만큼 한국 음식 메뉴가 하나씩
-          열립니다. 32점을 채우면 라면부터 떡꼬치까지 32가지가 모두 메뉴 도감에
-          모이고, 기록은 옆의 하이런 뷔페에 올라가 다른 플레이어와 견줄 수
+          점수를 쌓을 때마다 라면부터 떡꼬치까지 한국 음식 32가지가 하나씩
+          열립니다. 기록은 하이런 뷔페에 올라가 다른 플레이어와 비교할 수
           있습니다.
         </p>
         <p class="guide-text">
-          설치나 회원 가입은 필요 없습니다. 사구 치고 음식 주문하기를 누르고
-          수구의 방향과 파워를 정해 치면 되고, 브레이크가 끝난 순간 결과가
-          점수와 메뉴 도감에 바로 반영됩니다. 잠깐의 시간으로도 4구 당구게임을
-          한 판 즐길 수 있습니다.
-        </p>
-        <p class="guide-text">
-          캐롬 당구의 대표 종목인 3쿠션과 사구(4구)는 물론, 리브레와 포켓볼,
-          스누커까지 다양한 당구 게임을 무료로 즐겨보세요.
+          설치나 회원 가입 없이 바로 플레이할 수 있습니다. 사구뿐 아니라 3쿠션,
+          리브레, 포켓볼, 스누커 등 다양한 무료 당구 게임도 즐겨보세요.
         </p>
         <!-- A word from the person behind the page, kept at the end of the
              guide so the panel closes on the invitation rather than the rules.
