@@ -1,5 +1,4 @@
 import { Controller } from "./controller"
-import { exportGltf } from "../utils/gltf"
 import { ChatEvent } from "../events/chatevent"
 import { NotificationEvent } from "../events/notificationevent"
 import { ScoreEvent } from "../events/scoreevent"
@@ -129,7 +128,11 @@ export abstract class ControllerBase extends Controller {
         cue.adjustSpin(new Vector3(-delta, 0), this.container.table)
         return true
       case "KeyPUp":
-        exportGltf(this.container.view.scene)
+        // Debug export, loaded on demand so GLTFExporter stays out of the
+        // startup bundles.
+        void import("../utils/gltf-export").then(({ exportGltf }) =>
+          exportGltf(this.container.view.scene)
+        )
         return true
       case "KeyAUp":
         if (!this.container.freeAim) {

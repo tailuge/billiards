@@ -91,7 +91,9 @@ module.exports = {
         three_examples: {
           test: /[\\/]node_modules[\\/]three[\\/]examples[\\/]jsm[\\/]/,
           name: "three_examples",
-          chunks: (chunk) => chunk.name !== "worker",
+          // Initial chunks only: a lazy chunk (e.g. the debug glTF exporter)
+          // must keep its own copy or the import stops being lazy.
+          chunks: (chunk) => chunk.name !== "worker" && chunk.canBeInitial(),
           priority: 30,
         },
         messaging: {
