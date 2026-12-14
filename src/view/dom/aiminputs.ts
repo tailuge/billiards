@@ -38,6 +38,7 @@ export class AimInputs {
   private controlsDisabled = true
   private readonly timeoutButton: TimeoutButton | undefined
   private sliderAnimId: number | null = null
+  private lastPercent: number | null = null
 
   constructor(container) {
     this.container = container
@@ -284,6 +285,12 @@ export class AimInputs {
   private updatePowerProgress() {
     if (this.cuePowerElement) {
       const percent = Math.round(Number(this.cuePowerElement.value) * 100)
+      // The slider animates every frame but only the rounded percent is shown,
+      // so skip the DOM writes when the displayed value is unchanged.
+      if (percent === this.lastPercent) {
+        return
+      }
+      this.lastPercent = percent
       this.cuePowerElement.style.setProperty("--p", percent + "%")
       if (this.cuePowerPercentElement) {
         this.cuePowerPercentElement.innerText = percent + "%"
