@@ -329,6 +329,7 @@
 
       .side-panel-title {
         flex: 0 0 auto;
+        text-align: center;
       }
 
       /* Online players, mirrored from the top bar's presence list: names wrap
@@ -552,11 +553,13 @@
       }
 
       /* Score dashboard: the launch control takes the free space and the score
-         stays a fixed block on the right. */
+         stays a fixed block on the right. Its vertical padding is tighter than
+         a regular panel's so the play panel stays short. */
       .dashboard {
         display: flex;
         align-items: center;
         gap: 1rem;
+        padding-block: 0.3rem;
       }
 
       .launch {
@@ -638,8 +641,8 @@
       }
 
       .result {
-        min-height: 1rem;
-        margin: 0.35rem 0 0;
+        min-height: 0.5rem;
+        margin: 0.1rem 0 0;
         color: var(--text-muted);
         font-size: 0.8rem;
         text-align: center;
@@ -1362,24 +1365,33 @@
         }
 
         /* On a phone the two panel halves would be too narrow for the food
-           card, so the play panel, food card, side panel and collection fold
-           back into the first column, one under the next. */
+           card, so the play panel, food card and collection fold back into
+           the first column, one under the next. */
         main > .panel.dashboard,
         main > .panel.food-card,
-        main > .panel.side-panel,
         main > .panel.gallery-panel {
           grid-column: 1;
           grid-row: auto;
+        }
+
+        /* The online list keeps its place beside the play panel and food
+           card: it takes the second column over those two rows instead of
+           dropping under them. */
+        main > .panel.side-panel {
+          grid-column: 2;
+          grid-row: 1 / span 2;
         }
 
         /* A one-line row leaves the name about three characters once the emoji
            column is paid for, so the row folds onto two: rank, name and points
            on the first line, the dishes the score unlocked on the second. The
            slot count drops with the rail, so the emoji line fits under the
-           name column. */
+           name column. The rail starts under the online list, beside the
+           collection. */
         .rail {
           --emoji-slots: 6;
           grid-column: 2;
+          grid-row: 3;
         }
 
         .break-row {
