@@ -188,8 +188,7 @@ describe("EventUtil", () => {
       const decoded = EventUtil.fromSerialised(serialised) as AimEvent
 
       expect(json.offset).to.be.undefined
-      expect(json.A[4]).to.equal(0)
-      expect(json.A[5]).to.equal(0)
+      expect(json.A).to.have.lengthOf(4)
       expect(decoded.offset.equals(new Vector3(0, 0, 0))).to.be.true
       done()
     })

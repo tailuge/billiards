@@ -16,7 +16,7 @@ describe("AimEvent compact JSON", () => {
 
     const json = JSON.parse(EventUtil.serialise(event))
 
-    expect(json.A).to.deep.equal([10, 30, 125000, -50000, 0, 0])
+    expect(json.A).to.deep.equal([10, 30, 125000, -50000])
     expect(json.pos).to.be.undefined
     expect(json.offset).to.be.undefined
     expect(json.elevation).to.be.undefined
@@ -198,6 +198,11 @@ describe("AimEvent compact JSON", () => {
     const serialised = EventUtil.serialise(event)
     const json = JSON.parse(serialised)
     expect(json.A).to.have.lengthOf(6)
+    // zero offset is trimmed; see below
+    const trimmed = new AimEvent()
+    trimmed.pos = new Vector3(1, 2, 0)
+    trimmed.offset = new Vector3(0.5, 0, 0)
+    expect(JSON.parse(EventUtil.serialise(trimmed)).A).to.have.lengthOf(5)
     const decoded = EventUtil.fromSerialised(serialised) as AimEvent
     expect(decoded.pos.z).to.equal(0)
     expect(decoded.offset.z).to.equal(0)

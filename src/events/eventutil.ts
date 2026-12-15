@@ -39,17 +39,17 @@ export class EventUtil {
       const { angle, power, pos, offset, ...rest } = json
       const [x, y] = pos
       const [offsetX, offsetY] = offset ?? [0, 0]
-      return JSON.stringify({
-        ...rest,
-        A: [
-          Math.round(angle * AIM_ANGLE_SCALE),
-          Math.round(power * AIM_POWER_SCALE),
-          Math.round(x * AIM_POS_SCALE),
-          Math.round(y * AIM_POS_SCALE),
-          Math.round((offsetX ?? 0) * AIM_OFFSET_SCALE),
-          Math.round((offsetY ?? 0) * AIM_OFFSET_SCALE),
-        ],
-      })
+      const a = [
+        Math.round(angle * AIM_ANGLE_SCALE),
+        Math.round(power * AIM_POWER_SCALE),
+        Math.round(x * AIM_POS_SCALE),
+        Math.round(y * AIM_POS_SCALE),
+        Math.round((offsetX ?? 0) * AIM_OFFSET_SCALE),
+        Math.round((offsetY ?? 0) * AIM_OFFSET_SCALE),
+      ]
+      // Trailing zero offset entries are omitted; the decoder defaults them.
+      while (a.length > 4 && a[a.length - 1] === 0) a.pop()
+      return JSON.stringify({ ...rest, A: a })
     }
     if (
       wireConfig.compactWatchBalls &&
