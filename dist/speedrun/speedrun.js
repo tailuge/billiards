@@ -3,7 +3,8 @@ import { initDiagrams } from "../diagrams/svg.js"
 const API_BASE = "https://scoreboard-tailuge.vercel.app"
 
 let timerStart = 0
-let timerInterval = null
+let timerFrame = null
+let lastTenth = -1
 let closeTimeout = null
 let currentCard = null
 
@@ -224,6 +225,7 @@ export function initSpeedrun() {
       history.pushState({ speedrun: true }, "")
       iframe.src = url
       overlay.classList.add("active")
+      document.body.classList.add("playing")
       startTimer()
     })
   })
@@ -326,19 +328,31 @@ export function initSpeedrun() {
   })
 
   // --- Timer helpers ---
+  // rAF pauses in background tabs and runs once per frame. Only write when the
+  // shown tenth changes, so the DOM changes about 10 times a second.
+  function paintTimer(elapsedSec) {
+    const tenth = Math.floor(elapsedSec * 10)
+    if (tenth === lastTenth) return
+    lastTenth = tenth
+    timerDisplay.textContent = `${Math.floor(tenth / 10)}.${tenth % 10}s`
+  }
+
   function startTimer() {
+    if (timerFrame !== null) stopTimer()
     timerStart = performance.now()
+    lastTenth = 0
     timerDisplay.textContent = "0.0s"
-    timerInterval = setInterval(() => {
-      const elapsed = (performance.now() - timerStart) / 1000
-      timerDisplay.textContent = elapsed.toFixed(1) + "s"
-    }, 100)
+    const tick = () => {
+      paintTimer((performance.now() - timerStart) / 1000)
+      timerFrame = requestAnimationFrame(tick)
+    }
+    timerFrame = requestAnimationFrame(tick)
   }
 
   function stopTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval)
-      timerInterval = null
+    if (timerFrame !== null) {
+      cancelAnimationFrame(timerFrame)
+      timerFrame = null
     }
     return (performance.now() - timerStart) / 1000
   }
@@ -349,6 +363,7 @@ export function initSpeedrun() {
       clearTimeout(closeTimeout)
     }
     overlay.classList.add("closing")
+    document.body.classList.remove("playing")
     closeTimeout = setTimeout(() => {
       overlay.classList.remove("active", "closing")
       iframe.src = ""

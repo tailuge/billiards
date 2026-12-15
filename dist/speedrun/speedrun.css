@@ -405,6 +405,17 @@ header h1 {
   transform: translateX(-50%);
   pointer-events: none;
   z-index: 10;
+
+  /* Stable width and isolated layout: digit changes do not resize the pill. */
+  min-width: calc(5ch + 1.4rem);
+  text-align: center;
+  contain: layout;
+}
+
+/* The overlay covers the page; stop painting the cards underneath it. */
+body.playing header,
+body.playing main {
+  visibility: hidden;
 }
 
 /* Close button */
