@@ -19,17 +19,15 @@ import { decodeCoords, encodeCoords, wireConfig } from "../utils/wire-codec"
 
 /**
  * Live AIM is an advisory preview, superseded within 250 ms and always by HIT,
- * so it carries reduced precision. HIT, WATCHAIM, replay shots and resume
- * snapshots keep full precision because they stringify their AimEvents
- * directly and never come through `serialise`.
+ * so it carries reduced precision as a compact integer array `A`:
+ * [angle, power, pos.x, pos.y, offset.x, offset.y]. HIT, WATCHAIM, replay shots
+ * and resume snapshots keep full precision because they stringify their
+ * AimEvents directly and never come through `serialise`.
  */
-const AIM_ANGLE_DP = 3
-const AIM_POWER_DP = 1
-const AIM_POS_DP = 5
-const AIM_OFFSET_DP = 1
-
-const roundTo = (v: number, places: number) =>
-  Math.round(v * 10 ** places) / 10 ** places
+const AIM_ANGLE_SCALE = 100
+const AIM_POWER_SCALE = 10
+const AIM_POS_SCALE = 100000
+const AIM_OFFSET_SCALE = 10
 
 export class EventUtil {
   static serialise(event: GameEvent) {
@@ -38,19 +36,19 @@ export class EventUtil {
       // No handler reads the name on AIM: a spectator's names come from BEGIN
       // and WATCHAIM, so the chattiest message does not carry it.
       delete json.playername
-      if (json.offset) {
-        const offset = json.offset.map((v) => roundTo(v, AIM_OFFSET_DP))
-        if (offset[0] === 0 && offset[1] === 0) {
-          delete json.offset
-        } else {
-          json.offset = offset
-        }
-      }
+      const { angle, power, pos, offset, ...rest } = json
+      const [x, y] = pos
+      const [offsetX, offsetY] = offset ?? [0, 0]
       return JSON.stringify({
-        ...json,
-        angle: roundTo(json.angle, AIM_ANGLE_DP),
-        power: roundTo(json.power, AIM_POWER_DP),
-        pos: json.pos.map((v) => roundTo(v, AIM_POS_DP)),
+        ...rest,
+        A: [
+          Math.round(angle * AIM_ANGLE_SCALE),
+          Math.round(power * AIM_POWER_SCALE),
+          Math.round(x * AIM_POS_SCALE),
+          Math.round(y * AIM_POS_SCALE),
+          Math.round((offsetX ?? 0) * AIM_OFFSET_SCALE),
+          Math.round((offsetY ?? 0) * AIM_OFFSET_SCALE),
+        ],
       })
     }
     if (
@@ -81,6 +79,26 @@ export class EventUtil {
     return { ...json, balls }
   }
 
+  /** Expands the compact AIM integer array back to the object form. */
+  private static expandCompactAim(parsed) {
+    if (!Array.isArray(parsed.A)) {
+      return parsed
+    }
+    const [angle, power, x, y, offsetX, offsetY] = parsed.A
+    const rest = { ...parsed }
+    delete rest.A
+    return {
+      ...rest,
+      angle: (angle ?? 0) / AIM_ANGLE_SCALE,
+      power: (power ?? 0) / AIM_POWER_SCALE,
+      pos: [(x ?? 0) / AIM_POS_SCALE, (y ?? 0) / AIM_POS_SCALE],
+      offset: [
+        (offsetX ?? 0) / AIM_OFFSET_SCALE,
+        (offsetY ?? 0) / AIM_OFFSET_SCALE,
+      ],
+    }
+  }
+
   private static fromJson(parsed) {
     switch (parsed.type) {
       case EventType.BEGIN:
@@ -88,7 +106,7 @@ export class EventUtil {
       case EventType.STATIONARY:
         return new StationaryEvent()
       case EventType.AIM:
-        return AimEvent.fromJson(parsed)
+        return AimEvent.fromJson(EventUtil.expandCompactAim(parsed))
       case EventType.BREAK:
         return BreakEvent.fromJson(parsed)
       case EventType.WATCHAIM:

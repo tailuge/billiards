@@ -8,7 +8,7 @@ import { Table } from "../../src/model/table"
 import { Rack } from "../../src/utils/rack"
 
 describe("AimEvent compact JSON", () => {
-  it("omits a zero offset and writes pos as [x, y]", (done) => {
+  it("writes the compact array with a zero offset and no pos object", (done) => {
     const event = new AimEvent()
     event.pos = new Vector3(1.25, -0.5, 0)
     event.angle = 0.1
@@ -16,7 +16,8 @@ describe("AimEvent compact JSON", () => {
 
     const json = JSON.parse(EventUtil.serialise(event))
 
-    expect(json.pos).to.deep.equal([1.25, -0.5])
+    expect(json.A).to.deep.equal([10, 30, 125000, -50000, 0, 0])
+    expect(json.pos).to.be.undefined
     expect(json.offset).to.be.undefined
     expect(json.elevation).to.be.undefined
     expect(json.i).to.be.undefined
@@ -29,17 +30,18 @@ describe("AimEvent compact JSON", () => {
     done()
   })
 
-  it("writes a non-zero offset as [x, y] without z", (done) => {
+  it("writes a non-zero offset in the compact array", (done) => {
     const event = new AimEvent()
     event.pos = new Vector3(0, 0, 0)
     event.offset = new Vector3(0.1, -0.2, 0)
 
-    const json = JSON.parse(EventUtil.serialise(event))
+    const serialised = EventUtil.serialise(event)
+    const json = JSON.parse(serialised)
 
-    expect(json.offset).to.deep.equal([0.1, -0.2])
-    expect(json.offset).to.have.lengthOf(2)
+    expect(json.A).to.deep.equal([0, 0, 0, 0, 1, -2])
+    expect(json.offset).to.be.undefined
 
-    const decoded = AimEvent.fromJson(json)
+    const decoded = EventUtil.fromSerialised(serialised) as AimEvent
     expect(decoded.offset.equals(new Vector3(0.1, -0.2, 0))).to.be.true
     done()
   })
@@ -52,11 +54,12 @@ describe("AimEvent compact JSON", () => {
     const event = new AimEvent()
     event.elevation = 0.15
     event.i = 1
-    const json = JSON.parse(EventUtil.serialise(event))
+    const serialised = EventUtil.serialise(event)
+    const json = JSON.parse(serialised)
     expect(json.elevation).to.be.closeTo(0.15, 1e-9)
     expect(json.i).to.equal(1)
 
-    const decoded = AimEvent.fromJson(json)
+    const decoded = EventUtil.fromSerialised(serialised) as AimEvent
     expect(decoded.elevation).to.be.closeTo(0.15, 1e-9)
     expect(decoded.i).to.equal(1)
     done()
@@ -192,9 +195,12 @@ describe("AimEvent compact JSON", () => {
     const event = new AimEvent()
     event.pos = new Vector3(1, 2, 0)
     event.offset = new Vector3(0.5, 0.25, 0)
-    const json = JSON.parse(EventUtil.serialise(event))
-    expect(json.pos).to.have.lengthOf(2)
-    expect(json.offset).to.have.lengthOf(2)
+    const serialised = EventUtil.serialise(event)
+    const json = JSON.parse(serialised)
+    expect(json.A).to.have.lengthOf(6)
+    const decoded = EventUtil.fromSerialised(serialised) as AimEvent
+    expect(decoded.pos.z).to.equal(0)
+    expect(decoded.offset.z).to.equal(0)
     expect(Object.keys(json)).not.to.include("z")
 
     const table = new Table(Rack.diamond())

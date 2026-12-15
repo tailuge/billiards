@@ -152,28 +152,34 @@ describe("EventUtil", () => {
       done()
     })
 
-    it("rounds angle to 3 dp, power to 1 dp, pos to 5 dp and offset to 1 dp", (done) => {
+    it("writes angle at 2 dp, power at 1 dp, pos at 5 dp and offset at 1 dp as integers", (done) => {
       const event = new AimEvent()
       event.angle = 0.14088277518749237
       event.power = 3.406123
       event.pos.set(-0.7566816210746765, -0.18933309614658356, 0)
       event.offset.set(0.149, -0.261, 0)
 
-      const json = JSON.parse(EventUtil.serialise(event))
+      const serialised = EventUtil.serialise(event)
+      const json = JSON.parse(serialised)
 
-      // delta 0: the rounded value is exact, not merely close
-      expect(json.angle).to.be.closeTo(0.141, 0)
-      expect(json.power).to.be.closeTo(3.4, 0)
-      expect(json.pos).to.deep.equal([-0.75668, -0.18933])
-      expect(json.pos).to.have.lengthOf(2)
-      expect(json.offset).to.deep.equal([0.1, -0.3])
-      expect(typeof json.angle).to.equal("number")
-      expect(typeof json.power).to.equal("number")
-      json.pos.forEach((v: number) => expect(typeof v).to.equal("number"))
+      expect(json.A).to.deep.equal([14, 34, -75668, -18933, 1, -3])
+      expect(json.angle).to.be.undefined
+      expect(json.power).to.be.undefined
+      expect(json.pos).to.be.undefined
+      expect(json.offset).to.be.undefined
+      json.A.forEach((v: number) => expect(typeof v).to.equal("number"))
+
+      const decoded = EventUtil.fromSerialised(serialised) as AimEvent
+      expect(decoded.angle).to.be.closeTo(0.14, 0)
+      expect(decoded.power).to.be.closeTo(3.4, 0)
+      expect(decoded.pos.x).to.be.closeTo(-0.75668, 0)
+      expect(decoded.pos.y).to.be.closeTo(-0.18933, 0)
+      expect(decoded.offset.x).to.be.closeTo(0.1, 0)
+      expect(decoded.offset.y).to.be.closeTo(-0.3, 0)
       done()
     })
 
-    it("omits offset when it rounds to [0, 0]", (done) => {
+    it("writes zero offset slots when offset rounds to zero", (done) => {
       const event = new AimEvent()
       event.offset.set(0.04, -0.04, 0)
 
@@ -181,7 +187,9 @@ describe("EventUtil", () => {
       const json = JSON.parse(serialised)
       const decoded = EventUtil.fromSerialised(serialised) as AimEvent
 
-      expect(json).to.not.have.property("offset")
+      expect(json.offset).to.be.undefined
+      expect(json.A[4]).to.equal(0)
+      expect(json.A[5]).to.equal(0)
       expect(decoded.offset.equals(new Vector3(0, 0, 0))).to.be.true
       done()
     })
@@ -198,7 +206,7 @@ describe("EventUtil", () => {
       const serialised = EventUtil.serialise(event)
       const decoded = EventUtil.fromSerialised(serialised) as AimEvent
 
-      expect(decoded.angle).to.be.closeTo(event.angle, 5e-4)
+      expect(decoded.angle).to.be.closeTo(event.angle, 5e-3)
       expect(decoded.power).to.be.closeTo(event.power, 5e-2)
       expect(decoded.pos.x).to.be.closeTo(event.pos.x, 5e-6)
       expect(decoded.pos.y).to.be.closeTo(event.pos.y, 5e-6)
@@ -216,9 +224,10 @@ describe("EventUtil", () => {
       event.pos.set(-0.7566816210746765, -0.18933309614658356, 0)
 
       const serialised = EventUtil.serialise(event)
+      const json = JSON.parse(serialised)
       const decoded = EventUtil.fromSerialised(serialised) as AimEvent
 
-      expect(serialised).to.include("[-0.75668,-0.18933]")
+      expect(json.A.slice(2, 4)).to.deep.equal([-75668, -18933])
       expect(decoded.pos.x).to.be.closeTo(event.pos.x, 5e-6)
       expect(decoded.pos.y).to.be.closeTo(event.pos.y, 5e-6)
       done()
@@ -230,7 +239,7 @@ describe("EventUtil", () => {
 
       const json = JSON.parse(EventUtil.serialise(event))
 
-      expect(json.angle).to.be.null
+      expect(json.A[0]).to.be.null
       done()
     })
   })
