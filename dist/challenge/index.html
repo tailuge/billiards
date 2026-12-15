@@ -364,10 +364,28 @@
         white-space: nowrap;
       }
 
-      .side-panel-player-name {
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .side-panel-player-link {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.1rem;
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.12s ease;
       }
+
+      .side-panel-player-link:hover {
+        color: var(--accent);
+      }
+
+      .side-panel-player-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      .side-panel-player-name {
+        white-space: nowrap;
+      }
+
 
       /* The collection spans both panel halves, so the rail can run the whole
          way down beside it. Only the guide under it takes the full width. */
