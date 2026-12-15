@@ -262,19 +262,23 @@
         overflow-wrap: break-word;
       }
 
-      /* Panels down the first column, the narrow rail down the second — the
-         lobby's main layout, with its online list swapped for the breaks rail. */
+      /* Panels in two half-width columns, the narrow rail down the right — the
+         lobby's main layout, with its online list swapped for the breaks rail.
+         The play panel and food card stack in the left half; the empty side
+         panel fills the right half beside them, and the collection spans both. */
       main {
         flex: 1 1 auto;
         display: grid;
 
-        /* Two layouts: side by side while there is room for the rail beside the
-           panels, then the single column the phone breakpoint switches to. In
-           the first, the panels take the remaining space and the rail scales
-           from 9rem up to 22rem beside them. The emoji column is a fixed eight
-           slots and the points a fixed column, so the width past those two goes
-           to the player name. */
-        grid-template-columns: minmax(0, 1fr) clamp(9rem, 38%, 22rem);
+        /* Three columns: the play/food half and the side panel share the
+           space left of the rail 2:1, then the rail scaling from 9rem up to
+           22rem. The emoji column is a fixed eight slots and the points a
+           fixed column, so the width past those two goes to the player name. */
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) clamp(
+            9rem,
+            38%,
+            22rem
+          );
         gap: 2px;
 
         /* The rows hug their panels, so the only space between panels is the 2px
@@ -297,13 +301,58 @@
         border-radius: 6px;
       }
 
-      main > .panel:not(.rail) {
+      /* The play panel and food card stack in the left half, each half the
+         width the panels had before. */
+      main > .panel.dashboard {
         grid-column: 1;
+        grid-row: 1;
       }
 
-      /* The collection sits in the first column too, so the rail can run the
-         whole way down beside it. Only the guide under it takes the full
-         width. */
+      main > .panel.food-card {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      /* The empty panel sits to the right of the play panel and food card and
+         spans both rows, so it matches their combined height. */
+      main > .panel.side-panel {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: stretch;
+      }
+
+      /* Online players, mirrored from the top bar's presence list: names wrap
+         beside their drink emoji instead of taking one row each. */
+      .side-panel-players {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      .side-panel-player {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.25rem;
+        max-width: 100%;
+        white-space: nowrap;
+      }
+
+      .side-panel-player-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* The collection spans both panel halves, so the rail can run the whole
+         way down beside it. Only the guide under it takes the full width. */
+      main > .panel.gallery-panel {
+        grid-column: 1 / 3;
+      }
+
       main > .panel.guide-panel {
         grid-column: 1 / -1;
       }
@@ -327,7 +376,7 @@
         flex-direction: column;
         align-self: stretch;
         gap: 0.4rem;
-        grid-column: 2;
+        grid-column: 3;
         grid-row: 1 / span 3;
         min-height: 12rem;
         padding: 0.6rem;
@@ -933,7 +982,8 @@
       }
 
       .gallery-title,
-      .guide-title {
+      .guide-title,
+      .side-panel-title {
         margin: 0 0 0.3rem;
         color: var(--text-muted);
         font-size: 0.8rem;
@@ -1290,6 +1340,17 @@
           grid-template-columns: minmax(0, 1fr) clamp(8rem, 40%, 11rem);
         }
 
+        /* On a phone the two panel halves would be too narrow for the food
+           card, so the play panel, food card, side panel and collection fold
+           back into the first column, one under the next. */
+        main > .panel.dashboard,
+        main > .panel.food-card,
+        main > .panel.side-panel,
+        main > .panel.gallery-panel {
+          grid-column: 1;
+          grid-row: auto;
+        }
+
         /* A one-line row leaves the name about three characters once the emoji
            column is paid for, so the row folds onto two: rank, name and points
            on the first line, the dishes the score unlocked on the second. The
@@ -1297,6 +1358,7 @@
            name column. */
         .rail {
           --emoji-slots: 6;
+          grid-column: 2;
         }
 
         .break-row {
@@ -1554,6 +1616,12 @@
             위키백과 정보 보기
           </a>
         </div>
+      </section>
+
+      <!-- Online players, to the right of the play panel and food card -->
+      <section class="panel side-panel" aria-labelledby="side-panel-title">
+        <h2 id="side-panel-title" class="side-panel-title">🥢 지금 식사 중</h2>
+        <ul id="online-players" class="side-panel-players"></ul>
       </section>
 
       <!-- Unlocked gallery -->
