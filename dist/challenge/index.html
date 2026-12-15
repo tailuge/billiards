@@ -1383,36 +1383,13 @@
           grid-row: 1 / span 2;
         }
 
-        /* A one-line row leaves the name about three characters once the emoji
-           column is paid for, so the row folds onto two: rank, name and points
-           on the first line, the dishes the score unlocked on the second. The
-           slot count drops with the rail, so the emoji line fits under the
-           name column. The rail starts under the online list, beside the
-           collection. */
+        /* The row stays on one line; its slot count drops with the rail so the
+           name column keeps some room. The rail starts under the online list,
+           beside the collection. */
         .rail {
           --emoji-slots: 6;
           grid-column: 2;
           grid-row: 3;
-        }
-
-        .break-row {
-          grid-template-columns: 1em minmax(0, 1fr) auto;
-          grid-template-rows: auto auto;
-          row-gap: 0;
-        }
-
-        .break-score {
-          grid-column: 3;
-        }
-
-        /* The second line starts under the name and may run past the column:
-           the cells beside it on that row are empty, and nowrap keeps the
-           glyphs from folding onto a third line. */
-        .break-emoji,
-        .break-emoji-slots {
-          grid-column: 2;
-          grid-row: 2;
-          white-space: nowrap;
         }
 
         /* The food card's emoji box gives up some width so its text keeps a
