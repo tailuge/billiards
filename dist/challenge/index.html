@@ -313,31 +313,52 @@
         grid-row: 2;
       }
 
-      /* The empty panel sits to the right of the play panel and food card and
-         spans both rows, so it matches their combined height. */
+      /* The side panel sits to the right of the play panel and food card and
+         spans both rows, matching their combined height. Its own content does
+         not grow those rows: the player list scrolls inside the panel. */
       main > .panel.side-panel {
+        display: flex;
+        flex-direction: column;
         grid-column: 2;
         grid-row: 1 / span 2;
         align-self: stretch;
+        min-height: 0;
+        padding-inline: 0.45rem;
+        overflow: hidden;
+      }
+
+      .side-panel-title {
+        flex: 0 0 auto;
       }
 
       /* Online players, mirrored from the top bar's presence list: names wrap
-         beside their drink emoji instead of taking one row each. */
+         beside their drink emoji instead of taking one row each. The list
+         scrolls inside the fixed panel height with the scrollbar hidden. */
       .side-panel-players {
         display: flex;
+        flex: 1 1 auto;
         flex-wrap: wrap;
-        gap: 0.35rem 0.75rem;
+        align-content: flex-start;
+        gap: 0.15rem 0.45rem;
+        min-height: 0;
         margin: 0;
         padding: 0;
+        overflow-y: auto;
         list-style: none;
         font-size: 0.85rem;
         line-height: 1.4;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .side-panel-players::-webkit-scrollbar {
+        display: none;
       }
 
       .side-panel-player {
         display: inline-flex;
         align-items: baseline;
-        gap: 0.25rem;
+        gap: 0.1rem;
         max-width: 100%;
         white-space: nowrap;
       }
