@@ -30,6 +30,7 @@ import { ResumeStore } from "../utils/resumestore"
 import { ResumeHandler } from "./resumehandler"
 import { t } from "../utils/i18n"
 import { TableConfig } from "../view/tableconfig"
+import { VERSION } from "../utils/version"
 
 /**
  * Integrate game container into HTML page
@@ -360,6 +361,7 @@ export class BrowserContainer {
           new BeginEvent({
             ruletype: this.ruletype,
             tableSize: TableConfig.tableSizeFromUrl(),
+            version: VERSION.slice(2),
           })
         )
       }

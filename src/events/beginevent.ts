@@ -24,12 +24,15 @@ export class BeginEvent extends GameEvent {
   practice?: boolean
   /** Bookkeeping only: the race target, present only when one was set. */
   raceTo?: number
+  /** Informational game version of the sender, if it sent one. */
+  version?: string
 
   constructor(init?: {
     ruletype?: string
     tableSize?: number
     practice?: boolean
     raceTo?: number
+    version?: string
   }) {
     super()
     this.type = EventType.BEGIN
@@ -53,6 +56,7 @@ export class BeginEvent extends GameEvent {
       tableSize: parsed.tableSize,
       practice: parsed.practice,
       raceTo: parsed.raceTo,
+      version: parsed.version,
     })
   }
 

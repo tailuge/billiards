@@ -36,7 +36,13 @@ export class Init extends ControllerBase {
     }
   }
 
+  /** Stop the messaging layer adding meta.version after the game starts. */
+  private clearMessagingVersion(): void {
+    this.container.lobbyIndicator?.getMessagingClient()?.setVersion("")
+  }
+
   override handleBegin(_: BeginEvent): Controller {
+    this.clearMessagingVersion()
     if (!Session.getInstance().vsNotificationShown) {
       this.container.notification.clear()
     }
@@ -64,6 +70,7 @@ export class Init extends ControllerBase {
   }
 
   override handleWatch(event: WatchEvent): Controller {
+    this.clearMessagingVersion()
     this.container.rules.secondToPlay()
     this.container.table.updateFromSerialised(event.json)
     Session.getInstance().playerIndex = 1
