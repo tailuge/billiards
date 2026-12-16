@@ -325,6 +325,10 @@
         min-height: 0;
         padding-inline: 0.35rem;
         overflow: hidden;
+
+        /* Its height comes from the two panels beside it, not its content, so
+           a long online list cannot stretch the panel down the page. */
+        contain: size;
       }
 
       .side-panel-title {
@@ -1043,17 +1047,17 @@
       /* The guide's prose, one paragraph per idea: what 사구 is, how this page
          turns a break into dishes, and how to start one. */
       .guide-text {
-        margin: 0.4rem 0 0;
+        margin: 0.3rem 0 0;
         color: var(--text);
-        font-size: 0.85rem;
-        line-height: 1.65;
+        font-size: 0.75rem;
+        line-height: 1.4;
         word-break: keep-all;
         overflow-wrap: break-word;
         text-wrap: pretty;
       }
 
       .guide-text:first-of-type {
-        margin-top: 0.3rem;
+        margin-top: 0.25rem;
       }
 
       /* The closing note's heading sits mid-panel, where it needs the
@@ -1704,15 +1708,15 @@
         </p>
         <p class="guide-text">
           닉네임을 정하고 온라인에 접속해 다른 사람들과 함께 당구를 즐겨보세요.
-          여러분이 찾아와 함께 플레이해 주시는 것만으로도 이 작은 공간이 더욱
-          활기차고 멋진 곳이 됩니다.
+          찾아와 함께 당구를 즐겨 주시는 것만으로도 큰 힘이 됩니다.
         </p>
         <p class="guide-text">
           친구들과 함께 3쿠션이나 사구 온라인 대결도 즐겨보세요! 누가 가장 높은
           점수를 올려 한국 음식을 가장 푸짐하게 맛볼 수 있을까요? 🍜
         </p>
         <p class="guide-text">
-          방문해 주시고 함께해 주셔서 진심으로 감사합니다. 즐거운 당구 되세요!
+          찾아와 주시고 함께 당구를 즐겨 주셔서 진심으로 감사합니다. 즐거운 당구
+          되세요!
         </p>
       </section>
 
