@@ -426,7 +426,9 @@ export class Container {
     orderedNames: { p1Name?: string; p2Name?: string }
   ): { p1: number; p2: number } {
     const isHandicapRule =
-      this.rules.rulename === "sagu" || this.rules.rulename === "threecushion"
+      this.rules.rulename === "sagu" ||
+      this.rules.rulename === "threecushion" ||
+      this.rules.rulename === "libre"
     const hasHandicaps =
       isHandicapRule && Object.keys(session.getHandicaps()).length > 0
     if (!hasHandicaps) {
