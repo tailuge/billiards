@@ -232,6 +232,77 @@ describe("EventUtil", () => {
       done()
     })
 
+    it("writes only the angle for an angleOnly event", (done) => {
+      const event = new AimEvent()
+      event.angle = 0.14
+      event.power = 3.4
+      event.pos.set(-0.75668, -0.18933, 0)
+      event.angleOnly = true
+
+      const json = JSON.parse(EventUtil.serialise(event))
+
+      expect(json.A).to.deep.equal([14])
+      expect(json.playername).to.be.undefined
+      done()
+    })
+
+    it("decodes an angle-only AIM from the last full AIM", (done) => {
+      const base = new AimEvent()
+      base.angle = 0.14
+      base.power = 3.4
+      base.pos.set(-0.75668, -0.18933, 0)
+      base.offset.set(0.3, -0.2, 0)
+      const full = EventUtil.serialise(base)
+      expect(JSON.parse(full).A).to.have.lengthOf(6)
+      EventUtil.fromSerialised(full)
+
+      const angleOnly = new AimEvent()
+      angleOnly.angle = 0.87
+      angleOnly.power = 3.4
+      angleOnly.pos.set(-0.75668, -0.18933, 0)
+      angleOnly.offset.set(0.3, -0.2, 0)
+      angleOnly.angleOnly = true
+      const compact = EventUtil.serialise(angleOnly)
+      expect(JSON.parse(compact).A).to.deep.equal([87])
+
+      const decoded = EventUtil.fromSerialised(compact) as AimEvent
+      expect(decoded.angle).to.be.closeTo(0.87, 1e-9)
+      expect(decoded.power).to.be.closeTo(3.4, 1e-9)
+      expect(decoded.pos.x).to.be.closeTo(-0.75668, 1e-9)
+      expect(decoded.pos.y).to.be.closeTo(-0.18933, 1e-9)
+      expect(decoded.offset.x).to.be.closeTo(0.3, 1e-9)
+      expect(decoded.offset.y).to.be.closeTo(-0.2, 1e-9)
+      done()
+    })
+
+    it("keeps the stored base when a later full AIM is angle-only again", (done) => {
+      const base = new AimEvent()
+      base.angle = 0.14
+      base.power = 3.4
+      base.pos.set(0.5, -0.5, 0)
+      EventUtil.fromSerialised(EventUtil.serialise(base))
+
+      const compact = new AimEvent()
+      compact.angle = 0.5
+      compact.power = 3.4
+      compact.pos.set(0.5, -0.5, 0)
+      compact.angleOnly = true
+      EventUtil.fromSerialised(EventUtil.serialise(compact))
+
+      const next = new AimEvent()
+      next.angle = 0.9
+      next.power = 3.4
+      next.pos.set(0.5, -0.5, 0)
+      next.angleOnly = true
+      const decoded = EventUtil.fromSerialised(
+        EventUtil.serialise(next)
+      ) as AimEvent
+      expect(decoded.pos.x).to.be.closeTo(0.5, 1e-9)
+      expect(decoded.pos.y).to.be.closeTo(-0.5, 1e-9)
+      expect(decoded.power).to.be.closeTo(3.4, 1e-9)
+      done()
+    })
+
     it("does not turn a NaN angle into a valid 0", (done) => {
       const event = new AimEvent()
       event.angle = NaN

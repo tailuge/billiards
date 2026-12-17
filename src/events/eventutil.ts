@@ -29,27 +29,40 @@ const AIM_POWER_SCALE = 10
 const AIM_POS_SCALE = 100000
 const AIM_OFFSET_SCALE = 10
 
+/** Last full AIM received on this page. Compact AIMs rebuild from it. */
+let lastA: number[] = []
+
 export class EventUtil {
+  /** Builds the compact wire array for an AIM event. */
+  static aimToA(event: AimEvent): number[] {
+    const a = [
+      Math.round(event.angle * AIM_ANGLE_SCALE),
+      Math.round(event.power * AIM_POWER_SCALE),
+      Math.round(event.pos.x * AIM_POS_SCALE),
+      Math.round(event.pos.y * AIM_POS_SCALE),
+      Math.round((event.offset?.x ?? 0) * AIM_OFFSET_SCALE),
+      Math.round((event.offset?.y ?? 0) * AIM_OFFSET_SCALE),
+    ]
+    // Trailing zero offset entries are omitted; the decoder defaults them.
+    while (a.length > 4 && a[a.length - 1] === 0) a.pop()
+    return a
+  }
+
   static serialise(event: GameEvent) {
     if (event.type === EventType.AIM) {
-      const json = { ...(event as AimEvent).toJSON() }
+      const aim = event as AimEvent
+      const json: Record<string, unknown> = { ...aim.toJSON() }
       // No handler reads the name on AIM: a spectator's names come from BEGIN
       // and WATCHAIM, so the chattiest message does not carry it.
       delete json.playername
-      const { angle, power, pos, offset, ...rest } = json
-      const [x, y] = pos
-      const [offsetX, offsetY] = offset ?? [0, 0]
-      const a = [
-        Math.round(angle * AIM_ANGLE_SCALE),
-        Math.round(power * AIM_POWER_SCALE),
-        Math.round(x * AIM_POS_SCALE),
-        Math.round(y * AIM_POS_SCALE),
-        Math.round((offsetX ?? 0) * AIM_OFFSET_SCALE),
-        Math.round((offsetY ?? 0) * AIM_OFFSET_SCALE),
-      ]
-      // Trailing zero offset entries are omitted; the decoder defaults them.
-      while (a.length > 4 && a[a.length - 1] === 0) a.pop()
-      return JSON.stringify({ ...rest, A: a })
+      delete json.angle
+      delete json.power
+      delete json.pos
+      delete json.offset
+      const a = aim.angleOnly
+        ? [Math.round(aim.angle * AIM_ANGLE_SCALE)]
+        : EventUtil.aimToA(aim)
+      return JSON.stringify({ ...json, A: a })
     }
     if (
       wireConfig.compactWatchBalls &&
@@ -81,10 +94,16 @@ export class EventUtil {
 
   /** Expands the compact AIM integer array back to the object form. */
   private static expandCompactAim(parsed) {
-    if (!Array.isArray(parsed.A)) {
+    let a = parsed.A
+    if (!Array.isArray(a)) {
       return parsed
     }
-    const [angle, power, x, y, offsetX, offsetY] = parsed.A
+    if (a.length > 1) {
+      lastA = [...a]
+    } else {
+      a = [a[0], ...lastA.slice(1)]
+    }
+    const [angle, power, x, y, offsetX, offsetY] = a
     const rest = { ...parsed }
     delete rest.A
     return {

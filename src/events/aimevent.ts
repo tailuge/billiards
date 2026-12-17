@@ -16,6 +16,8 @@ export class AimEvent extends GameEvent {
   elevation = 0
   pos = new Vector3(0, 0, 0)
   i = 0
+  /** Transient wire hint set by Throttle; never serialised. */
+  angleOnly = false
 
   constructor() {
     super()
@@ -28,6 +30,7 @@ export class AimEvent extends GameEvent {
 
   toJSON() {
     const { pos, offset, elevation, i, ...rest } = this
+    delete (rest as Partial<typeof rest>).angleOnly
     return {
       ...rest,
       pos: [pos.x, pos.y],
