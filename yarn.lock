@@ -1835,12 +1835,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tailuge/messaging@npm:1.59.0":
-  version: 1.59.0
-  resolution: "@tailuge/messaging@npm:1.59.0"
+"@tailuge/messaging@npm:1.60.0":
+  version: 1.60.0
+  resolution: "@tailuge/messaging@npm:1.60.0"
   dependencies:
     lit: "npm:^3.3.3"
-  checksum: 10c0/2c98716aaf5a0da6e286e04075aa7ea4195dd8da7a4eb9f141bb5d5ccebd1f635b7a6251d67200ebd36fcb83b56db4a57bbec48551a90db54837e833a29b53eb
+  checksum: 10c0/e6b4a918ae7e92fda21c1156a8b4d64ca4c8df2f3b4f1f8d77973ef54f459e3206cf01f4d63dfe192fce5255058ef8f4921593e6a09a098be7952868bfed7f37
   languageName: node
   linkType: hard
 
@@ -3026,7 +3026,7 @@ __metadata:
     "@eslint/js": "npm:10.0.1"
     "@swc/core": "npm:1.16.31"
     "@swc/jest": "npm:0.2.39"
-    "@tailuge/messaging": "npm:1.59.0"
+    "@tailuge/messaging": "npm:1.60.0"
     "@testing-library/dom": "npm:10.4.2"
     "@types/chai": "npm:5.2.3"
     "@types/jest": "npm:30.0.0"
@@ -3058,7 +3058,7 @@ __metadata:
     typescript-eslint: "npm:8.76.0"
     webpack: "npm:5.113.0"
     webpack-cli: "npm:7.3.3"
-    webpack-dev-server: "npm:6.4.0"
+    webpack-dev-server: "npm:6.4.1"
   languageName: unknown
   linkType: soft
 
@@ -8261,9 +8261,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-dev-server@npm:6.4.0":
-  version: 6.4.0
-  resolution: "webpack-dev-server@npm:6.4.0"
+"webpack-dev-server@npm:6.4.1":
+  version: 6.4.1
+  resolution: "webpack-dev-server@npm:6.4.1"
   dependencies:
     "@types/connect-history-api-fallback": "npm:^1.5.4"
     "@types/express": "npm:^5.0.6"
@@ -8294,7 +8294,7 @@ __metadata:
       optional: true
   bin:
     webpack-dev-server: bin/webpack-dev-server.js
-  checksum: 10c0/05511fde060231a6903a07fa61210a9b2a62d45dd371e8a5846a1174c322f3cfe15dd9ed60e6fc68215e55c7f8de1103f228a6e6967176932894679bf31b87d9
+  checksum: 10c0/258de7b15b893ee3f33062f8d8cda8c9a8591fc25f30b69e2accaac47e5d592287ce6d7c82227f5cb0ea96b30ef38ab365f4f2a32fae7408c1ba6cf3dc782c77
   languageName: node
   linkType: hard
 
