@@ -84,7 +84,7 @@ describe("Throttle", () => {
     const event2 = aim(0.2)
 
     throttle.send(event1)
-    nowValue += 251 // 251ms later
+    nowValue += 351 // 351ms later (period grew to 350)
     throttle.send(event2)
 
     expect(sentEvents).to.have.lengthOf(2)
@@ -146,7 +146,7 @@ describe("Throttle", () => {
     const second = aim(0.2)
 
     throttle.send(first)
-    nowValue += 251
+    nowValue += 351
     throttle.send(second)
 
     expect(sent).to.have.lengthOf(2)
@@ -165,15 +165,15 @@ describe("Throttle", () => {
     })
 
     throttle.send(aim(0.1))
-    nowValue += 251
+    nowValue += 351
     throttle.send(aim(0.2, 4))
-    nowValue += 251
+    nowValue += 451
     throttle.send(aim(0.3, 4, 5))
-    nowValue += 251
+    nowValue += 551
     const withOffset = aim(0.4, 4, 5)
     withOffset.offset.set(0.1, 0, 0)
     throttle.send(withOffset)
-    nowValue += 251
+    nowValue += 651
     const sameAsBase = aim(0.5, 4, 5)
     sameAsBase.offset.set(0.1, 0, 0)
     throttle.send(sameAsBase)
@@ -188,7 +188,7 @@ describe("Throttle", () => {
     })
 
     throttle.send(aim(0.100001, 3, 1, 2))
-    nowValue += 251
+    nowValue += 351
     throttle.send(aim(0.100002, 3, 1, 2))
 
     expect(flags).to.deep.equal([false, true])
@@ -209,5 +209,24 @@ describe("Throttle", () => {
     throttle.send(aim(0.2, 3, 1, 2))
 
     expect(flags).to.deep.equal([false, false])
+  })
+
+  it("grows the period by 100ms per sent AIM and resets it on a non-AIM event", () => {
+    const sentEvents: any[] = []
+    const throttle = new Throttle(250, (event) => {
+      sentEvents.push(event)
+    })
+
+    throttle.send(aim(0.1))
+    nowValue += 351
+    throttle.send(aim(0.2))
+    nowValue += 351 // period is now 450, so this is skipped
+    throttle.send(aim(0.3))
+    expect(sentEvents).to.have.lengthOf(2)
+
+    throttle.send(new MockEvent(EventType.HIT))
+    nowValue += 251
+    throttle.send(aim(0.4))
+    expect(sentEvents).to.have.lengthOf(4)
   })
 })

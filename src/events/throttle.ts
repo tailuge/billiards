@@ -8,17 +8,20 @@ import { EventUtil } from "./eventutil"
  */
 export class Throttle {
   period: number
+  basePeriod: number
   sentTime: number = 0
   apply = (_) => {}
   lastFullA: number[] | null = null
 
   constructor(period, apply) {
     this.period = period
+    this.basePeriod = period
     this.apply = apply
   }
 
   send(event: GameEvent) {
     if (event.type !== EventType.AIM) {
+      this.period = this.basePeriod
       this.lastFullA = null
       this.apply(event)
       return
@@ -44,6 +47,7 @@ export class Throttle {
         this.apply(event)
       }
       this.sentTime = performance.now()
+      this.period += 100
     }
   }
 }
