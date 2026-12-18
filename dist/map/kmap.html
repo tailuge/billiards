@@ -794,12 +794,24 @@
         scroll-margin-top: 3rem;
       }
 
-      #list {
+      /* Left column beside the map: the scrolling hall list with the add-club
+         button pinned under it at the bottom of the panel. */
+      .side-panel {
         display: flex;
         flex: 0 0 auto;
         flex-direction: column;
-        gap: 3px;
         width: 16.5rem;
+        min-height: 0;
+        border-right: 1px solid var(--border-light);
+      }
+
+      #list {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 3px;
+        width: 100%;
+        min-height: 0;
         margin: 0;
         padding: 8px;
 
@@ -809,7 +821,6 @@
         overflow-y: auto;
         scrollbar-width: none;
         -ms-overflow-style: none;
-        border-right: 1px solid var(--border-light);
         list-style: none;
       }
 
@@ -896,8 +907,8 @@
         color: var(--gold);
       }
 
-      /* Visitor count shown beside the star in the collapsed row. */
-      #list li .visitors {
+      /* Points total shown beside the star in the collapsed row. */
+      #list li .points {
         flex: 0 0 auto;
         color: var(--muted);
         font-size: 0.72rem;
@@ -993,36 +1004,6 @@
          the effect to the raster tiles' own pixels — the markers, labels and
          Leaflet's chrome are separate panes painted on top and keep the exact
          colours their contrast ratios were measured against. */
-      /* Permanent name labels beside the markers. Leaflet's tooltip defaults to
-         a white chip; recolour it to sit on the dark tiles. The halls are what
-         the page is about, so their labels carry the same accent blue as the
-         hall dots. On the label background that is 7.6:1, comfortably above
-         the 4.5:1 WCAG AA threshold for body text.
-
-         The labels share the tooltip pane (650, above the line's overlay pane)
-         with the station labels, which carry no z-index, so hall names come out
-         on top of station names wherever the two overlap. */
-      .leaflet-tooltip.hall-label {
-        /* The chip is clickable (interactive tooltip), so its padding is set
-           to bring it to about 26px tall for the same tap-target audit. */
-        padding: 5px 9px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: var(--bg);
-        color: var(--accent);
-        box-shadow: 0 2px 10px -2px #000;
-        font-size: 0.73rem;
-        letter-spacing: 0.01em;
-        z-index: 1;
-      }
-
-      /* The chip is part of the hall's click target, so it answers the
-         pointer the same way its dot and its row do. */
-      .leaflet-tooltip.hall-label:hover {
-        border-color: var(--accent);
-        color: var(--accent-hover);
-      }
-
       /* The line's stations are context rather than the point of the page, so
          their labels are bare text — no chip, border or arrow — in the line's
          own yellow-green. Against the dark tiles that green is 9.2:1,
@@ -1040,15 +1021,6 @@
         text-shadow:
           0 1px 2px #000,
           0 0 6px rgb(0 0 0 / 70%);
-      }
-
-      /* direction:auto flips labels left or right, so recolour both arrows. */
-      .leaflet-tooltip-left.hall-label::before {
-        border-left-color: var(--bg);
-      }
-
-      .leaflet-tooltip-right.hall-label::before {
-        border-right-color: var(--bg);
       }
 
       /* A bare-text label has no chip for an arrow to sit against. */
@@ -1070,7 +1042,7 @@
       .hall-dot {
         display: grid;
         place-items: center;
-        color: var(--accent);
+        color: #e5484d;
 
         /* The star sits on live map tiles, so it carries its own shadow to
            stay readable over a bright patch of street. */
@@ -1079,16 +1051,16 @@
 
       .hall-dot::before {
         content: "☆";
-        font-size: 26px;
+        font-size: 13px;
         line-height: 1;
       }
 
       .hall-dot.is-chosen::before {
         content: "☆";
-        color: #fff;
-        font-size: 30px;
+        color: #ff6b6b;
+        font-size: 15px;
         text-shadow:
-          0 0 10px rgb(125 176 245 / 70%),
+          0 0 10px rgb(229 72 77 / 70%),
           0 1px 3px #000;
       }
 
@@ -1317,8 +1289,165 @@
         color: var(--text);
       }
 
+      /* "Add my club" button pinned under the list at the bottom of the left
+         panel, beside the map. */
+      .add-club-open {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        margin: 0 8px 8px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .add-club-open:hover {
+        border-color: var(--accent);
+        background: var(--hover);
+        color: var(--accent-hover);
+      }
+
+      #add-club {
+        width: min(24rem, calc(100% - 2rem));
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 24px 60px -20px #000;
+      }
+
+      #add-club::backdrop {
+        background: rgb(0 0 0 / 60%);
+      }
+
+      #add-club form {
+        display: grid;
+        gap: 0.7rem;
+        padding: 1rem 1.1rem 1.1rem;
+      }
+
+      .add-club-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      #add-club h2 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      #add-club p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      #add-club label {
+        display: grid;
+        gap: 0.25rem;
+        color: var(--text-soft);
+        font-size: 0.78rem;
+      }
+
+      #add-club input {
+        width: 100%;
+        padding: 0.45rem 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.82rem;
+      }
+
+      #add-club input::placeholder {
+        color: var(--muted);
+      }
+
+      #add-club input:focus-visible {
+        border-color: var(--accent);
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      #add-club-close {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: none;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      #add-club-close:hover {
+        border-color: var(--accent);
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      .add-club-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 0.15rem;
+      }
+
+      .add-club-actions button {
+        min-height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.78rem;
+        cursor: pointer;
+      }
+
+      .add-club-cancel {
+        border: 1px solid var(--border);
+        background: none;
+        color: var(--muted);
+      }
+
+      .add-club-cancel:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      .add-club-submit {
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+
+      .add-club-submit:hover {
+        border-color: var(--accent-hover);
+        background: var(--accent-hover);
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .help,
+        .add-club-open,
         #list li,
         #story-play,
         .clubs-more summary {
@@ -1351,12 +1480,16 @@
           flex-direction: column;
         }
 
-        #list {
+        .side-panel {
           width: 100%;
-          max-height: 25vh;
           border-right: none;
           border-bottom: 1px solid var(--border-light);
           border-radius: 11px 11px 0 0;
+        }
+
+        #list {
+          width: 100%;
+          max-height: 25vh;
         }
 
         #map {
@@ -1407,7 +1540,14 @@
       <!-- Names the hall list for screen-reader navigation. Hidden: on screen
            the rows speak for themselves. -->
       <h2 class="sr-only">당구장</h2>
-      <ul id="list"></ul>
+      <div class="side-panel">
+        <ul id="list"></ul>
+        <!-- Opens the add-a-club modal. The form is UI only for now; nothing
+             is sent until the vetting flow is added. -->
+        <button type="button" class="add-club-open" id="add-club-open">
+          내 당구장 추가 +
+        </button>
+      </div>
       <div id="map">
         <div id="story">
           <!-- The heading is only ever seen before a club is picked (the panel is
@@ -1485,6 +1625,12 @@
                   >까치산팀 당구TV</a
                 >
               </dd>
+              <dt>Website</dt>
+              <dd data-field="website">
+                <a href="https://www.youtube.com/@kkachisanteam"
+                  >https://www.youtube.com/@kkachisanteam</a
+                >
+              </dd>
               <dt>Google Maps</dt>
               <dd data-field="googleMaps">
                 <a
@@ -1493,7 +1639,7 @@
                 >
               </dd>
               <dt>Ward</dt>
-              <dd data-field="district">Seoul, Gangseo-gu</dd>
+              <dd data-field="district" lang="ko">서울특별시 강서구</dd>
               <dt>Address</dt>
               <dd data-field="address">
                 South Korea, Seoul, Gangseo-gu, Hwagok-dong, 339-15 2층
@@ -1506,6 +1652,8 @@
               <dd data-field="matchStatus">matched</dd>
               <dt>Visitors</dt>
               <dd data-field="visitors">142</dd>
+              <dt>Points</dt>
+              <dd data-field="points">320</dd>
             </dl>
           </article>
           <article
@@ -1531,6 +1679,13 @@
                   >용인4구당구TV</a
                 >
               </dd>
+              <dt>Website</dt>
+              <dd data-field="website">
+                <a
+                  href="https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q"
+                  >https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q</a
+                >
+              </dd>
               <dt>Google Maps</dt>
               <dd data-field="googleMaps">
                 <a
@@ -1539,7 +1694,7 @@
                 >
               </dd>
               <dt>Ward</dt>
-              <dd data-field="district">Gyeonggi-do, Yongin-si, Giheung-gu</dd>
+              <dd data-field="district" lang="ko">경기도 용인시 기흥구</dd>
               <dt>Address</dt>
               <dd data-field="address">
                 경기도 용인시 기흥구 새천년로16번길 7 4층
@@ -1552,6 +1707,8 @@
               <dd data-field="matchStatus">not_found_in_maps</dd>
               <dt>Visitors</dt>
               <dd data-field="visitors">87</dd>
+              <dt>Points</dt>
+              <dd data-field="points">140</dd>
             </dl>
           </article>
           <article
@@ -1578,6 +1735,13 @@
                   >SM당구 DAGACHI TV</a
                 >
               </dd>
+              <dt>Website</dt>
+              <dd data-field="website">
+                <a
+                  href="http://www.billiboard.co.kr/web/club/detail.asp?ComCode=C03257"
+                  >http://www.billiboard.co.kr/web/club/detail.asp?ComCode=C03257</a
+                >
+              </dd>
               <dt>Google Maps</dt>
               <dd data-field="googleMaps">
                 <a
@@ -1586,7 +1750,7 @@
                 >
               </dd>
               <dt>Ward</dt>
-              <dd data-field="district">Incheon, Namdong-gu</dd>
+              <dd data-field="district" lang="ko">인천광역시 남동구</dd>
               <dt>Address</dt>
               <dd data-field="address">
                 South Korea, Incheon, Namdong-gu, Jangsuseochang-dong, 번지 4층
@@ -1600,6 +1764,8 @@
               <dd data-field="matchStatus">matched</dd>
               <dt>Visitors</dt>
               <dd data-field="visitors">206</dd>
+              <dt>Points</dt>
+              <dd data-field="points">460</dd>
             </dl>
           </article>
           <article
@@ -1626,6 +1792,13 @@
                   >황제스킬4구당구TV</a
                 >
               </dd>
+              <dt>Website</dt>
+              <dd data-field="website">
+                <a
+                  href="https://www.daangn.com/kr/local-profile/%EB%9D%BC%EC%9D%B4%EC%98%A8-%EB%8B%B9%EA%B5%AC%EC%9E%A5-i6sr53uab2u4"
+                  >https://www.daangn.com/kr/local-profile/라이온-당구장-i6sr53uab2u4</a
+                >
+              </dd>
               <dt>Google Maps</dt>
               <dd data-field="googleMaps">
                 <a
@@ -1634,7 +1807,7 @@
                 >
               </dd>
               <dt>Ward</dt>
-              <dd data-field="district">Daegu, Buk-gu</dd>
+              <dd data-field="district" lang="ko">대구광역시 북구</dd>
               <dt>Address</dt>
               <dd data-field="address">
                 South Korea, Daegu, Buk-gu, 관음동 1383-5번지 5층
@@ -1647,6 +1820,8 @@
               <dd data-field="matchStatus">matched</dd>
               <dt>Visitors</dt>
               <dd data-field="visitors">173</dd>
+              <dt>Points</dt>
+              <dd data-field="points">250</dd>
             </dl>
           </article>
           <article
@@ -1673,6 +1848,12 @@
                   >대경 한마음 4구 TV</a
                 >
               </dd>
+              <dt>Website</dt>
+              <dd data-field="website">
+                <a href="https://m.place.naver.com/place/1852911708/home"
+                  >https://m.place.naver.com/place/1852911708/home</a
+                >
+              </dd>
               <dt>Google Maps</dt>
               <dd data-field="googleMaps">
                 <a
@@ -1681,7 +1862,7 @@
                 >
               </dd>
               <dt>Ward</dt>
-              <dd data-field="district">Daegu, Dalseo-gu</dd>
+              <dd data-field="district" lang="ko">대구광역시 달서구</dd>
               <dt>Address</dt>
               <dd data-field="address">
                 South Korea, 호산동 168-1번지 2층 달서구 대구광역시 KR
@@ -1694,6 +1875,8 @@
               <dd data-field="matchStatus">approximate_area_match</dd>
               <dt>Visitors</dt>
               <dd data-field="visitors">119</dd>
+              <dt>Points</dt>
+              <dd data-field="points">380</dd>
             </dl>
           </article>
 
@@ -1769,6 +1952,52 @@
       </details>
     </footer>
 
+    <dialog id="add-club" aria-labelledby="add-club-title">
+      <form id="add-club-form">
+        <div class="add-club-head">
+          <h2 id="add-club-title">내 당구장 추가</h2>
+          <button
+            type="button"
+            id="add-club-close"
+            aria-label="닫기"
+            title="닫기"
+          >
+            ✕
+          </button>
+        </div>
+        <p>
+          당구장 이름과 URL을 입력해 주세요. 입력하신 정보는 검토 후 목록에
+          추가됩니다.
+        </p>
+        <label>
+          <span>당구장 이름</span>
+          <input
+            type="text"
+            name="clubName"
+            required
+            autocomplete="organization"
+            placeholder="예: 까치당구클럽"
+          />
+        </label>
+        <label>
+          <span>당구장 URL</span>
+          <input
+            type="url"
+            name="clubUrl"
+            required
+            autocomplete="url"
+            placeholder="https://example.com"
+          />
+        </label>
+        <div class="add-club-actions">
+          <button type="button" class="add-club-cancel" id="add-club-cancel">
+            취소
+          </button>
+          <button type="submit" class="add-club-submit">추가 요청</button>
+        </div>
+      </form>
+    </dialog>
+
     <script>
       // The halls are real HTML in the page — the directory in the footer below
       // — rather than a script array, so a crawler that runs no script still
@@ -1814,6 +2043,7 @@
           longitude: hallField(club, "longitude"),
           matchStatus: hallField(club, "matchStatus"),
           visitors: hallField(club, "visitors"),
+          points: hallField(club, "points"),
           youtube: hallField(club, "youtube"),
           youtubeUrl: linkHref("youtube"),
           googleMapsUrl: linkHref("googleMaps"),
@@ -1829,13 +2059,16 @@
             ? story.innerHTML.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ")
             : "",
         };
+      }).sort(function (a, b) {
+        // The list runs in points order: the highest-scoring club first.
+        return Number(b.points) - Number(a.points);
       });
 
       // Markers are HTML divIcons (see .hall-dot) so the star keeps a constant
       // pixel size while the map zooms; a scaled vector shape would balloon.
       // The box is 32px — comfortably past the 24px minimum tap target — while
-      // the star itself stays a little smaller inside it and grows from 26px to
-      // 30px when chosen, with the anchor kept centred.
+      // the star itself stays a little smaller inside it and grows from 13px to
+      // 15px when chosen, with the anchor kept centred.
       const dotIcon = L.divIcon({
         className: "hall-dot",
         iconSize: [32, 32],
@@ -2089,10 +2322,10 @@
           <span class="hall">
             <b lang="ko">${hall.name}</b>
             <span class="meta">
-              <span lang="en">${hall.district}</span>
+              <span lang="ko">${hall.district}</span>
             </span>
           </span>
-          ${hall.visitors ? `<span class="visitors" title="방문자">${hall.visitors}</span>` : ""}
+          ${hall.points ? `<span class="points" title="포인트">${hall.points}</span>` : ""}
           <span class="star" aria-hidden="true"></span>
           <dl class="details">
             <dt>주소</dt>
@@ -2101,6 +2334,8 @@
             <dd lang="en">${hall.raceTo} points</dd>
             <dt>방문자</dt>
             <dd>${hall.visitors}</dd>
+            <dt>포인트</dt>
+            <dd>${hall.points}</dd>
             <dt>YouTube</dt>
             <dd>
               <a
@@ -2111,6 +2346,7 @@
                 >${hall.youtube}</a
               >
             </dd>
+            ${hall.website ? `<dt>Website</dt><dd><a class="site" href="${hall.website}" target="_blank" rel="noopener">${hall.website}</a></dd>` : ""}
             <dt>Google Maps</dt>
             <dd>
               <a
@@ -2142,32 +2378,11 @@
         const marker = L.marker([hall.lat, hall.lng], {
           icon: dotIcon,
           zIndexOffset: 10000,
-        })
-          .addTo(map)
-          .bindTooltip(`<span lang="ko">${hall.name}</span>`, {
-            permanent: true,
-            direction: "auto",
-            offset: [10, 0],
-            className: "hall-label",
-            // Leaflet gives tooltips pointer-events:none; interactive opts the
-            // label back in as a click target (Leaflet's own CSS supplies the
-            // pointer cursor). Station labels stay inert — context, not links.
-            interactive: true,
-          });
+        }).addTo(map);
         // Clicking the dot zooms to it, same as clicking its row in the panel.
         marker.addEventListener("click", function () {
           select(hall.id, true);
         });
-        // The permanent name label is part of the hall's click target too: it
-        // sits beside the dot and reads as the club's name on the map. The
-        // element only exists because the tooltip is permanent and the marker
-        // is already on the map, hence the optional call.
-        const label = marker.getTooltip()?.getElement?.();
-        if (label) {
-          label.addEventListener("click", function () {
-            select(hall.id, true);
-          });
-        }
         // Fill the map star for a completed club, the marker's half of the same
         // visited state the row above carries.
         const star = marker.getElement();
@@ -2204,6 +2419,64 @@
       ) {
         select(returnClub, true);
       }
+
+      // Add-a-club modal. UI only for now: the form validates locally and
+      // closes without sending anything.
+      const addClubDialog = document.getElementById("add-club");
+      const addClubForm = document.getElementById("add-club-form");
+      document
+        .getElementById("add-club-open")
+        .addEventListener("click", function () {
+          addClubDialog.showModal();
+        });
+      document
+        .getElementById("add-club-close")
+        .addEventListener("click", function () {
+          addClubDialog.close();
+        });
+      document
+        .getElementById("add-club-cancel")
+        .addEventListener("click", function () {
+          addClubDialog.close();
+        });
+      // Native browser validation messages follow the browser's language,
+      // not the page's, so replace them with Korean messages.
+      const clubNameInput = addClubForm.elements.clubName;
+      const clubUrlInput = addClubForm.elements.clubUrl;
+      clubNameInput.addEventListener("invalid", function () {
+        clubNameInput.setCustomValidity(
+          clubNameInput.validity.valueMissing
+            ? "당구장 이름을 입력해 주세요."
+            : "",
+        );
+      });
+      clubUrlInput.addEventListener("invalid", function () {
+        if (clubUrlInput.validity.valueMissing) {
+          clubUrlInput.setCustomValidity("당구장 URL을 입력해 주세요.");
+        } else if (clubUrlInput.validity.typeMismatch) {
+          clubUrlInput.setCustomValidity(
+            "올바른 URL을 입력해 주세요. (예: https://example.com)",
+          );
+        } else {
+          clubUrlInput.setCustomValidity("");
+        }
+      });
+      [clubNameInput, clubUrlInput].forEach(function (input) {
+        input.addEventListener("input", function () {
+          input.setCustomValidity("");
+        });
+      });
+      addClubForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        addClubDialog.close();
+        addClubForm.reset();
+      });
+      // A click on the backdrop lands on the dialog itself, not the form.
+      addClubDialog.addEventListener("click", function (event) {
+        if (event.target === addClubDialog) {
+          addClubDialog.close();
+        }
+      });
     </script>
 
     <script type="module" src="map.js"></script>
