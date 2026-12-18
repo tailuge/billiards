@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Japanese is this page's only language, so the head carries the search
+         metadata the site's other pages already have (see
+         src/client/index.html), written in Japanese: the <html lang> above, a
+         title, description, keywords, a robots line, a canonical, and og and
+         twitter blocks with a social card image. The card image is an absolute
+         URL on the game host, as the Open Graph protocol requires (unlike the
+         page body's screenshot, which is a different asset).
+
+         The canonical claims the same host the lobby, arena, reveal and
+         challenge pages claim, even though this page also ships from the
+         Docker image and ../billiards/dist: the map has no language variants
+         of its own, so the duplicate-host question is settled the way the rest
+         of the site settles it. -->
+    <title>한국 당구장 투어｜3쿠션 챌린지</title>
+    <meta
+      name="description"
+      content="한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다."
+    />
+    <meta
+      name="keywords"
+      content="당구, 3쿠션, 쓰리쿠션, 캐롬, 당구장, 한국, 한국 당구장, 당구 지도"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://billiards.tailuge.workers.dev/map/" />
+    <meta property="og:title" content="한국 당구장 투어｜3쿠션 챌린지" />
+    <meta
+      property="og:description"
+      content="한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta
+      property="og:url"
+      content="https://billiards.tailuge.workers.dev/map/"
+    />
+    <meta
+      property="og:image"
+      content="https://billiards.tailuge.workers.dev/images/map.png"
+    />
+    <meta property="og:image:width" content="360" />
+    <meta property="og:image:height" content="636" />
+    <meta
+      property="og:image:alt"
+      content="한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="한국 당구장 투어｜3쿠션 챌린지" />
+    <meta
+      name="twitter:description"
+      content="한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다."
+    />
+    <meta
+      name="twitter:image"
+      content="https://billiards.tailuge.workers.dev/images/map.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지"
+    />
+
+    <!-- The halls the page plots, as structured data. Billiard Soma is left
+         out: the page marks it permanently closed, so listing it as a business
+         would send visitors to a shop that is no longer there. Every @id
+         points at the article below that carries the same address, phone,
+         hours and story, so the markup and the directory cannot drift far
+         apart without the two visibly disagreeing on the page. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://billiards.tailuge.workers.dev/map/#webpage",
+            "url": "https://billiards.tailuge.workers.dev/map/",
+            "name": "한국 당구장 투어｜3쿠션 챌린지",
+            "description": "한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다.",
+            "inLanguage": "ko",
+            "mainEntity": {
+              "@id": "https://billiards.tailuge.workers.dev/map/#halls"
+            },
+            "breadcrumb": {
+              "@id": "https://billiards.tailuge.workers.dev/map/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://billiards.tailuge.workers.dev/map/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Billiards",
+                "item": "https://billiards.tailuge.workers.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "한국 당구장 투어",
+                "item": "https://billiards.tailuge.workers.dev/map/"
+              }
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://billiards.tailuge.workers.dev/map/#halls",
+            "name": "한국 당구장",
+            "numberOfItems": 5,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SportsActivityLocation",
+                  "@id": "https://billiards.tailuge.workers.dev/map/#club-kkachi",
+                  "name": "까치당구클럽",
+                  "alternateName": "까치산당구클럽",
+                  "sameAs": [
+                    "https://www.youtube.com/@kkachisanteam",
+                    "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF08FB7edfDURRb0FaSs79GY?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                  ],
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Hwagok-dong 339-15 2층, Gangseo-gu, Seoul",
+                    "addressLocality": "Gangseo-gu",
+                    "addressRegion": "Seoul",
+                    "addressCountry": "KR"
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 37.5341489,
+                    "longitude": 126.8472234
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SportsActivityLocation",
+                  "@id": "https://billiards.tailuge.workers.dev/map/#club-yongin",
+                  "name": "용인4구당구동호회",
+                  "sameAs": [
+                    "https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q",
+                    "https://www.google.com/maps/search/?api=1&query=37.2886073807126,127.111193642652"
+                  ],
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "새천년로16번길 7 4층, 기흥구, 용인시",
+                    "addressLocality": "Yongin-si",
+                    "addressRegion": "Gyeonggi-do",
+                    "addressCountry": "KR"
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 37.2886073807126,
+                    "longitude": 127.111193642652
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SportsActivityLocation",
+                  "@id": "https://billiards.tailuge.workers.dev/map/#club-sm",
+                  "name": "(SM)당구클럽",
+                  "alternateName": "SM당구클럽",
+                  "sameAs": [
+                    "https://www.youtube.com/@DAGACHI_TV",
+                    "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrfIWkHx7ezURfD3xKGqx2hU?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                  ],
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Jangsuseochang-dong 664-1 401호 4층, Namdong-gu, Incheon",
+                    "addressLocality": "Namdong-gu",
+                    "addressRegion": "Incheon",
+                    "addressCountry": "KR"
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 37.4517136,
+                    "longitude": 126.7476635
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SportsActivityLocation",
+                  "@id": "https://billiards.tailuge.workers.dev/map/#club-lion",
+                  "name": "라이온당구장",
+                  "alternateName": "라이온 당구장",
+                  "sameAs": [
+                    "https://www.youtube.com/@황제스킬4구당구TV",
+                    "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWWuejiHnZTURTkdHQrv18Zw?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                  ],
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "관음동 1383-5 5층, Buk-gu, Daegu",
+                    "addressLocality": "Buk-gu",
+                    "addressRegion": "Daegu",
+                    "addressCountry": "KR"
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 35.9400594,
+                    "longitude": 128.5496859
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SportsActivityLocation",
+                  "@id": "https://billiards.tailuge.workers.dev/map/#club-sky",
+                  "name": "스카이당구장",
+                  "alternateName": "SKY 당구클럽",
+                  "sameAs": [
+                    "https://www.youtube.com/@한마음4구",
+                    "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJX1tvUPzvZTURQSQsCYCx7mY?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                  ],
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "호산동 168-1 2층, Dalseo-gu, Daegu",
+                    "addressLocality": "Dalseo-gu",
+                    "addressRegion": "Daegu",
+                    "addressCountry": "KR"
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 35.8542323,
+                    "longitude": 128.4776434
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- The page's subresource origins, warmed up before the parser
+         reaches the Leaflet tags below: unpkg serves the stylesheet and the
+         blocking script (on the critical path), basemaps serves the tiles the
+         map paints, billiards-network serves the usage ping and the top bar's
+         presence fetch, and fonts.gstatic is only discovered once the inline
+         CSS is parsed. The crossorigin attribute matches each origin's request
+         mode — the Leaflet CSS/JS and the @font-face fetches are CORS reads,
+         Leaflet's tile <img>s are not — because a mismatch opens a second
+         connection instead of reusing the preconnected one. -->
+    <link
+      rel="preconnect"
+      href="https://billiards-network.onrender.com"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link rel="preconnect" href="https://basemaps.cartocdn.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin
+    ></script>
+
+    <style>
+      @font-face {
+        font-family: Exo;
+        font-style: normal;
+        font-weight: 200;
+        font-display: swap;
+        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4tM3CwM.ttf")
+          format("truetype");
+      }
+
+      @font-face {
+        font-family: Exo;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4o0wCwM.ttf")
+          format("truetype");
+      }
+
+      /* Palette: the table at night. Slate rather than neutral grey (a
+         billiard bed is slate), ivory for text (the cue ball), chalk blue for
+         anything you can act on, and brass for the challenge goal and a
+         completed star. The green on the map stays the Yamanote line's own.
+
+         --bg is kept within a hair of the top bar's #1a1a1a, which the shared
+         <app-topbar> paints from its own tokens in styles.js, so the sticky
+         bar does not read as a separate coloured band. Foregrounds clear
+         4.5:1 on --surface: --text 12.6:1, --text-soft 9.3:1, --muted 6.6:1,
+         --accent 6.6:1, --gold 8.6:1. */
+      :root {
+        --bg: #191c1e;
+        --surface: #1f2427;
+        --surface-2: #262c30;
+        --border: #343b3f;
+        --border-light: #2a3033;
+        --hover: #2c3235;
+        --text: #eae6dd;
+        --text-soft: #cfcbc2;
+        --muted: #a8aeab;
+        --accent: #7db0f5;
+        --accent-hover: #9cc6ff;
+        --gold: #e3c07b;
+
+        /* Latin copy and numerals; Japanese headings fall back to the system's
+           mincho, which gives the title and the directory their editorial
+           voice without a second webfont request. */
+        --serif:
+          "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP",
+          serif;
+
+        /* Everything around the map panel, in one number: the 40px top bar,
+           the three 0.2rem gaps of the body column, the masthead's two line
+           boxes plus its padding and rule, main's own 0.4rem top margin, the
+           directory line at the foot and the page's bottom gutter. main is
+           capped to the rest of the viewport from this (see its max-height),
+           so the map can never run past the bottom of the window and the
+           directory line stays reachable — the hall list scrolls inside the
+           panel instead of setting the page's height.
+
+           Kept a few pixels generous on purpose: slack reads as page
+           background, while being a few pixels short reads as a cut map. The
+           mobile layout overrides it below, where the masthead is smaller. */
+        --chrome: 12rem;
+
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      /* html keeps the viewport height and body is only as tall as its content,
+         so folding the directory at the foot of the page open makes the
+         document taller than the screen and the page scrolls — the way the
+         lobby's site index behaves. */
+      html {
+        height: 100%;
+
+        /* The page still scrolls to reach the foot of the directory fold-out,
+           but without a scrollbar — the same hidden bar the side list uses.
+           Wheel, touch, keyboard and scrolling all still work. */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      html::-webkit-scrollbar {
+        display: none;
+      }
+
+      body {
+        min-height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+
+        /* Gutter between the panel and the viewport, matching the lobby's
+           inset content column. */
+        padding: 0 1rem 1.25rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Exo, system-ui, sans-serif;
+        font-weight: 200;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      /* Anything the page has taken out of the visual flow but kept for
+         screen readers, such as the list's heading. */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* The masthead: title and tagline on the left, help on the right, over
+         the console's own left edge. The hairline under it is what separates
+         the page's identity from the tool below, so the two do not run
+         together into one stack of grey boxes. */
+      header {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.4rem 0 0.55rem;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .masthead {
+        min-width: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(1.3rem, 3.4vw, 1.7rem);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        line-height: 1.2;
+      }
+
+      /* The tagline stays quiet and wraps under the title on narrow screens,
+         so it never crowds the map. */
+      header p {
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+        font-size: 0.75rem;
+        line-height: 1.4;
+      }
+
+      /* The tagline's help button. The instructions live inside the folded
+         directory, so this is the one visible route to them; it is kept small
+         and outlined so it sits beside the tagline without competing with the
+         title. min-height 28px gives a tap target past the 24px WCAG minimum,
+         and inline-flex keeps the label centred in the taller pill. */
+      .help {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: none;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition:
+          color 0.15s ease,
+          border-color 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      .help:hover {
+        border-color: var(--accent);
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      /* The site header, the panel and the directory line below share one
+         centred, width-capped column so the layout reads like the lobby page
+         rather than edge-to-edge. */
+      app-topbar,
+      header,
+      footer,
+      main {
+        width: 100%;
+        max-width: min(80rem, 100%);
+        margin-inline: auto;
+      }
+
+      /* The top bar is a custom element, so it upgrades only when the deferred
+         map.js module runs — after the first paint on a slow load. Until then
+         it has no height, and when it renders it shoves the header, the map
+         and the directory down by its own 40px (a 32px logo plus 0.25rem
+         padding above and below). Reserving that height here holds the layout
+         still and lets Leaflet measure the map at its final size instead of a
+         40px-taller one. */
+      app-topbar {
+        display: block;
+        min-height: 40px;
+      }
+
+      main {
+        flex: 1 1 auto;
+        display: flex;
+        gap: 0;
+
+        /* The panel is one screen tall at most: it grows into the space the
+           masthead and the directory line leave, and the hall list scrolls
+           inside it. The cap is what keeps the map above the window's bottom
+           edge on a desktop — without it the list's rows set the panel's
+           height and push the directory line below the fold. It is a maximum
+           rather than a height so a short list still lets the panel fill the
+           screen. */
+        min-height: 0;
+        max-height: calc(100vh - var(--chrome));
+        max-height: calc(100dvh - var(--chrome));
+        margin-top: 0.4rem;
+        padding: 0;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 18px 36px -30px #000;
+      }
+
+      /* The hall directory: every club the map plots, kept in the page as real
+         HTML (see the footer) so a crawler that runs no script still reads
+         each name, address, opening time and story. Collapsed it is one muted
+         line; folded out it opens downwards below that line, in the page's
+         own flow, the way the lobby's site index does.
+
+         It sits above the side list because it is the sheet's first section to
+         reach h2, dt, dd and a: the id-scoped list and story rules below are
+         more specific, so those keys have to start here (stylelint
+         no-descending-specificity). */
+      footer {
+        flex: 0 0 auto;
+      }
+
+      /* The disclosure marker goes: the line is centred, and the ▾/▴ arrow
+         below carries the open state instead of a triangle at the margin. */
+      .clubs-more summary {
+        /* Tall enough (about 32px) that the disclosure line clears the 24px
+           minimum tap-target size. */
+        padding: 0.55rem 0.2rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        letter-spacing: 0.02em;
+        text-align: center;
+        list-style: none;
+        cursor: pointer;
+        transition: color 0.15s ease;
+      }
+
+      .clubs-more summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .clubs-more summary::after {
+        content: " ▾";
+      }
+
+      .clubs-more summary:hover {
+        color: var(--text);
+      }
+
+      .clubs-more[open] summary::after {
+        content: " ▴";
+      }
+
+      /* Two columns so the 14 entries read as a wide index rather than one long
+         wall to scroll; they balance themselves with no height set. */
+      .clubs-panel {
+        column-count: 2;
+        column-gap: 1.15rem;
+        margin-top: 0.2rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      /* Section headings inside the directory (놀이 방법, 3쿠션 놀이 방법,
+             마지막으로, the language list). These open prose, so they take
+         the masthead's mincho at reading size rather than the muted label
+         treatment the index heading below uses — otherwise every section of
+         the sheet looks like the same kind of thing. */
+      .clubs-panel h2 {
+        margin: 0 0 0.45rem;
+        color: var(--text);
+        font-family: var(--serif);
+        font-size: 1.02rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+
+      /* The directory's own heading, directly above the entries. It spans both
+         columns, so it heads the index instead of opening the first column. */
+      .clubs-panel > h2 {
+        column-span: all;
+        margin: 0 0 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-light);
+        color: var(--muted);
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+      }
+
+      .club {
+        margin: 0 0 0.6rem;
+
+        /* An entry never splits across the two columns. */
+        break-inside: avoid;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        background: var(--surface-2);
+      }
+
+      .club:last-child {
+        margin-bottom: 0;
+      }
+
+      .club h3 {
+        margin: 0 0 0.4rem;
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* The Japanese name rides beside the English one as a second voice:
+         lighter in weight and colour, so the pair reads as one line rather
+         than as a title with a subtitle. */
+      .club .club-ja {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 200;
+      }
+
+      .club dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 0.7rem;
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+
+      .club dt {
+        color: var(--muted);
+        font-size: 0.73rem;
+      }
+
+      .club dd {
+        margin: 0;
+
+        /* Long URLs break anywhere rather than widen the panel. */
+        overflow-wrap: anywhere;
+      }
+
+      /* The story is the reason the entry exists, so it is set off by a rule
+         and given the looser leading Japanese prose needs. */
+      .clubs-panel .club-story {
+        margin: 0.55rem 0 0;
+        padding-top: 0.55rem;
+        border-top: 1px solid var(--border-light);
+        color: var(--text-soft);
+        font-size: 0.76rem;
+        line-height: 1.7;
+      }
+
+      /* The instructions that open the directory: same prose size as the
+         stories, but they span both columns under a rule, so they read as a
+         preface to the index rather than another hall's entry. The rule sits
+         below them, since they now come before the halls rather than after. */
+      .clubs-note {
+        column-span: all;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      /* Japanese reads better with looser leading than the stories' 1.7, and
+         the measure is capped because the note spans both columns. */
+      .clubs-note p,
+      .clubs-note ol {
+        max-width: 42rem;
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+
+      .clubs-note ol {
+        padding-left: 1.4rem;
+      }
+
+      .clubs-note li + li {
+        margin-top: 0.35rem;
+      }
+
+      /* The "how to play three-cushion" primer that follows the challenge
+         instructions: the same spanned, two-column preface treatment as
+         .clubs-note, plus the game's own screenshot. flow-root contains the
+         floated figure so the section's rule and padding sit below the image
+         rather than beside it. */
+      .clubs-howto {
+        display: flow-root;
+        column-span: all;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      /* Japanese reads better with looser leading than the stories' 1.7, and
+         the measure is capped because the note spans both columns. */
+      .clubs-howto p,
+      .clubs-howto ol {
+        max-width: 42rem;
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+
+      .clubs-howto ol {
+        padding-left: 1.3rem;
+      }
+
+      .clubs-howto li + li {
+        margin-top: 0.35rem;
+      }
+
+      /* The game's own screenshot, served from the same host as the game the
+         primer links to, so it shows the real table rather than a drawing. It
+         floats right on a wide panel and drops below the steps on a narrow one
+         (see the media query). */
+      .clubs-howto figure {
+        float: right;
+        width: 18rem;
+        max-width: 45%;
+        margin: 0 0 0.6rem 0.8rem;
+      }
+
+      .clubs-howto img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      .clubs-howto figcaption {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        text-align: right;
+      }
+
+      /* The closing note: how a hall gets onto the list, and the author's
+         thanks. Spans both columns and rules off from the entries above, the
+         mirror of .clubs-note's rule under its preface. */
+      .clubs-help {
+        column-span: all;
+        margin-top: 0.9rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      /* Japanese reads better with looser leading than the stories' 1.7, and
+         the measure is capped because the note spans both columns. */
+      .clubs-help p {
+        max-width: 42rem;
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+
+      /* The language list that closes the index: the note's measure and size,
+         indented like the instructions' lists so the entry text still reads as
+         prose rather than as another column of halls. */
+      .clubs-help ul {
+        max-width: 42rem;
+        margin: 0;
+        padding-left: 1.1rem;
+        color: var(--text-soft);
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+
+      .clubs-help li + li {
+        margin-top: 0.35rem;
+      }
+
+      /* The help button scrolls the instructions to the top of the viewport,
+         where the sticky top bar would cover the 놀이 방법 heading; the margin
+         holds them clear of it. Placed after the .clubs-note rules so the id
+         does not precede them in the specificity ladder. */
+      #instructions {
+        scroll-margin-top: 3rem;
+      }
+
+      #list {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 3px;
+        width: 16.5rem;
+        margin: 0;
+        padding: 8px;
+
+        /* The halls overflow the column, so it scrolls — but without a
+           scrollbar: the bar would sit inside the panel's border and eat the
+           row padding. Wheel, touch, keyboard and scrolling still work. */
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        border-right: 1px solid var(--border-light);
+        list-style: none;
+      }
+
+      #list::-webkit-scrollbar {
+        display: none;
+      }
+
+      #list li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 8px 9px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      #list li:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      /* The chosen hall keeps a chalk-blue spine, so the row, the star on the
+         map and the story panel all point at the same place. */
+      #list li.active {
+        background: var(--surface-2);
+        border-color: var(--border);
+        box-shadow: inset 2px 0 0 var(--accent);
+        color: var(--text);
+      }
+
+      #list li .hall {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      /* The compact row is two tight lines: the name over its Japanese name,
+         so both get a trimmed line box instead of the font's own leading. At
+         1.1 the pair measures 15.8px + 12.7px (0.9rem and 0.72rem), keeping
+         the rows short in a list that is only 25vh tall on a phone. */
+      #list li b {
+        display: block;
+        color: var(--text);
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+
+      /* Japanese name and ward on one muted metadata line. */
+      #list li .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        color: var(--muted);
+
+        /* Japanese name and ward line sits quieter than the hall name, and
+           tight under it — see the row's own leadings above. */
+        font-size: 0.72rem;
+        line-height: 1.1;
+      }
+
+      /* Progress star: hollow and dim by default, so it reads as an empty slot
+         rather than a control; it fills with brass once the hall is marked
+         visited, which the localStorage record below applies on load. */
+      #list li .star {
+        flex: 0 0 auto;
+        color: #4e585c;
+        font-size: 0.95rem;
+        line-height: 1;
+      }
+
+      #list li .star::before {
+        content: "☆";
+      }
+
+      #list li.is-visited .star::before {
+        content: "★";
+        color: var(--gold);
+      }
+
+      /* Visitor count shown beside the star in the collapsed row. */
+      #list li .visitors {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1;
+      }
+
+      /* Selected halls unfold to reveal the rest of the entry. Basis 100%
+         wraps the block onto its own line under the name and star. */
+      #list li .details {
+        display: none;
+        flex: 1 0 100%;
+        grid-template-columns: auto 1fr;
+        gap: 3px 0.6rem;
+        margin: 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--border-light);
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+
+      #list li.active .details {
+        display: grid;
+      }
+
+      #list li .details dt {
+        color: var(--muted);
+      }
+
+      #list li .details dd {
+        margin: 0;
+        color: var(--text);
+      }
+
+      /* Website link in the expanded entry. URLs are long, so let them break
+         anywhere rather than overflow the narrow panel. */
+      #list li .details .site {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+
+      #list li .details .site:hover {
+        text-decoration: underline;
+      }
+
+      /* position: relative anchors the story panel and its link overlay, which
+         are children of the map container rather than Leaflet panes.
+
+         isolation is load-bearing rather than cosmetic: #map carries no
+         z-index, so without it Leaflet's panes (200-700) and the story panel
+         (810) were weighed against the page's other children in the root
+         stacking context — and there the sticky top bar sits at z-index 2. A
+         child can never paint above its own stacking context, so the bar's
+         chat popover came out behind the tiles and the story panel. Isolated,
+         the map and all of its chrome paint as one layer under the bar, which
+         keeps the popover in front and also stops the tiles sliding over the
+         bar when the page scrolls. */
+      #map {
+        position: relative;
+        isolation: isolate;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        border-radius: 0 11px 11px 0;
+      }
+
+      .leaflet-container {
+        background: var(--bg);
+        font-family: inherit;
+      }
+
+      /* CARTO's Dark Matter tiles are extremely low-key: on a sampled z12 tile
+         (3637/1612, central Tokyo) the brightest pixel is only #444 and the
+         90th percentile is #1e, so the whole image lives below mid-grey. That
+         rules out plain contrast(): it pivots at sRGB 0.5, so on a tile with no
+         light pixels it drags the roads and water *down* toward black instead
+         of separating them — the opposite of what is wanted.
+
+         Lifting the tile first and adding a little contrast is the equivalent
+         levels adjustment: out = 2.625·in − 0.025, a 2.6x lift whose pivot sits
+         down at #04, so everything above near-black gets lighter and only the
+         deepest shadow is pushed down. Measured on the same tile, the land goes
+         #09 -> #11, the roads #1e -> #48 and the brightest pixels #44 -> #ac,
+         with no pixel clipped to black; the base stays darker than this page's
+         #1f2427 panel, so the map still reads as an inset rather than a glowing
+         slab. brightness is the overall lift — raise it to lift the whole tile,
+         lower it to sink it — and contrast is the separation on top; past about
+         1.1 the land starts clipping to black (16% of the tile by 1.1).
+
+         The filter sits on the tile images themselves, not on
+         .leaflet-tile-pane or the tile container: those are the elements
+         Leaflet rescales during the zoom animation, and filtering them would
+         filter the resampled output on every frame. Filtering each image keeps
+         the effect to the raster tiles' own pixels — the markers, labels and
+         Leaflet's chrome are separate panes painted on top and keep the exact
+         colours their contrast ratios were measured against. */
+      /* Permanent name labels beside the markers. Leaflet's tooltip defaults to
+         a white chip; recolour it to sit on the dark tiles. The halls are what
+         the page is about, so their labels carry the same accent blue as the
+         hall dots. On the label background that is 7.6:1, comfortably above
+         the 4.5:1 WCAG AA threshold for body text.
+
+         The labels share the tooltip pane (650, above the line's overlay pane)
+         with the station labels, which carry no z-index, so hall names come out
+         on top of station names wherever the two overlap. */
+      .leaflet-tooltip.hall-label {
+        /* The chip is clickable (interactive tooltip), so its padding is set
+           to bring it to about 26px tall for the same tap-target audit. */
+        padding: 5px 9px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--accent);
+        box-shadow: 0 2px 10px -2px #000;
+        font-size: 0.73rem;
+        letter-spacing: 0.01em;
+        z-index: 1;
+      }
+
+      /* The chip is part of the hall's click target, so it answers the
+         pointer the same way its dot and its row do. */
+      .leaflet-tooltip.hall-label:hover {
+        border-color: var(--accent);
+        color: var(--accent-hover);
+      }
+
+      /* The line's stations are context rather than the point of the page, so
+         their labels are bare text — no chip, border or arrow — in the line's
+         own yellow-green. Against the dark tiles that green is 9.2:1,
+         comfortably above the 4.5:1 WCAG AA threshold for body text. */
+      .leaflet-tooltip.station-label {
+        padding: 0;
+        border: none;
+        background: none;
+        color: #9acd32;
+        box-shadow: none;
+        font-size: 0.68rem;
+
+        /* A bare glyph pair over live tiles needs a shadow to stay legible
+           where the tile below it is bright. */
+        text-shadow:
+          0 1px 2px #000,
+          0 0 6px rgb(0 0 0 / 70%);
+      }
+
+      /* direction:auto flips labels left or right, so recolour both arrows. */
+      .leaflet-tooltip-left.hall-label::before {
+        border-left-color: var(--bg);
+      }
+
+      .leaflet-tooltip-right.hall-label::before {
+        border-right-color: var(--bg);
+      }
+
+      /* A bare-text label has no chip for an arrow to sit against. */
+      .leaflet-tooltip.station-label::before {
+        display: none;
+      }
+
+      /* Hall markers are HTML divIcons rather than L.circleMarker: Leaflet
+         scales a vector renderer's container during the zoom animation, so a
+         SVG shape balloons on the way to max zoom and snaps back at the end. A
+         marker icon is only repositioned, so the star keeps its size the whole
+         way. The box is sized for the largest star, so the anchor stays
+         centred while the star grows from 26px to 30px.
+
+         The star is the same ☆/★ progress pair as the side list: hollow until
+         the club has been visited. Filled is reserved for a completed
+         challenge, so the selected state only grows and whitens the hollow
+         star — see the is-visited rules below. */
+      .hall-dot {
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+
+        /* The star sits on live map tiles, so it carries its own shadow to
+           stay readable over a bright patch of street. */
+        text-shadow: 0 1px 3px rgb(0 0 0 / 85%);
+      }
+
+      .hall-dot::before {
+        content: "☆";
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      .hall-dot.is-chosen::before {
+        content: "☆";
+        color: #fff;
+        font-size: 30px;
+        text-shadow:
+          0 0 10px rgb(125 176 245 / 70%),
+          0 1px 3px #000;
+      }
+
+      /* Filled star, the same is-visited hook the side list uses, and the same
+         brass. Both rules are listed so the filled glyph cannot depend on
+         rule order. */
+      .hall-dot.is-visited::before,
+      .hall-dot.is-visited.is-chosen::before {
+        content: "★";
+      }
+
+      .hall-dot.is-visited::before {
+        color: var(--gold);
+      }
+
+      .hall-dot.is-visited.is-chosen::before {
+        color: var(--gold);
+        text-shadow:
+          0 0 12px rgb(227 192 123 / 70%),
+          0 1px 3px #000;
+      }
+
+      /* Station dots reuse the constant-size divIcon trick the hall dots use,
+         drawn in the line's yellow-green. */
+      .station-dot {
+        border: 1px solid var(--bg);
+        border-radius: 50%;
+        background: #9acd32;
+      }
+
+      /* Story panel for the selected club: pinned to the map's bottom right,
+         clear of Leaflet's attribution. Hidden until a club is selected,
+         which puts has-selection on the map container. Clubs without a story
+         still get the panel — a title and the play button. */
+      #story {
+        position: absolute;
+        right: 10px;
+        bottom: 28px;
+        z-index: 810;
+        display: none;
+        width: 22.5rem;
+        max-width: calc(100% - 20px);
+        max-height: 55%;
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgb(25 28 30 / 94%);
+        box-shadow:
+          0 18px 40px -20px #000,
+          0 1px 0 rgb(255 255 255 / 4%) inset;
+      }
+
+      #story::-webkit-scrollbar {
+        display: none;
+      }
+
+      #story h2 {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1.3;
+      }
+
+      #story p {
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.79rem;
+        line-height: 1.55;
+      }
+
+      /* The hall's target: the points to score there for its star. A pill that
+         spans the panel, so it reads as a badge on the panel rather than one
+         more line of prose, and it sits between the story and the button it
+         applies to. The brass is the same --gold the cleared stars use, and
+         measures 8.6:1 on the panel, so both the label and the outline clear
+         the 4.5:1 text and 3:1 non-text WCAG AA bars. */
+      #story .goal {
+        display: block;
+        margin: 8px 0 0;
+        padding: 4px 10px;
+        border: 1px solid rgb(227 192 123 / 55%);
+        border-radius: 999px;
+        background: rgb(227 192 123 / 8%);
+        color: var(--gold);
+        font-size: 0.73rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
+
+      /* The panel's one call to action, so it takes the accent fill and the
+         panel's full width. Measured 8.3:1 for the dark label on the accent
+         blue, well clear of the 4.5:1 WCAG AA threshold. */
+      #story-play {
+        display: block;
+        margin-top: 9px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #10161a;
+        font-size: 0.79rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-align: center;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      #story-play:hover,
+      #story-play:focus-visible {
+        background: var(--accent-hover);
+      }
+
+      #story-play:active {
+        transform: translateY(1px);
+      }
+
+      /* Bezier link from the panel back to the club's dot. It draws above the
+         markers but under Leaflet's labels, and never eats a map drag. */
+      #story-link {
+        position: absolute;
+        inset: 0;
+        z-index: 620;
+        display: none;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      #story-link path {
+        fill: none;
+        stroke: var(--accent);
+        stroke-dasharray: 5 4;
+        stroke-width: 1.5;
+      }
+
+      #map.has-selection #story,
+      #map.has-selection #story-link {
+        display: block;
+      }
+
+      /* Leaflet's chrome defaults to light; darken it to sit on the dark tiles.
+         Its own attribution rule is `.leaflet-container .leaflet-control-
+         attribution` — a white 80% box — so a bare `.leaflet-control-
+         attribution` here would never out-specify it. */
+      .leaflet-container .leaflet-control-attribution {
+        border-top-left-radius: 6px;
+        background: rgb(25 28 30 / 78%);
+        color: var(--muted);
+        font-size: 0.68rem;
+      }
+
+      .leaflet-control-attribution a {
+        color: var(--accent);
+      }
+
+      /* The zoom buttons are the map's only chrome, so they get the panel's
+         own radius and shadow instead of Leaflet's square default. */
+      .leaflet-bar {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: 0 4px 14px -4px #000;
+      }
+
+      .leaflet-bar a {
+        background: rgb(31 36 39 / 94%);
+        border-bottom-color: var(--border-light);
+        color: var(--text);
+      }
+
+      .leaflet-bar a:hover,
+      .leaflet-bar a:focus-visible {
+        background: var(--hover);
+        color: #fff;
+      }
+
+      /* The directory's three links join the sheet's `a` ladder here, between
+         the chrome above and `#story p a` below: every `a` rule needs
+         ascending specificity (stylelint no-descending-specificity). */
+      .clubs-panel .club-meta a,
+      .clubs-panel .club-story a,
+      .clubs-panel .clubs-help a {
+        color: var(--accent);
+
+        /* Underlined because a link beside prose must not rely on colour alone
+           to be distinguishable (WCAG 1.4.1). The rule under a long URL is
+           drawn faint and fills in on hover, so a column of addresses does
+           not turn into a wall of blue lines. */
+        text-decoration: underline;
+        text-decoration-color: rgb(125 176 245 / 40%);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+
+      .clubs-panel .club-meta a:hover,
+      .clubs-panel .club-story a:hover,
+      .clubs-panel .clubs-help a:hover {
+        color: var(--accent-hover);
+        text-decoration-color: currentcolor;
+      }
+
+      /* Scoped to the prose: the play button above is a link too, and must not
+         inherit the accent link colour onto its accent background. It sits
+         after the Leaflet chrome on purpose: every `a` rule in this sheet
+         needs ascending specificity (stylelint no-descending-specificity). */
+      #story p a {
+        color: var(--accent);
+      }
+
+      /* One ring for everything a keyboard can land on: rows and labels are
+         mostly colour changes on hover, so focus needs a shape of its own. */
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      ::selection {
+        background: rgb(125 176 245 / 35%);
+        color: var(--text);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .help,
+        #list li,
+        #story-play,
+        .clubs-more summary {
+          transition: none;
+        }
+      }
+
+      @media (width <= 700px) {
+        body {
+          padding: 0 0.5rem 0.5rem;
+        }
+
+        header {
+          padding: 0.3rem 0 0.45rem;
+        }
+
+        h1 {
+          font-size: 1.2rem;
+        }
+
+        /* On a narrow screen the two panels stack, and the chrome above and
+           below is smaller, so main gets its own cap. Same contract as on a
+           desktop: the map is fully on screen and the list scrolls inside
+           the panel. */
+        :root {
+          --chrome: 10.75rem;
+        }
+
+        main {
+          flex-direction: column;
+        }
+
+        #list {
+          width: 100%;
+          max-height: 25vh;
+          border-right: none;
+          border-bottom: 1px solid var(--border-light);
+          border-radius: 11px 11px 0 0;
+        }
+
+        #map {
+          flex: 1 1 auto;
+          min-height: 0;
+          border-radius: 0 0 11px 11px;
+        }
+
+        .clubs-panel {
+          column-count: 1;
+        }
+
+        /* The panel is one narrow column here, so the screenshot drops below
+           the steps at full width instead of squeezing the prose beside it. */
+        .clubs-howto figure {
+          float: none;
+          width: auto;
+          max-width: 100%;
+          margin: 0.5rem 0 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <app-topbar rule-type="map"></app-topbar>
+    <remote-inbox></remote-inbox>
+
+    <header>
+      <div class="masthead">
+        <h1>한국 당구장 투어</h1>
+        <p>한국의 당구장을 모두 방문해 보시겠습니까?</p>
+      </div>
+      <!-- Opens the directory at the instructions (see the click handler).
+           title, not aria-label, so the visible 도움말 stays the accessible
+           name (WCAG 2.5.3). -->
+      <button
+        type="button"
+        class="help"
+        id="help"
+        aria-controls="clubs"
+        title="놀이 방법 보기"
+      >
+        도움말
+      </button>
+    </header>
+
+    <main>
+      <!-- Names the hall list for screen-reader navigation. Hidden: on screen
+           the rows speak for themselves. -->
+      <h2 class="sr-only">당구장</h2>
+      <ul id="list"></ul>
+      <div id="map">
+        <div id="story">
+          <!-- The heading is only ever seen before a club is picked (the panel is
+               hidden until then); select() replaces it with the club's English
+               name, which it tags lang="en" for. -->
+          <h2 id="story-title">스토리</h2>
+          <p id="story-text"></p>
+          <p class="goal" id="story-goal"></p>
+          <a id="story-play" href="../">
+            <span id="story-play-name" lang="ko"></span>에서 플레이
+          </a>
+        </div>
+        <svg id="story-link" aria-hidden="true">
+          <path />
+        </svg>
+      </div>
+    </main>
+
+    <!-- The hall directory: every club the map plots, as real HTML rather than
+         a script array, so a crawler that runs no script still reads each
+         name, address, opening time and story. Folded down behind one line at
+         the foot of the page until a reader opens it; the map's script reads
+         it from here. -->
+    <footer>
+      <details class="clubs-more" id="clubs">
+        <summary>한국 당구장 목록 (주소・위치)</summary>
+        <div class="clubs-panel">
+          <h2>당구장 목록</h2>
+
+          <!-- How the challenge works. It opens the directory, above the halls
+               it describes. tabindex="-1" is there for the tagline's help
+               button, which scrolls this section into view and focuses it.
+               The button quoted in step 2 is this page's own; steps 3 and 4
+               name the game's top bar (../topbar.js), whose name field and
+               settings menu this page carries too. The "Update map" of step 6,
+               and the settings menu's own "Customise" and "Cue" labels, are
+               the game's English strings, quoted as the reader will see
+               them. -->
+          <section class="clubs-note" lang="ko" id="instructions" tabindex="-1">
+            <h2>놀이 방법</h2>
+          </section>
+
+          <!-- How to play the game itself, as opposed to how the map challenge
+               above works. The steps name the touch controls explicitly (drag
+               to aim, then set spin and power) and reassure that a near miss
+               still scores, because the game credits a hit within a ball's
+               width — the point the game's own Japanese page makes, and the
+               reason a miss is less stressful than it sounds. The screenshot
+               is the same one that page uses, served from the game's host. -->
+          <section class="clubs-howto" lang="ko">
+            <h2>3쿠션 놀이 방법</h2>
+          </section>
+
+          <article
+            class="club"
+            id="club-kkachi"
+            data-id="kkachi"
+            data-rank="1"
+            data-race-to="8"
+            data-emoji="🇰🇷"
+            data-lat="37.5341489"
+            data-lng="126.8472234"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">까치당구클럽</span>
+            </h3>
+            <dl class="club-meta">
+              <dt>Rank</dt>
+              <dd data-field="rank">1</dd>
+              <dt>Maps name</dt>
+              <dd data-field="mapsName">까치당구클럽</dd>
+              <dt>YouTube</dt>
+              <dd data-field="youtube">
+                <a href="https://www.youtube.com/@kkachisanteam"
+                  >까치산팀 당구TV</a
+                >
+              </dd>
+              <dt>Google Maps</dt>
+              <dd data-field="googleMaps">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF08FB7edfDURRb0FaSs79GY?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >Google Maps</a
+                >
+              </dd>
+              <dt>Ward</dt>
+              <dd data-field="district">Seoul, Gangseo-gu</dd>
+              <dt>Address</dt>
+              <dd data-field="address">
+                South Korea, Seoul, Gangseo-gu, Hwagok-dong, 339-15 2층
+              </dd>
+              <dt>Latitude</dt>
+              <dd data-field="latitude">37.5341489</dd>
+              <dt>Longitude</dt>
+              <dd data-field="longitude">126.8472234</dd>
+              <dt>Match status</dt>
+              <dd data-field="matchStatus">matched</dd>
+              <dt>Visitors</dt>
+              <dd data-field="visitors">142</dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            id="club-yongin"
+            data-id="yongin"
+            data-rank="2"
+            data-race-to="10"
+            data-emoji="🇰🇷"
+            data-lat="37.2886073807126"
+            data-lng="127.111193642652"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">용인4구당구동호회</span>
+            </h3>
+            <dl class="club-meta">
+              <dt>Rank</dt>
+              <dd data-field="rank">2</dd>
+              <dt>YouTube</dt>
+              <dd data-field="youtube">
+                <a
+                  href="https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q"
+                  >용인4구당구TV</a
+                >
+              </dd>
+              <dt>Google Maps</dt>
+              <dd data-field="googleMaps">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=37.2886073807126,127.111193642652"
+                  >Google Maps</a
+                >
+              </dd>
+              <dt>Ward</dt>
+              <dd data-field="district">Gyeonggi-do, Yongin-si, Giheung-gu</dd>
+              <dt>Address</dt>
+              <dd data-field="address">
+                경기도 용인시 기흥구 새천년로16번길 7 4층
+              </dd>
+              <dt>Latitude</dt>
+              <dd data-field="latitude">37.2886073807126</dd>
+              <dt>Longitude</dt>
+              <dd data-field="longitude">127.111193642652</dd>
+              <dt>Match status</dt>
+              <dd data-field="matchStatus">not_found_in_maps</dd>
+              <dt>Visitors</dt>
+              <dd data-field="visitors">87</dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            id="club-sm"
+            data-id="sm"
+            data-rank="3"
+            data-race-to="12"
+            data-emoji="🇰🇷"
+            data-lat="37.4517136"
+            data-lng="126.7476635"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">(SM)당구클럽</span>
+            </h3>
+            <dl class="club-meta">
+              <dt>Rank</dt>
+              <dd data-field="rank">3</dd>
+              <dt>Maps name</dt>
+              <dd data-field="mapsName">(SM)당구클럽</dd>
+              <dt>YouTube</dt>
+              <dd data-field="youtube">
+                <a href="https://www.youtube.com/@DAGACHI_TV"
+                  >SM당구 DAGACHI TV</a
+                >
+              </dd>
+              <dt>Google Maps</dt>
+              <dd data-field="googleMaps">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrfIWkHx7ezURfD3xKGqx2hU?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >Google Maps</a
+                >
+              </dd>
+              <dt>Ward</dt>
+              <dd data-field="district">Incheon, Namdong-gu</dd>
+              <dt>Address</dt>
+              <dd data-field="address">
+                South Korea, Incheon, Namdong-gu, Jangsuseochang-dong, 번지 4층
+                664-1 401호
+              </dd>
+              <dt>Latitude</dt>
+              <dd data-field="latitude">37.4517136</dd>
+              <dt>Longitude</dt>
+              <dd data-field="longitude">126.7476635</dd>
+              <dt>Match status</dt>
+              <dd data-field="matchStatus">matched</dd>
+              <dt>Visitors</dt>
+              <dd data-field="visitors">206</dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            id="club-lion"
+            data-id="lion"
+            data-rank="4"
+            data-race-to="14"
+            data-emoji="🇰🇷"
+            data-lat="35.9400594"
+            data-lng="128.5496859"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">라이온당구장</span>
+            </h3>
+            <dl class="club-meta">
+              <dt>Rank</dt>
+              <dd data-field="rank">4</dd>
+              <dt>Maps name</dt>
+              <dd data-field="mapsName">라이온당구장</dd>
+              <dt>YouTube</dt>
+              <dd data-field="youtube">
+                <a href="https://www.youtube.com/@황제스킬4구당구TV"
+                  >황제스킬4구당구TV</a
+                >
+              </dd>
+              <dt>Google Maps</dt>
+              <dd data-field="googleMaps">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWWuejiHnZTURTkdHQrv18Zw?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >Google Maps</a
+                >
+              </dd>
+              <dt>Ward</dt>
+              <dd data-field="district">Daegu, Buk-gu</dd>
+              <dt>Address</dt>
+              <dd data-field="address">
+                South Korea, Daegu, Buk-gu, 관음동 1383-5번지 5층
+              </dd>
+              <dt>Latitude</dt>
+              <dd data-field="latitude">35.9400594</dd>
+              <dt>Longitude</dt>
+              <dd data-field="longitude">128.5496859</dd>
+              <dt>Match status</dt>
+              <dd data-field="matchStatus">matched</dd>
+              <dt>Visitors</dt>
+              <dd data-field="visitors">173</dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            id="club-sky"
+            data-id="sky"
+            data-rank="5"
+            data-race-to="16"
+            data-emoji="🇰🇷"
+            data-lat="35.8542323"
+            data-lng="128.4776434"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">스카이당구장</span>
+            </h3>
+            <dl class="club-meta">
+              <dt>Rank</dt>
+              <dd data-field="rank">5</dd>
+              <dt>Maps name</dt>
+              <dd data-field="mapsName">스카이당구장</dd>
+              <dt>YouTube</dt>
+              <dd data-field="youtube">
+                <a href="https://www.youtube.com/@한마음4구"
+                  >대경 한마음 4구 TV</a
+                >
+              </dd>
+              <dt>Google Maps</dt>
+              <dd data-field="googleMaps">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJX1tvUPzvZTURQSQsCYCx7mY?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >Google Maps</a
+                >
+              </dd>
+              <dt>Ward</dt>
+              <dd data-field="district">Daegu, Dalseo-gu</dd>
+              <dt>Address</dt>
+              <dd data-field="address">
+                South Korea, 호산동 168-1번지 2층 달서구 대구광역시 KR
+              </dd>
+              <dt>Latitude</dt>
+              <dd data-field="latitude">35.8542323</dd>
+              <dt>Longitude</dt>
+              <dd data-field="longitude">128.4776434</dd>
+              <dt>Match status</dt>
+              <dd data-field="matchStatus">approximate_area_match</dd>
+              <dt>Visitors</dt>
+              <dd data-field="visitors">119</dd>
+            </dl>
+          </article>
+
+          <!-- The closing note: how a hall gets onto the list, the author's
+               thanks to everyone who made the years in Tokyo what they were,
+               and a link to the blog post those memories are collected in —
+               the same Ameblo entry the lobby's site index carries, tagged
+               lang="ja" for the Japanese title. It is inside the directory so
+               it opens with it, and it is not a .club, so the map script
+               leaves it alone (it reads no field from it). The prose is one
+               unwrapped line because a wrapped source line renders as a space
+               between Japanese characters. -->
+          <section class="clubs-help" lang="ko">
+            <h2>마지막으로</h2>
+          </section>
+
+          <!-- The localised pages the lobby and front page index. This page
+               lives in /map/, so the links step up a directory; each entry
+               carries its own lang. -->
+          <section class="clubs-help">
+            <h2>Play Billiards in Your Language</h2>
+            <ul>
+              <li>
+                <a href="../korean" lang="ko">무료 당구 게임 — 온라인 당구</a>
+                — 3쿠션, 4구(사구), 포켓볼을 브라우저에서 무료로 즐기세요.
+                설치나 회원가입 없이 바로 플레이할 수 있습니다.
+                <a href="https://blog.naver.com/jasuil/224416229214"
+                  >네이버 블로그</a
+                >,
+                <a href="https://news11213.tistory.com/1">티스토리 블로그</a>.
+              </li>
+              <li>
+                <a href="../japanese" lang="ja"
+                  >無料ビリヤードゲーム・オンラインビリヤード</a
+                >
+                —
+                ブラウザで無料のビリヤードゲームをプレイ。3クッション（スリークッション）や
+                9ボールなどを、ダウンロード・会員登録なしで楽しめます。
+                <a
+                  href="https://ameblo.jp/tailuge/entry-12981511558.html"
+                  lang="ja"
+                  >日本でのビリヤードの思い出</a
+                >
+                もご覧ください。
+              </li>
+              <li>
+                <a href="../chinese" lang="zh">免費線上斯諾克</a> —
+                免安裝、免註冊，手機也能玩。
+              </li>
+              <li>
+                <a href="../turkish" lang="tr">Ücretsiz online bilardo</a>
+                — 3 bant karambol, gerçekçi fizik, kayıt gerekmez.
+              </li>
+              <li>
+                <a href="../german" lang="de">Kostenloses 3-Band-Billard</a>
+                — ohne Download und Anmeldung im Browser.
+              </li>
+              <li>
+                <a href="../spanish" lang="es">Billar a tres bandas gratis</a>
+                — sin descargas ni registro, también en el móvil.
+              </li>
+              <li>
+                <a href="../dutch" lang="nl">Online driebanden spelen</a>
+                — gratis carambole in je browser.
+              </li>
+              <li>
+                <a href="../vietnamese" lang="vi">Game bi-a 3 băng</a> — miễn
+                phí, không cần cài đặt hay đăng ký.
+              </li>
+            </ul>
+          </section>
+        </div>
+      </details>
+    </footer>
+
+    <script>
+      // The halls are real HTML in the page — the directory in the footer below
+      // — rather than a script array, so a crawler that runs no script still
+      // reads every name, address, opening time and story. The map, the side
+      // list and the story panel are all built from that markup.
+      const clubElements = document.querySelectorAll("#clubs .club");
+
+      // One field of a hall's directory entry, found by its data-field hook; an
+      // empty string when the club has no such field.
+      function hallField(club, name) {
+        const node = club.querySelector('[data-field="' + name + '"]');
+        // Runs of whitespace collapse to one space on read: the markup wraps
+        // long fields across lines.
+        return node ? node.textContent.replace(/\s+/g, " ").trim() : "";
+      }
+
+      const halls = Array.from(clubElements, function (club) {
+        function linkHref(field) {
+          const link = club.querySelector(
+            '[data-field="' + field + '"] a[href]',
+          );
+          return link ? link.getAttribute("href") : "";
+        }
+        const story = club.querySelector(".club-story");
+        return {
+          id: club.dataset.id,
+          rank: Number(club.dataset.rank),
+          raceTo: Number(club.dataset.raceTo),
+          // Optional per-club game settings. Most clubs carry neither and fall
+          // back to the shared defaults (Japan-flag plaque, full-size table).
+          // `emoji` rides along as custom.emoji for the game's wall plaque and
+          // `tableSize` as a real game option, so neither is rendered in the
+          // club's row or details — they live only in the launch URL.
+          emoji: club.dataset.emoji || "",
+          tableSize: club.dataset.tableSize || "",
+          lat: Number(club.dataset.lat),
+          lng: Number(club.dataset.lng),
+          name: hallField(club, "name"),
+          mapsName: hallField(club, "mapsName"),
+          district: hallField(club, "district"),
+          address: hallField(club, "address"),
+          latitude: hallField(club, "latitude"),
+          longitude: hallField(club, "longitude"),
+          matchStatus: hallField(club, "matchStatus"),
+          visitors: hallField(club, "visitors"),
+          youtube: hallField(club, "youtube"),
+          youtubeUrl: linkHref("youtube"),
+          googleMapsUrl: linkHref("googleMaps"),
+          website: linkHref("website"),
+          // Local, trusted data that may carry a link, so the story is read —
+          // and later rendered into the panel — as HTML rather than text. The
+          // pretty-printer's line breaks around the prose and its link go, so
+          // the panel's markup reads like the array it replaced. That is also
+          // why the Japanese stories are written on one unwrapped line each: a
+          // wrap inside a sentence would come back as a space the text never
+          // had.
+          story: story
+            ? story.innerHTML.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ")
+            : "",
+        };
+      });
+
+      // Markers are HTML divIcons (see .hall-dot) so the star keeps a constant
+      // pixel size while the map zooms; a scaled vector shape would balloon.
+      // The box is 32px — comfortably past the 24px minimum tap target — while
+      // the star itself stays a little smaller inside it and grows from 26px to
+      // 30px when chosen, with the anchor kept centred.
+      const dotIcon = L.divIcon({
+        className: "hall-dot",
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+      });
+
+      // CARTO's free API key serves raster tiles up to zoom 18; deeper tiles
+      // return HTTP 403 ("Forbidden: raster tiles are available up to zoom 18").
+      const maxTileZoom = 18;
+
+      const map = L.map("map", {
+        maxZoom: maxTileZoom,
+
+        // Wheel zoom in half steps: zoomDelta 0.5 moves the view by half a
+        // level per wheel step instead of a full one, and zoomSnap 0.25 lets
+        // that half step stick rather than rounding back to a whole level.
+        // Raise wheelPxPerZoomLevel (default 60) too if more scroll per step
+        // is wanted.
+        zoomSnap: 0.25,
+        zoomDelta: 0.5,
+
+        // Leaflet's own control is added below instead of here, so its buttons
+        // can be given Korean accessible names: the defaults are the English
+        // "Zoom in"/"Zoom out", which the page's language would mispronounce.
+        zoomControl: false,
+      }).setView([36.5, 127.8], 7);
+
+      L.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소" }).addTo(map);
+
+      // CARTO "Dark Matter" tiles, so the map matches the dark page. The
+      // keyless dark_all URL only returns a watermark placeholder, hence the key.
+      L.tileLayer(
+        "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_4e2d_1_2f1763bbc5441acd7eb62607",
+        {
+          maxZoom: maxTileZoom,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        },
+      ).addTo(map);
+
+      // The directory at the foot of the page folds out in the page's flow,
+      // which takes height off this container. Leaflet only re-measures its
+      // container on a window resize, so re-measure here too and the map
+      // redraws to the size the fold leaves it.
+      const clubs = document.getElementById("clubs");
+      clubs.addEventListener("toggle", function () {
+        map.invalidateSize();
+      });
+
+      // The tagline's help button. The instructions sit inside the folded
+      // directory, so opening the dropdown is what puts them in the page's flow;
+      // the section is then scrolled to and focused (it carries tabindex="-1"),
+      // so a keyboard visitor picks up where the page just moved them.
+      const instructions = document.getElementById("instructions");
+      document.getElementById("help").addEventListener("click", function () {
+        clubs.open = true;
+        // A visitor who asked for less motion gets the jump without the glide.
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        instructions.scrollIntoView({
+          block: "start",
+          behavior: motion.matches ? "auto" : "smooth",
+        });
+        instructions.focus({ preventScroll: true });
+      });
+
+      const list = document.getElementById("list");
+      const markers = {};
+
+      // The panel and its link live in the map container rather than in a
+      // Leaflet pane, so the panes can animate underneath without moving them.
+      const storyPanel = document.getElementById("story");
+      const storyTitle = document.getElementById("story-title");
+      const storyText = document.getElementById("story-text");
+      const storyGoal = document.getElementById("story-goal");
+      const storyPlayName = document.getElementById("story-play-name");
+      const storyPlay = document.getElementById("story-play");
+      const storyLink = document.getElementById("story-link");
+      const storyPath = storyLink.querySelector("path");
+
+      // The panel is a child of the map container, so its pointer events reached
+      // Leaflet's drag handler — and a drag turns text selection off for the
+      // whole document as it starts (Draggable._onDown calls disableTextSelection
+      // before the browser can open a selection), which is why nothing in a
+      // story could be selected. Leaflet's own popup keeps its events to itself
+      // for the same reason, so do the same here: the story then selects and
+      // copies like any other page text, dragging in it no longer pans the map,
+      // and a wheel over it scrolls the story instead of zooming the map.
+      L.DomEvent.disableClickPropagation(storyPanel);
+      L.DomEvent.disableScrollPropagation(storyPanel);
+
+      // The club whose panel is on screen, or null before anything is picked.
+      let selectedHall = null;
+
+      // A cubic bezier from the club's dot to the top edge of the panel. It
+      // leaves the dot horizontally and arrives vertically, so it reads as a
+      // connector rather than a straight line across the map. It starts at the
+      // club's own point — the middle of its star — with no dot of its own, so
+      // the first dashes sit inside the hollow glyph.
+      function drawStoryLink() {
+        if (!selectedHall) {
+          return;
+        }
+        const point = map.latLngToContainerPoint([
+          selectedHall.lat,
+          selectedHall.lng,
+        ]);
+        const box = map.getContainer().getBoundingClientRect();
+        const panel = storyPanel.getBoundingClientRect();
+        const x = panel.left - box.left + panel.width / 2;
+        const y = panel.top - box.top;
+        const dx = x - point.x;
+        const dy = y - point.y;
+
+        storyPath.setAttribute(
+          "d",
+          `M ${point.x} ${point.y} C ${point.x + dx * 0.5} ${point.y} ${x} ${y - dy * 0.5} ${x} ${y}`,
+        );
+      }
+
+      // The dot travels with the map while the panel stays put, so the curve is
+      // recomputed on every change of view. The end events matter too: the last
+      // step of a flyTo is a CSS zoom animation, under which a fresh
+      // latLngToContainerPoint would not match the dot on screen.
+      map.on("move zoom viewreset resize moveend zoomend", drawStoryLink);
+
+      // Where a hall's star should sit after the zoom: a third of the way in
+      // from the map's left and top rather than under the panel's centre.
+      // Centring put the star behind the story panel on a phone, where that
+      // panel is nearly full width. The panel is pinned to the bottom right and
+      // never taller than 55% of the map, so its top edge sits at 45% of the
+      // map's height less the 26px it keeps off the bottom — clear of a star a
+      // third of the way down on any map taller than about 225px. Leaflet
+      // centres a view on a latlng, so the point to centre on is the star
+      // itself pushed a sixth of the container's width and height down and to
+      // the right.
+      function starViewPoint(hall) {
+        const size = map.getSize();
+        const point = map.project([hall.lat, hall.lng], maxTileZoom);
+        return map.unproject(
+          point.add(L.point(size.x / 6, size.y / 6)),
+          maxTileZoom,
+        );
+      }
+
+      function select(id, pan) {
+        list.querySelectorAll("li").forEach(function (item) {
+          item.classList.toggle("active", item.dataset.id === id);
+        });
+        Object.keys(markers).forEach(function (mid) {
+          markers[mid].getElement().classList.toggle("is-chosen", mid === id);
+        });
+
+        const item = list.querySelector('li[data-id="' + id + '"]');
+        if (item) {
+          item.scrollIntoView({ block: "nearest" });
+        }
+
+        const hall = halls.find(function (h) {
+          return h.id === id;
+        });
+
+        // Every club opens the panel: the title and the play button are always
+        // useful, so a club without a story simply gets no prose between them.
+        selectedHall = hall;
+        map.getContainer().classList.add("has-selection");
+        // The club names stay English (only the prose is Japanese), so the
+        // heading they land in carries its own language.
+        storyTitle.textContent = hall.name;
+        storyTitle.lang = "ko";
+        // Stories are local, trusted data and may carry a link, so they are
+        // rendered as HTML rather than text — empty for a club without one.
+        storyText.innerHTML = hall.story || "";
+        // The hall's target, and the condition for its star: a solo game to this
+        // many points, in one game (the 놀이 방법 section spells this out).
+        storyGoal.textContent = "목표 " + hall.raceTo + "점";
+        storyPlayName.textContent = hall.name;
+        // Launch a three-cushion race sized for this club. The club id rides
+        // along so the game can hand it straight back (?club=) and the star
+        // can be filled when the race target is reached; clubName is the label
+        // the game puts on the wall plaque as "player @ club" (Japanese name,
+        // the club's own signage). window.mapGameUrl (from the deferred map.js
+        // module) adds the user's stored userId, userName, lod, flip and
+        // custom.* settings. custom.emoji defaults to 🇯🇵 so the wall portrait
+        // shows the Japan flag regardless of the player's locale, unless the
+        // club carries its own data-emoji; a data-table-size, when present, is
+        // sent as a real game option.
+        const plaqueEmoji = hall.emoji || "\u{1F1EF}\u{1F1F5}";
+        if (window.mapGameUrl) {
+          storyPlay.href = window.mapGameUrl({
+            raceTo: hall.raceTo,
+            clubId: hall.id,
+            clubJapaneseName: hall.name,
+            emoji: hall.emoji,
+            tableSize: hall.tableSize,
+          });
+        } else {
+          // map.js not yet loaded (first paint, slow load): fall back to the
+          // bare URL; the module will update the panel href when select() is
+          // called again, or the user will navigate with the fallback.
+          storyPlay.href =
+            "../?ruletype=threecushion&raceTo=" +
+            hall.raceTo +
+            (hall.tableSize
+              ? "&tableSize=" + encodeURIComponent(hall.tableSize)
+              : "") +
+            "&club=" +
+            encodeURIComponent(hall.id) +
+            "&clubName=" +
+            encodeURIComponent(hall.name) +
+            "&custom.emoji=" +
+            encodeURIComponent(plaqueEmoji);
+        }
+        drawStoryLink();
+
+        if (pan) {
+          map.flyTo(starViewPoint(hall), maxTileZoom, { duration: 0.8 });
+        }
+      }
+
+      // A cleared club comes back from the game as ?club=<id>&won=1 on this
+      // page's URL. The ids are persisted so every completed club keeps its
+      // filled star on later visits.
+      const STORAGE_KEY = "map:visited";
+      const query = new URLSearchParams(window.location.search);
+      const visited = new Set();
+      try {
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach(
+          function (id) {
+            visited.add(id);
+          },
+        );
+      } catch (e) {
+        console.log("map: could not read visited clubs", e);
+      }
+      if (query.get("won") === "1" && query.get("club")) {
+        visited.add(query.get("club"));
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(Array.from(visited)),
+          );
+        } catch (e) {
+          console.log("map: could not save visited clubs", e);
+        }
+      }
+
+      halls.forEach(function (hall) {
+        const item = document.createElement("li");
+        item.dataset.id = hall.id;
+        item.innerHTML = `
+          <span class="hall">
+            <b lang="ko">${hall.name}</b>
+            <span class="meta">
+              <span lang="en">${hall.district}</span>
+            </span>
+          </span>
+          ${hall.visitors ? `<span class="visitors" title="방문자">${hall.visitors}</span>` : ""}
+          <span class="star" aria-hidden="true"></span>
+          <dl class="details">
+            <dt>주소</dt>
+            <dd lang="ko">${hall.address}</dd>
+            <dt>목표</dt>
+            <dd lang="en">${hall.raceTo} points</dd>
+            <dt>방문자</dt>
+            <dd>${hall.visitors}</dd>
+            <dt>YouTube</dt>
+            <dd>
+              <a
+                class="site"
+                href="${hall.youtubeUrl}"
+                target="_blank"
+                rel="noopener"
+                >${hall.youtube}</a
+              >
+            </dd>
+            <dt>Google Maps</dt>
+            <dd>
+              <a
+                class="site"
+                href="${hall.googleMapsUrl}"
+                target="_blank"
+                rel="noopener"
+                >Google Maps</a
+              >
+            </dd>
+          </dl>
+        `;
+        item.addEventListener("click", function () {
+          select(hall.id, true);
+        });
+        // The hollow/filled star pair is the progress hook: both the side-list
+        // row and the map marker fill once the club's challenge is completed.
+        // `visited` holds every club id recorded in localStorage above.
+        hall.visited = visited.has(hall.id);
+        item.classList.toggle("is-visited", Boolean(hall.visited));
+        list.appendChild(item);
+
+        // The star outranks the whole Yamanote layer. The drawn line is a pane
+        // below this one (overlay 400 against the marker pane's 600), but the
+        // station dots share the marker pane, where Leaflet stacks markers by
+        // their screen position — so a dot south of a hall would paint over its
+        // star. The offset is far larger than any container height, which puts
+        // every hall star above every station dot at any zoom.
+        const marker = L.marker([hall.lat, hall.lng], {
+          icon: dotIcon,
+          zIndexOffset: 10000,
+        })
+          .addTo(map)
+          .bindTooltip(`<span lang="ko">${hall.name}</span>`, {
+            permanent: true,
+            direction: "auto",
+            offset: [10, 0],
+            className: "hall-label",
+            // Leaflet gives tooltips pointer-events:none; interactive opts the
+            // label back in as a click target (Leaflet's own CSS supplies the
+            // pointer cursor). Station labels stay inert — context, not links.
+            interactive: true,
+          });
+        // Clicking the dot zooms to it, same as clicking its row in the panel.
+        marker.addEventListener("click", function () {
+          select(hall.id, true);
+        });
+        // The permanent name label is part of the hall's click target too: it
+        // sits beside the dot and reads as the club's name on the map. The
+        // element only exists because the tooltip is permanent and the marker
+        // is already on the map, hence the optional call.
+        const label = marker.getTooltip()?.getElement?.();
+        if (label) {
+          label.addEventListener("click", function () {
+            select(hall.id, true);
+          });
+        }
+        // Fill the map star for a completed club, the marker's half of the same
+        // visited state the row above carries.
+        const star = marker.getElement();
+        if (star) {
+          // Leaflet gives an interactive marker role="button", but no name, so
+          // name it with the club it selects. The club names are English on a
+          // Japanese page, so the element is tagged lang="en" for the reader.
+          star.setAttribute("aria-label", hall.name);
+          star.lang = "ko";
+          star.classList.toggle("is-visited", Boolean(hall.visited));
+        }
+        markers[hall.id] = marker;
+      });
+
+      // The rows above are what decides this container's height — on a phone the
+      // list takes its 25vh cap and the map gives it up — but the map was built
+      // while that list was still empty, and Leaflet re-measures its container
+      // only on a window resize (getSize hands back the cached one otherwise,
+      // 1.9). Everything it draws is then measured against too tall a box: on a
+      // 390x844 phone it remembers 740px of height where the map ends up 529px,
+      // so a star framed a third of the way down lands at 247px — the middle of
+      // the map — instead of 176px. Re-measure now the rows are in the page; the
+      // pan keeps the view where it was.
+      map.invalidateSize();
+
+      // Hand focus back to the club the game was started from, so its panel and
+      // (on a win) its freshly filled star are on screen immediately.
+      const returnClub = query.get("club");
+      if (
+        returnClub &&
+        halls.some(function (h) {
+          return h.id === returnClub;
+        })
+      ) {
+        select(returnClub, true);
+      }
+    </script>
+
+    <script type="module" src="map.js"></script>
+  </body>
+</html>
