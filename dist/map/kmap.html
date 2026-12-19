@@ -511,6 +511,7 @@
       }
 
       main {
+        position: relative;
         flex: 1 1 auto;
         display: flex;
         gap: 0;
@@ -814,15 +815,27 @@
         scroll-margin-top: 3rem;
       }
 
-      /* Left column beside the map: the scrolling hall list with the add-club
-         button pinned under it at the bottom of the panel. */
+      /* The hall list and add-club button float over the map's left edge at
+         the panel's old width and position, without a backing panel: the map
+         is full width underneath. Pointer events pass through the transparent
+         column to the map; the list and button take them back. */
       .side-panel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 5;
         display: flex;
-        flex: 0 0 auto;
         flex-direction: column;
         width: 15rem;
+        max-width: 100%;
         min-height: 0;
-        border-right: 1px solid var(--border-light);
+        pointer-events: none;
+      }
+
+      #list,
+      .add-club-open {
+        pointer-events: auto;
       }
 
       #list {
@@ -850,16 +863,27 @@
 
       /* Each row is a pastel pill whose colour the script picks at random on
          load (the --pill custom property). The text is dark on light, so the
-         colours clear contrast against the pale backgrounds. */
+         colours clear contrast against the pale backgrounds. The same
+         top-to-bottom bevel as the lobby's challenge buttons gives the pill a
+         subtle edge and base without hiding its colour. */
       #list li {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 0.4rem;
         padding: 4px 12px;
-        border: 1px solid transparent;
+        border: 1px solid rgb(0 0 0 / 12%);
         border-radius: 4px;
-        background: var(--pill, var(--surface-2));
+        background-color: var(--pill, var(--surface-2));
+        background-image: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 14%) 0%,
+          rgb(255 255 255 / 3%) 48%,
+          rgb(0 0 0 / 12%) 100%
+        );
+        box-shadow:
+          0 1px 0 rgb(0 0 0 / 12%),
+          0 3px 8px rgb(0 0 0 / 40%);
         color: #394247;
         font-size: 0.82rem;
         cursor: pointer;
@@ -873,13 +897,15 @@
         filter: brightness(0.95);
       }
 
-      /* The chosen hall keeps a chalk-blue spine, so the row, the star on the
-         map and the story panel all point at the same place. */
+      /* The chosen hall gets a bolder border in the row's own border colour
+         and nothing else changes, so expanding it does not restyle the row.
+         The inset shadow thickens the border without shifting the layout. */
       #list li.active {
-        border-radius: 4px;
-        border-color: var(--accent);
-        box-shadow: inset 2px 0 0 var(--accent);
-        color: #1b2124;
+        border-color: rgb(0 0 0 / 45%);
+        box-shadow:
+          inset 0 0 0 1px rgb(0 0 0 / 45%),
+          0 1px 0 rgb(0 0 0 / 12%),
+          0 3px 8px rgb(0 0 0 / 40%);
       }
 
       #list li .hall {
@@ -966,36 +992,100 @@
         color: #14181b;
       }
 
-      /* Website link in the expanded entry. URLs are long, so let them break
-         anywhere rather than overflow the narrow panel. */
+      /* Game buttons in the expanded entry: a compact 2x2 grid of brass
+         buttons (3-cushion and sagu, alone and against an opponent). */
+      #list li .details .plays {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      #list li .details .play {
+        display: block;
+        flex: 0 0 auto;
+        padding: 2px 7px;
+        border: 1px solid var(--gold-edge);
+        border-radius: 4px;
+        background-color: var(--gold);
+        background-image: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 14%) 0%,
+          rgb(255 255 255 / 3%) 48%,
+          rgb(0 0 0 / 12%) 100%
+        );
+        box-shadow: 0 1px 0 var(--gold-edge);
+        color: #191c1e;
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background-color 0.12s ease,
+          box-shadow 0.08s ease,
+          transform 0.06s ease;
+      }
+
+      #list li .details .play:hover,
+      #list li .details .play:focus-visible {
+        background-color: var(--gold-hover);
+      }
+
+      #list li .details .play:active {
+        background-color: var(--gold-hover);
+        background-image: none;
+        box-shadow:
+          0 0 0 var(--gold-edge),
+          inset 0 1px 3px rgb(0 0 0 / 20%);
+        transform: translateY(1px);
+      }
+
+      /* Link buttons in the expanded entry: small pills that show the Korean
+         name of the target, not the URL. A missing link hides its button. */
+      #list li .details .site-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
       #list li .details .site {
-        color: #1a4f94;
-        overflow-wrap: anywhere;
+        display: inline-block;
+        padding: 2px 8px;
+        border: 1px solid rgb(0 0 0 / 22%);
+        border-radius: 4px;
+        background-color: rgb(255 255 255 / 45%);
+        color: #14181b;
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-decoration: none;
+        white-space: nowrap;
       }
 
       #list li .details .site:hover {
-        text-decoration: underline;
+        background-color: rgb(255 255 255 / 80%);
       }
 
-      /* position: relative anchors the story panel and its link overlay, which
-         are children of the map container rather than Leaflet panes.
+      /* position: relative anchors Leaflet inside the map container.
 
          isolation is load-bearing rather than cosmetic: #map carries no
-         z-index, so without it Leaflet's panes (200-700) and the story panel
-         (810) were weighed against the page's other children in the root
-         stacking context — and there the sticky top bar sits at z-index 2. A
-         child can never paint above its own stacking context, so the bar's
-         chat popover came out behind the tiles and the story panel. Isolated,
-         the map and all of its chrome paint as one layer under the bar, which
-         keeps the popover in front and also stops the tiles sliding over the
-         bar when the page scrolls. */
+         z-index, so without it Leaflet's panes (200-700) were weighed against
+         the page's other children in the root stacking context — and there the
+         sticky top bar sits at z-index 2. A child can never paint above its
+         own stacking context, so the bar's chat popover came out behind the
+         tiles. Isolated, the map and all of its chrome paint as one layer
+         under the bar, which keeps the popover in front and also stops the
+         tiles sliding over the bar when the page scrolls. */
       #map {
         position: relative;
         isolation: isolate;
-        flex: 1 1 auto;
+        flex: 1 1 100%;
+        width: 100%;
         min-height: 0;
         overflow: hidden;
-        border-radius: 0 11px 11px 0;
+        border-radius: 0;
       }
 
       .leaflet-container {
@@ -1115,80 +1205,6 @@
         background: #9acd32;
       }
 
-      /* Story panel for the selected club: pinned to the map's bottom right,
-         clear of Leaflet's attribution. Hidden until a club is selected,
-         which puts has-selection on the map container. Clubs without a story
-         still get the panel — a title and the play button. */
-      #story {
-        position: absolute;
-        right: 10px;
-        bottom: 28px;
-        z-index: 810;
-        display: none;
-        width: 22.5rem;
-        max-width: calc(100% - 20px);
-        max-height: 55%;
-        overflow-y: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        padding: 12px 14px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: linear-gradient(
-          180deg,
-          rgb(31 36 39 / 96%),
-          rgb(25 28 30 / 96%)
-        );
-        box-shadow:
-          0 14px 28px -14px rgb(0 0 0 / 85%),
-          0 2px 6px rgb(0 0 0 / 45%),
-          inset 0 1px 0 rgb(255 255 255 / 8%),
-          inset 0 -1px 0 rgb(0 0 0 / 35%);
-      }
-
-      #story::-webkit-scrollbar {
-        display: none;
-      }
-
-      #story h2 {
-        margin: 0 0 4px;
-        color: var(--text);
-        font-size: 0.92rem;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        line-height: 1.3;
-      }
-
-      #story p {
-        margin: 0;
-        color: var(--text-soft);
-        font-size: 0.79rem;
-        line-height: 1.55;
-      }
-
-      /* Bezier link from the panel back to the club's dot. It draws above the
-         markers but under Leaflet's labels, and never eats a map drag. */
-      #story-link {
-        position: absolute;
-        inset: 0;
-        z-index: 620;
-        display: none;
-        overflow: visible;
-        pointer-events: none;
-      }
-
-      #story-link path {
-        fill: none;
-        stroke: var(--accent);
-        stroke-dasharray: 5 4;
-        stroke-width: 1.5;
-      }
-
-      #map.has-selection #story,
-      #map.has-selection #story-link {
-        display: block;
-      }
-
       /* Leaflet's chrome defaults to light; darken it to sit on the dark tiles.
          Its own attribution rule is `.leaflet-container .leaflet-control-
          attribution` — a white 80% box — so a bare `.leaflet-control-
@@ -1225,9 +1241,9 @@
         color: #fff;
       }
 
-      /* The directory's three links join the sheet's `a` ladder here, between
-         the chrome above and `#story p a` below: every `a` rule needs
-         ascending specificity (stylelint no-descending-specificity). */
+      /* The directory's three links join the sheet's `a` ladder here: every
+         `a` rule needs ascending specificity (stylelint
+         no-descending-specificity). */
       .clubs-panel .club-meta a,
       .clubs-panel .club-story a,
       .clubs-panel .clubs-help a {
@@ -1248,63 +1264,6 @@
       .clubs-panel .clubs-help a:hover {
         color: var(--accent-hover);
         text-decoration-color: currentcolor;
-      }
-
-      /* Scoped to the prose: the game buttons below are links too, and must
-         not inherit the accent link colour onto their brass background. It
-         sits after the Leaflet chrome on purpose: every `a` rule in this
-         sheet needs ascending specificity (stylelint no-descending-specificity). */
-      #story p a {
-        color: var(--accent);
-      }
-
-      /* Four game buttons in a 2x2 grid: 3-cushion and sagu, each alone and
-         against an opponent. They take the page's warm brass with the slight
-         top-to-bottom bevel used by the lobby's challenge buttons. */
-      #story .story-games {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-        margin-top: 9px;
-      }
-
-      #story .story-games a {
-        display: block;
-        padding: 8px 6px;
-        border: 1px solid var(--gold-edge);
-        border-radius: 4px;
-        background-color: var(--gold);
-        background-image: linear-gradient(
-          180deg,
-          rgb(255 255 255 / 14%) 0%,
-          rgb(255 255 255 / 3%) 48%,
-          rgb(0 0 0 / 12%) 100%
-        );
-        box-shadow: 0 1px 0 var(--gold-edge);
-        color: #191c1e;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        text-align: center;
-        text-decoration: none;
-        transition:
-          background-color 0.12s ease,
-          box-shadow 0.08s ease,
-          transform 0.06s ease;
-      }
-
-      #story .story-games a:hover,
-      #story .story-games a:focus-visible {
-        background-color: var(--gold-hover);
-      }
-
-      #story .story-games a:active {
-        background-color: var(--gold-hover);
-        background-image: none;
-        box-shadow:
-          0 0 0 var(--gold-edge),
-          inset 0 1px 3px rgb(0 0 0 / 20%);
-        transform: translateY(1px);
       }
 
       /* One ring for everything a keyboard can land on: rows and labels are
@@ -1338,7 +1297,9 @@
           rgb(255 255 255 / 3%) 48%,
           rgb(0 0 0 / 12%) 100%
         );
-        box-shadow: 0 1px 0 var(--key-edge);
+        box-shadow:
+          0 1px 0 var(--key-edge),
+          0 3px 8px rgb(0 0 0 / 40%);
         color: var(--gold);
         font-family: inherit;
         font-size: 0.78rem;
@@ -1566,7 +1527,7 @@
         .add-club-open,
         #add-club-close,
         #list li,
-        .story-games a,
+        #list li .details .play,
         .add-club-actions button,
         .clubs-more summary {
           transition: none;
@@ -1586,34 +1547,11 @@
           font-size: 1.2rem;
         }
 
-        /* On a narrow screen the two panels stack, and the chrome above and
-           below is smaller, so main gets its own cap. Same contract as on a
-           desktop: the map is fully on screen and the list scrolls inside
-           the panel. */
+        /* On a narrow screen the chrome above and below is smaller, so main
+           gets its own cap. The map and the floating list keep the same
+           layout as on a desktop. */
         :root {
           --chrome: 10.75rem;
-        }
-
-        main {
-          flex-direction: column;
-        }
-
-        .side-panel {
-          width: 100%;
-          border-right: none;
-          border-bottom: 1px solid var(--border-light);
-          border-radius: 11px 11px 0 0;
-        }
-
-        #list {
-          width: 100%;
-          max-height: 25vh;
-        }
-
-        #map {
-          flex: 1 1 auto;
-          min-height: 0;
-          border-radius: 0 0 11px 11px;
         }
 
         .clubs-panel {
@@ -1666,24 +1604,7 @@
           내 당구장 추가 +
         </button>
       </div>
-      <div id="map">
-        <div id="story">
-          <!-- The heading is only ever seen before a club is picked (the panel is
-               hidden until then); select() replaces it with the club's English
-               name, which it tags lang="en" for. -->
-          <h2 id="story-title">스토리</h2>
-          <p id="story-text"></p>
-          <div class="story-games">
-            <a id="story-play-threecushion" href="../">3쿠션 (11점)</a>
-            <a id="story-play-sagu" href="../">사구 (5점)</a>
-            <a id="story-play-threecushion-vs" href="../"> 3쿠션 대전 (×10) </a>
-            <a id="story-play-sagu-vs" href="../">사구 대전 (×10)</a>
-          </div>
-        </div>
-        <svg id="story-link" aria-hidden="true">
-          <path />
-        </svg>
-      </div>
+      <div id="map"></div>
     </main>
 
     <!-- The hall directory: every club the map plots, as real HTML rather than
@@ -1739,23 +1660,23 @@
               <dd data-field="rank">1</dd>
               <dt>Maps name</dt>
               <dd data-field="mapsName">까치당구클럽</dd>
-              <dt>YouTube</dt>
+              <dt>유튜브</dt>
               <dd data-field="youtube">
                 <a href="https://www.youtube.com/@kkachisanteam"
                   >까치산팀 당구TV</a
                 >
               </dd>
-              <dt>Website</dt>
+              <dt>웹사이트</dt>
               <dd data-field="website">
                 <a href="https://www.youtube.com/@kkachisanteam"
                   >https://www.youtube.com/@kkachisanteam</a
                 >
               </dd>
-              <dt>Google Maps</dt>
+              <dt>지도</dt>
               <dd data-field="googleMaps">
                 <a
                   href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF08FB7edfDURRb0FaSs79GY?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
-                  >Google Maps</a
+                  >지도</a
                 >
               </dd>
               <dt>Ward</dt>
@@ -1792,25 +1713,25 @@
             <dl class="club-meta">
               <dt>Rank</dt>
               <dd data-field="rank">2</dd>
-              <dt>YouTube</dt>
+              <dt>유튜브</dt>
               <dd data-field="youtube">
                 <a
                   href="https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q"
                   >용인4구당구TV</a
                 >
               </dd>
-              <dt>Website</dt>
+              <dt>웹사이트</dt>
               <dd data-field="website">
                 <a
                   href="https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q"
                   >https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q</a
                 >
               </dd>
-              <dt>Google Maps</dt>
+              <dt>지도</dt>
               <dd data-field="googleMaps">
                 <a
                   href="https://www.google.com/maps/search/?api=1&amp;query=37.2886073807126,127.111193642652"
-                  >Google Maps</a
+                  >지도</a
                 >
               </dd>
               <dt>Ward</dt>
@@ -1849,24 +1770,24 @@
               <dd data-field="rank">3</dd>
               <dt>Maps name</dt>
               <dd data-field="mapsName">(SM)당구클럽</dd>
-              <dt>YouTube</dt>
+              <dt>유튜브</dt>
               <dd data-field="youtube">
                 <a href="https://www.youtube.com/@DAGACHI_TV"
                   >SM당구 DAGACHI TV</a
                 >
               </dd>
-              <dt>Website</dt>
+              <dt>웹사이트</dt>
               <dd data-field="website">
                 <a
                   href="http://www.billiboard.co.kr/web/club/detail.asp?ComCode=C03257"
                   >http://www.billiboard.co.kr/web/club/detail.asp?ComCode=C03257</a
                 >
               </dd>
-              <dt>Google Maps</dt>
+              <dt>지도</dt>
               <dd data-field="googleMaps">
                 <a
                   href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrfIWkHx7ezURfD3xKGqx2hU?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
-                  >Google Maps</a
+                  >지도</a
                 >
               </dd>
               <dt>Ward</dt>
@@ -1906,24 +1827,24 @@
               <dd data-field="rank">4</dd>
               <dt>Maps name</dt>
               <dd data-field="mapsName">라이온당구장</dd>
-              <dt>YouTube</dt>
+              <dt>유튜브</dt>
               <dd data-field="youtube">
                 <a href="https://www.youtube.com/@황제스킬4구당구TV"
                   >황제스킬4구당구TV</a
                 >
               </dd>
-              <dt>Website</dt>
+              <dt>웹사이트</dt>
               <dd data-field="website">
                 <a
                   href="https://www.daangn.com/kr/local-profile/%EB%9D%BC%EC%9D%B4%EC%98%A8-%EB%8B%B9%EA%B5%AC%EC%9E%A5-i6sr53uab2u4"
                   >https://www.daangn.com/kr/local-profile/라이온-당구장-i6sr53uab2u4</a
                 >
               </dd>
-              <dt>Google Maps</dt>
+              <dt>지도</dt>
               <dd data-field="googleMaps">
                 <a
                   href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWWuejiHnZTURTkdHQrv18Zw?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
-                  >Google Maps</a
+                  >지도</a
                 >
               </dd>
               <dt>Ward</dt>
@@ -1962,23 +1883,23 @@
               <dd data-field="rank">5</dd>
               <dt>Maps name</dt>
               <dd data-field="mapsName">스카이당구장</dd>
-              <dt>YouTube</dt>
+              <dt>유튜브</dt>
               <dd data-field="youtube">
                 <a href="https://www.youtube.com/@한마음4구"
                   >대경 한마음 4구 TV</a
                 >
               </dd>
-              <dt>Website</dt>
+              <dt>웹사이트</dt>
               <dd data-field="website">
                 <a href="https://m.place.naver.com/place/1852911708/home"
                   >https://m.place.naver.com/place/1852911708/home</a
                 >
               </dd>
-              <dt>Google Maps</dt>
+              <dt>지도</dt>
               <dd data-field="googleMaps">
                 <a
                   href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJX1tvUPzvZTURQSQsCYCx7mY?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
-                  >Google Maps</a
+                  >지도</a
                 >
               </dd>
               <dt>Ward</dt>
@@ -2126,8 +2047,9 @@
         </div>
       </form>
       <div class="add-club-success" id="add-club-success" hidden>
-        <p lang="en" role="status">
-          Your club will be added once verified. It may take a few days.
+        <p role="status">
+          당구장 정보를 나눠 주셔서 고마워요! 검토 후 목록에 추가됩니다. 며칠
+          정도 걸릴 수 있어요.
         </p>
         <div class="add-club-actions">
           <button type="button" class="add-club-submit" id="add-club-done">
@@ -2142,25 +2064,25 @@
       // — rather than a script array, so a crawler that runs no script still
       // reads every name, address, opening time and story. The map, the side
       // list and the story panel are all built from that markup.
-      const clubElements = document.querySelectorAll("#clubs .club");
+      const clubElements = document.querySelectorAll("#clubs .club")
 
       // One field of a hall's directory entry, found by its data-field hook; an
       // empty string when the club has no such field.
       function hallField(club, name) {
-        const node = club.querySelector('[data-field="' + name + '"]');
+        const node = club.querySelector('[data-field="' + name + '"]')
         // Runs of whitespace collapse to one space on read: the markup wraps
         // long fields across lines.
-        return node ? node.textContent.replace(/\s+/g, " ").trim() : "";
+        return node ? node.textContent.replace(/\s+/g, " ").trim() : ""
       }
 
       const halls = Array.from(clubElements, function (club) {
         function linkHref(field) {
           const link = club.querySelector(
-            '[data-field="' + field + '"] a[href]',
-          );
-          return link ? link.getAttribute("href") : "";
+            '[data-field="' + field + '"] a[href]'
+          )
+          return link ? link.getAttribute("href") : ""
         }
-        const story = club.querySelector(".club-story");
+        const story = club.querySelector(".club-story")
         return {
           id: club.dataset.id,
           rank: Number(club.dataset.rank),
@@ -2198,8 +2120,8 @@
           story: story
             ? story.innerHTML.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ")
             : "",
-        };
-      });
+        }
+      })
 
       // Points come from one GET on page load. There is no polling. Only the
       // clubs in the HTML above exist in halls, so data for any other club id
@@ -2208,33 +2130,33 @@
         window.location.hostname === "localhost" ||
         window.location.hostname === "127.0.0.1"
           ? ""
-          : "https://billiards-network.onrender.com";
+          : "https://billiards-network.onrender.com"
 
       function fetchClubPoints() {
         return fetch(API_BASE + "/api/clubs/points", { mode: "cors" })
           .then(function (response) {
-            return response.ok ? response.json() : null;
+            return response.ok ? response.json() : null
           })
           .then(function (data) {
             const clubs =
               data && data.clubs && typeof data.clubs === "object"
                 ? data.clubs
-                : {};
+                : {}
             halls.forEach(function (hall) {
               const rec = Object.prototype.hasOwnProperty.call(clubs, hall.id)
                 ? clubs[hall.id]
-                : null;
-              hall.points = rec ? Number(rec.points) || 0 : 0;
-              hall.visitors = rec ? Number(rec.visits) || 0 : 0;
-            });
+                : null
+              hall.points = rec ? Number(rec.points) || 0 : 0
+              hall.visitors = rec ? Number(rec.visits) || 0 : 0
+            })
             // The list runs in points order: the highest-scoring club first.
             halls.sort(function (a, b) {
-              return b.points - a.points;
-            });
+              return b.points - a.points
+            })
           })
           .catch(function (e) {
-            console.log("map: could not read club points", e);
-          });
+            console.log("map: could not read club points", e)
+          })
       }
 
       // Markers are HTML divIcons (see .hall-dot) so the star keeps a constant
@@ -2246,11 +2168,11 @@
         className: "hall-dot",
         iconSize: [32, 32],
         iconAnchor: [16, 16],
-      });
+      })
 
       // CARTO's free API key serves raster tiles up to zoom 18; deeper tiles
       // return HTTP 403 ("Forbidden: raster tiles are available up to zoom 18").
-      const maxTileZoom = 18;
+      const maxTileZoom = 18
 
       const map = L.map("map", {
         maxZoom: maxTileZoom,
@@ -2267,9 +2189,9 @@
         // can be given Korean accessible names: the defaults are the English
         // "Zoom in"/"Zoom out", which the page's language would mispronounce.
         zoomControl: false,
-      }).setView([36.5, 127.8], 7);
+      }).setView([36.5, 127.8], 7)
 
-      L.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소" }).addTo(map);
+      L.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소" }).addTo(map)
 
       // CARTO "Dark Matter" tiles, so the map matches the dark page. The
       // keyless dark_all URL only returns a watermark placeholder, hence the key.
@@ -2279,240 +2201,186 @@
           maxZoom: maxTileZoom,
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        },
-      ).addTo(map);
+        }
+      ).addTo(map)
 
       // The directory at the foot of the page folds out in the page's flow,
       // which takes height off this container. Leaflet only re-measures its
       // container on a window resize, so re-measure here too and the map
       // redraws to the size the fold leaves it.
-      const clubs = document.getElementById("clubs");
+      const clubs = document.getElementById("clubs")
       clubs.addEventListener("toggle", function () {
-        map.invalidateSize();
-      });
+        map.invalidateSize()
+      })
 
       // The tagline's help button. The instructions sit inside the folded
       // directory, so opening the dropdown is what puts them in the page's flow;
       // the section is then scrolled to and focused (it carries tabindex="-1"),
       // so a keyboard visitor picks up where the page just moved them.
-      const instructions = document.getElementById("instructions");
+      const instructions = document.getElementById("instructions")
       document.getElementById("help").addEventListener("click", function () {
-        clubs.open = true;
+        clubs.open = true
         // A visitor who asked for less motion gets the jump without the glide.
-        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
         instructions.scrollIntoView({
           block: "start",
           behavior: motion.matches ? "auto" : "smooth",
-        });
-        instructions.focus({ preventScroll: true });
-      });
+        })
+        instructions.focus({ preventScroll: true })
+      })
 
-      const list = document.getElementById("list");
-      const markers = {};
+      const list = document.getElementById("list")
+      const markers = {}
 
-      // The panel and its link live in the map container rather than in a
-      // Leaflet pane, so the panes can animate underneath without moving them.
-      const storyPanel = document.getElementById("story");
-      const storyTitle = document.getElementById("story-title");
-      const storyText = document.getElementById("story-text");
-      const storyGames = [
+      // The four games each club can start, shown as small buttons inside the
+      // club's expanded list item.
+      const games = [
         {
-          el: document.getElementById("story-play-threecushion"),
           ruleType: "threecushion",
           raceTo: 11,
           opponent: false,
+          label: "3쿠션 (11점)",
         },
         {
-          el: document.getElementById("story-play-sagu"),
           ruleType: "sagu",
           raceTo: 5,
           opponent: false,
+          label: "사구 (5점)",
         },
         {
-          el: document.getElementById("story-play-threecushion-vs"),
           ruleType: "threecushion",
           raceTo: 11,
           opponent: true,
+          label: "3쿠션 대전 (×10)",
         },
         {
-          el: document.getElementById("story-play-sagu-vs"),
           ruleType: "sagu",
           raceTo: 5,
           opponent: true,
+          label: "사구 대전 (×10)",
         },
-      ];
-      const storyLink = document.getElementById("story-link");
-      const storyPath = storyLink.querySelector("path");
+      ]
 
-      // The panel is a child of the map container, so its pointer events reached
-      // Leaflet's drag handler — and a drag turns text selection off for the
-      // whole document as it starts (Draggable._onDown calls disableTextSelection
-      // before the browser can open a selection), which is why nothing in a
-      // story could be selected. Leaflet's own popup keeps its events to itself
-      // for the same reason, so do the same here: the story then selects and
-      // copies like any other page text, dragging in it no longer pans the map,
-      // and a wheel over it scrolls the story instead of zooming the map.
-      L.DomEvent.disableClickPropagation(storyPanel);
-      L.DomEvent.disableScrollPropagation(storyPanel);
-
-      // The club whose panel is on screen, or null before anything is picked.
-      let selectedHall = null;
-
-      // A cubic bezier from the club's dot to the top edge of the panel. It
-      // leaves the dot horizontally and arrives vertically, so it reads as a
-      // connector rather than a straight line across the map. It starts at the
-      // club's own point — the middle of its star — with no dot of its own, so
-      // the first dashes sit inside the hollow glyph.
-      function drawStoryLink() {
-        if (!selectedHall) {
-          return;
+      // Each game button carries the club id and name so the game can hand
+      // them straight back (?club=) and the star can be filled when the race
+      // target is reached; clubName is the label the game puts on the wall
+      // plaque as "player @ club". window.mapGameUrl (from the deferred
+      // map.js module) adds the user's stored userId, userName, lod, flip and
+      // custom.* settings. custom.emoji defaults to 🇰🇷 so the wall portrait
+      // shows the Korea flag regardless of the player's locale, unless the
+      // club carries its own data-emoji; a data-table-size, when present, is
+      // sent as a real game option.
+      function gameHref(game, hall) {
+        if (window.mapGameUrl) {
+          return window.mapGameUrl({
+            ruleType: game.ruleType,
+            raceTo: game.raceTo,
+            opponent: game.opponent,
+            clubId: hall.id,
+            clubJapaneseName: hall.name,
+            emoji: hall.emoji,
+            tableSize: hall.tableSize,
+          })
         }
-        const point = map.latLngToContainerPoint([
-          selectedHall.lat,
-          selectedHall.lng,
-        ]);
-        const box = map.getContainer().getBoundingClientRect();
-        const panel = storyPanel.getBoundingClientRect();
-        const x = panel.left - box.left + panel.width / 2;
-        const y = panel.top - box.top;
-        const dx = x - point.x;
-        const dy = y - point.y;
-
-        storyPath.setAttribute(
-          "d",
-          `M ${point.x} ${point.y} C ${point.x + dx * 0.5} ${point.y} ${x} ${y - dy * 0.5} ${x} ${y}`,
-        );
+        // map.js not yet loaded (first paint, slow load): fall back to the
+        // bare URL; the links are filled again when select() runs.
+        const plaqueEmoji = hall.emoji || "\u{1F1F0}\u{1F1F7}"
+        return (
+          "../?ruletype=" +
+          game.ruleType +
+          "&raceTo=" +
+          game.raceTo +
+          (hall.tableSize
+            ? "&tableSize=" + encodeURIComponent(hall.tableSize)
+            : "") +
+          (game.opponent
+            ? "&first=true&bot=TheFarJaw&tableId=bot-" +
+              Math.random().toString(36).slice(2, 4)
+            : "") +
+          "&club=" +
+          encodeURIComponent(hall.id) +
+          "&clubName=" +
+          encodeURIComponent(hall.name) +
+          "&custom.emoji=" +
+          encodeURIComponent(plaqueEmoji)
+        )
       }
 
-      // The dot travels with the map while the panel stays put, so the curve is
-      // recomputed on every change of view. The end events matter too: the last
-      // step of a flyTo is a CSS zoom animation, under which a fresh
-      // latLngToContainerPoint would not match the dot on screen.
-      map.on("move zoom viewreset resize moveend zoomend", drawStoryLink);
+      function updateGameLinks(item, hall) {
+        if (!item) {
+          return
+        }
+        item.querySelectorAll(".play").forEach(function (link) {
+          const game = games[Number(link.dataset.game)]
+          if (game) {
+            link.href = gameHref(game, hall)
+          }
+        })
+      }
 
-      // Where a hall's star should sit after the zoom: a third of the way in
-      // from the map's left and top rather than under the panel's centre.
-      // Centring put the star behind the story panel on a phone, where that
-      // panel is nearly full width. The panel is pinned to the bottom right and
-      // never taller than 55% of the map, so its top edge sits at 45% of the
-      // map's height less the 26px it keeps off the bottom — clear of a star a
-      // third of the way down on any map taller than about 225px. Leaflet
-      // centres a view on a latlng, so the point to centre on is the star
-      // itself pushed a sixth of the container's width and height down and to
-      // the right.
+      // Where a hall's star should sit after the zoom: in the middle of the
+      // map area that is not covered by the floating list on the left, and a
+      // third of the way down. Leaflet centres a view on a latlng, so the
+      // point to centre on is the star pushed left by half the list's width
+      // and down by a sixth of the container's height, which puts the star
+      // right of the view centre on screen.
       function starViewPoint(hall) {
-        const size = map.getSize();
-        const point = map.project([hall.lat, hall.lng], maxTileZoom);
+        const size = map.getSize()
+        const sidePanel = document.querySelector(".side-panel")
+        const listWidth = sidePanel
+          ? sidePanel.getBoundingClientRect().width
+          : 0
+        const point = map.project([hall.lat, hall.lng], maxTileZoom)
         return map.unproject(
-          point.add(L.point(size.x / 6, size.y / 6)),
-          maxTileZoom,
-        );
+          point.add(L.point(-listWidth / 2, size.y / 6)),
+          maxTileZoom
+        )
       }
 
       function select(id, pan) {
         list.querySelectorAll("li").forEach(function (item) {
-          item.classList.toggle("active", item.dataset.id === id);
-        });
+          item.classList.toggle("active", item.dataset.id === id)
+        })
         Object.keys(markers).forEach(function (mid) {
-          markers[mid].getElement().classList.toggle("is-chosen", mid === id);
-        });
+          markers[mid].getElement().classList.toggle("is-chosen", mid === id)
+        })
 
-        const item = list.querySelector('li[data-id="' + id + '"]');
+        const item = list.querySelector('li[data-id="' + id + '"]')
         if (item) {
-          item.scrollIntoView({ block: "nearest" });
+          item.scrollIntoView({ block: "nearest" })
         }
 
         const hall = halls.find(function (h) {
-          return h.id === id;
-        });
-
-        // Every club opens the panel: the title and the play button are always
-        // useful, so a club without a story simply gets no prose between them.
-        selectedHall = hall;
-        map.getContainer().classList.add("has-selection");
-        // The club names stay English (only the prose is Japanese), so the
-        // heading they land in carries its own language.
-        storyTitle.textContent = hall.name;
-        storyTitle.lang = "ko";
-        // Stories are local, trusted data and may carry a link, so they are
-        // rendered as HTML rather than text — empty for a club without one.
-        storyText.innerHTML = hall.story || "";
-        // Each game button carries the club id and name so the game can hand
-        // them straight back (?club=) and the star can be filled when the race
-        // target is reached; clubName is the label the game puts on the wall
-        // plaque as "player @ club". window.mapGameUrl (from the deferred
-        // map.js module) adds the user's stored userId, userName, lod, flip and
-        // custom.* settings. custom.emoji defaults to 🇯🇵 so the wall portrait
-        // shows the Japan flag regardless of the player's locale, unless the
-        // club carries its own data-emoji; a data-table-size, when present, is
-        // sent as a real game option.
-        const plaqueEmoji = hall.emoji || "\u{1F1EF}\u{1F1F5}";
-        storyGames.forEach(function (game) {
-          if (window.mapGameUrl) {
-            game.el.href = window.mapGameUrl({
-              ruleType: game.ruleType,
-              raceTo: game.raceTo,
-              opponent: game.opponent,
-              clubId: hall.id,
-              clubJapaneseName: hall.name,
-              emoji: hall.emoji,
-              tableSize: hall.tableSize,
-            });
-          } else {
-            // map.js not yet loaded (first paint, slow load): fall back to the
-            // bare URL; the module will update the panel href when select() is
-            // called again, or the user will navigate with the fallback.
-            game.el.href =
-              "../?ruletype=" +
-              game.ruleType +
-              "&raceTo=" +
-              game.raceTo +
-              (hall.tableSize
-                ? "&tableSize=" + encodeURIComponent(hall.tableSize)
-                : "") +
-              (game.opponent
-                ? "&first=true&bot=TheFarJaw&tableId=bot-" +
-                  Math.random().toString(36).slice(2, 8)
-                : "") +
-              "&club=" +
-              encodeURIComponent(hall.id) +
-              "&clubName=" +
-              encodeURIComponent(hall.name) +
-              "&custom.emoji=" +
-              encodeURIComponent(plaqueEmoji);
-          }
-        });
-        drawStoryLink();
+          return h.id === id
+        })
+        updateGameLinks(item, hall)
 
         if (pan) {
-          map.flyTo(starViewPoint(hall), maxTileZoom, { duration: 0.8 });
+          map.flyTo(starViewPoint(hall), maxTileZoom, { duration: 0.8 })
         }
       }
 
       // A cleared club comes back from the game as ?club=<id>&won=1 on this
       // page's URL. The ids are persisted so every completed club keeps its
       // filled star on later visits.
-      const STORAGE_KEY = "map:visited";
-      const query = new URLSearchParams(window.location.search);
-      const visited = new Set();
+      const STORAGE_KEY = "map:visited"
+      const query = new URLSearchParams(window.location.search)
+      const visited = new Set()
       try {
         JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach(
           function (id) {
-            visited.add(id);
-          },
-        );
+            visited.add(id)
+          }
+        )
       } catch (e) {
-        console.log("map: could not read visited clubs", e);
+        console.log("map: could not read visited clubs", e)
       }
       if (query.get("won") === "1" && query.get("club")) {
-        visited.add(query.get("club"));
+        visited.add(query.get("club"))
         try {
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(Array.from(visited)),
-          );
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(visited)))
         } catch (e) {
-          console.log("map: could not save visited clubs", e);
+          console.log("map: could not save visited clubs", e)
         }
       }
 
@@ -2520,18 +2388,18 @@
       // load. The golden angle steps the hue per row so neighbours never land
       // on the same colour, and a random start makes the whole set new every
       // visit.
-      const pillHue = Math.random() * 360;
+      const pillHue = Math.random() * 360
 
       // Build the list and the map markers after the points request settles,
       // so the rows never show stale HTML values.
       function buildHalls() {
         halls.forEach(function (hall, index) {
-          const item = document.createElement("li");
-          item.dataset.id = hall.id;
+          const item = document.createElement("li")
+          item.dataset.id = hall.id
           item.style.setProperty(
             "--pill",
-            "hsl(" + Math.round((pillHue + index * 137.5) % 360) + " 70% 82%)",
-          );
+            "hsl(" + Math.round((pillHue + index * 137.5) % 360) + " 70% 82%)"
+          )
           item.innerHTML = `
           <span class="hall">
             <b lang="ko">${hall.name}</b>
@@ -2544,44 +2412,54 @@
           <dl class="details">
             <dt>주소</dt>
             <dd lang="ko">${hall.address}</dd>
-            <dt>목표</dt>
-            <dd lang="en">${hall.raceTo} points</dd>
             <dt>방문자</dt>
             <dd>${hall.visitors}</dd>
             <dt>포인트</dt>
             <dd>${hall.points}</dd>
-            <dt>YouTube</dt>
-            <dd>
-              <a
-                class="site"
-                href="${hall.youtubeUrl}"
-                target="_blank"
-                rel="noopener"
-                >${hall.youtube}</a
-              >
-            </dd>
-            ${hall.website ? `<dt>Website</dt><dd><a class="site" href="${hall.website}" target="_blank" rel="noopener">${hall.website}</a></dd>` : ""}
-            <dt>Google Maps</dt>
-            <dd>
-              <a
-                class="site"
-                href="${hall.googleMapsUrl}"
-                target="_blank"
-                rel="noopener"
-                >Google Maps</a
-              >
+            ${
+              hall.youtubeUrl || hall.website || hall.googleMapsUrl
+                ? `<dt>링크</dt>
+            <dd class="site-links">
+              ${
+                hall.youtubeUrl
+                  ? `<a class="site" href="${hall.youtubeUrl}" target="_blank" rel="noopener">유튜브</a>`
+                  : ""
+              }
+              ${
+                hall.website
+                  ? `<a class="site" href="${hall.website}" target="_blank" rel="noopener">웹사이트</a>`
+                  : ""
+              }
+              ${
+                hall.googleMapsUrl
+                  ? `<a class="site" href="${hall.googleMapsUrl}" target="_blank" rel="noopener">지도</a>`
+                  : ""
+              }
+            </dd>`
+                : ""
+            }
+            <dt>게임</dt>
+            <dd class="plays">
+              ${games
+                .map(function (game, gameIndex) {
+                  return `<a class="play" data-game="${gameIndex}" href="${gameHref(game, hall)}">${game.label}</a>`
+                })
+                .join("")}
             </dd>
           </dl>
-        `;
-          item.addEventListener("click", function () {
-            select(hall.id, true);
-          });
+        `
+          item.addEventListener("click", function (event) {
+            if (event.target.closest("a")) {
+              return
+            }
+            select(hall.id, true)
+          })
           // The hollow/filled star pair is the progress hook: both the side-list
           // row and the map marker fill once the club's challenge is completed.
           // `visited` holds every club id recorded in localStorage above.
-          hall.visited = visited.has(hall.id);
-          item.classList.toggle("is-visited", Boolean(hall.visited));
-          list.appendChild(item);
+          hall.visited = visited.has(hall.id)
+          item.classList.toggle("is-visited", Boolean(hall.visited))
+          list.appendChild(item)
 
           // The star outranks the whole Yamanote layer. The drawn line is a pane
           // below this one (overlay 400 against the marker pane's 600), but the
@@ -2592,24 +2470,24 @@
           const marker = L.marker([hall.lat, hall.lng], {
             icon: dotIcon,
             zIndexOffset: 10000,
-          }).addTo(map);
+          }).addTo(map)
           // Clicking the dot zooms to it, same as clicking its row in the panel.
           marker.addEventListener("click", function () {
-            select(hall.id, true);
-          });
+            select(hall.id, true)
+          })
           // Fill the map star for a completed club, the marker's half of the same
           // visited state the row above carries.
-          const star = marker.getElement();
+          const star = marker.getElement()
           if (star) {
             // Leaflet gives an interactive marker role="button", but no name, so
             // name it with the club it selects. The club names are English on a
             // Japanese page, so the element is tagged lang="en" for the reader.
-            star.setAttribute("aria-label", hall.name);
-            star.lang = "ko";
-            star.classList.toggle("is-visited", Boolean(hall.visited));
+            star.setAttribute("aria-label", hall.name)
+            star.lang = "ko"
+            star.classList.toggle("is-visited", Boolean(hall.visited))
           }
-          markers[hall.id] = marker;
-        });
+          markers[hall.id] = marker
+        })
 
         // The rows above are what decides this container's height — on a phone the
         // list takes its 25vh cap and the map gives it up — but the map was built
@@ -2620,147 +2498,147 @@
         // so a star framed a third of the way down lands at 247px — the middle of
         // the map — instead of 176px. Re-measure now the rows are in the page; the
         // pan keeps the view where it was.
-        map.invalidateSize();
+        map.invalidateSize()
 
-        // Hand focus back to the club the game was started from, so its panel and
-        // (on a win) its freshly filled star are on screen immediately.
-        const returnClub = query.get("club");
+        // Hand focus back to the club the game was started from, so its expanded
+        // row and (on a win) its freshly filled star are on screen immediately.
+        const returnClub = query.get("club")
         if (
           returnClub &&
           halls.some(function (h) {
-            return h.id === returnClub;
+            return h.id === returnClub
           })
         ) {
-          select(returnClub, true);
+          select(returnClub, true)
         }
       }
 
-      fetchClubPoints().then(buildHalls);
+      fetchClubPoints().then(buildHalls)
 
       // Add-a-club modal: the form validates locally, shows inline messages
       // instead of browser popups, and posts one row to /api/clubs/pending.
-      const addClubDialog = document.getElementById("add-club");
-      const addClubForm = document.getElementById("add-club-form");
-      const addClubSuccess = document.getElementById("add-club-success");
-      const addClubSubmit = addClubForm.querySelector(".add-club-submit");
-      const clubNameInput = addClubForm.elements.clubName;
-      const clubUrlInput = addClubForm.elements.clubUrl;
-      const clubNameError = document.getElementById("club-name-error");
-      const clubUrlError = document.getElementById("club-url-error");
+      const addClubDialog = document.getElementById("add-club")
+      const addClubForm = document.getElementById("add-club-form")
+      const addClubSuccess = document.getElementById("add-club-success")
+      const addClubSubmit = addClubForm.querySelector(".add-club-submit")
+      const clubNameInput = addClubForm.elements.clubName
+      const clubUrlInput = addClubForm.elements.clubUrl
+      const clubNameError = document.getElementById("club-name-error")
+      const clubUrlError = document.getElementById("club-url-error")
       const addClubSubmitError = document.getElementById(
-        "add-club-submit-error",
-      );
+        "add-club-submit-error"
+      )
 
       function setFieldError(input, errorNode, message) {
-        errorNode.textContent = message;
-        errorNode.hidden = !message;
+        errorNode.textContent = message
+        errorNode.hidden = !message
         if (message) {
-          input.setAttribute("aria-invalid", "true");
+          input.setAttribute("aria-invalid", "true")
         } else {
-          input.removeAttribute("aria-invalid");
+          input.removeAttribute("aria-invalid")
         }
       }
 
       function showForm() {
-        addClubSuccess.hidden = true;
-        addClubForm.hidden = false;
-        setFieldError(clubNameInput, clubNameError, "");
-        setFieldError(clubUrlInput, clubUrlError, "");
-        addClubSubmitError.textContent = "";
-        addClubSubmitError.hidden = true;
+        addClubSuccess.hidden = true
+        addClubForm.hidden = false
+        setFieldError(clubNameInput, clubNameError, "")
+        setFieldError(clubUrlInput, clubUrlError, "")
+        addClubSubmitError.textContent = ""
+        addClubSubmitError.hidden = true
       }
 
       function closeAddClub() {
-        addClubDialog.close();
+        addClubDialog.close()
       }
 
       document
         .getElementById("add-club-open")
         .addEventListener("click", function () {
-          addClubForm.reset();
-          showForm();
-          addClubDialog.showModal();
-        });
+          addClubForm.reset()
+          showForm()
+          addClubDialog.showModal()
+        })
       document
         .getElementById("add-club-close")
-        .addEventListener("click", closeAddClub);
+        .addEventListener("click", closeAddClub)
       document
         .getElementById("add-club-cancel")
-        .addEventListener("click", closeAddClub);
+        .addEventListener("click", closeAddClub)
       document
         .getElementById("add-club-done")
-        .addEventListener("click", closeAddClub);
+        .addEventListener("click", closeAddClub)
 
-      [clubNameInput, clubUrlInput].forEach(function (input) {
+      ;[clubNameInput, clubUrlInput].forEach(function (input) {
         input.addEventListener("input", function () {
           setFieldError(
             input,
             input === clubNameInput ? clubNameError : clubUrlError,
-            "",
-          );
-        });
+            ""
+          )
+        })
         input.addEventListener("keydown", function (event) {
           if (event.key === "Enter" && !event.isComposing) {
-            event.preventDefault();
-            submitAddClub();
+            event.preventDefault()
+            submitAddClub()
           }
-        });
-      });
+        })
+      })
 
       async function submitAddClub() {
-        if (addClubSubmit.disabled) return;
-        const name = clubNameInput.value.trim();
-        const url = clubUrlInput.value.trim();
+        if (addClubSubmit.disabled) return
+        const name = clubNameInput.value.trim()
+        const url = clubUrlInput.value.trim()
         const nameMessage = !name
           ? "당구장 이름을 입력해 주세요."
           : name.length > 12
             ? "당구장 이름은 최대 12자까지 입력할 수 있습니다."
-            : "";
+            : ""
         const urlMessage = !url
           ? "당구장 URL을 입력해 주세요."
           : !/^https?:\/\/\S+$/i.test(url)
             ? "URL은 http:// 또는 https://로 시작해야 합니다."
-            : "";
-        setFieldError(clubNameInput, clubNameError, nameMessage);
-        setFieldError(clubUrlInput, clubUrlError, urlMessage);
+            : ""
+        setFieldError(clubNameInput, clubNameError, nameMessage)
+        setFieldError(clubUrlInput, clubUrlError, urlMessage)
         if (nameMessage) {
-          clubNameInput.focus();
-          return;
+          clubNameInput.focus()
+          return
         }
         if (urlMessage) {
-          clubUrlInput.focus();
-          return;
+          clubUrlInput.focus()
+          return
         }
-        addClubSubmitError.hidden = true;
-        addClubSubmit.disabled = true;
+        addClubSubmitError.hidden = true
+        addClubSubmit.disabled = true
         try {
           const response = await fetch(API_BASE + "/api/clubs/pending", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: name, url: url }),
-          });
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          addClubForm.hidden = true;
-          addClubSuccess.hidden = false;
-          document.getElementById("add-club-done").focus();
+          })
+          if (!response.ok) throw new Error("HTTP " + response.status)
+          addClubForm.hidden = true
+          addClubSuccess.hidden = false
+          document.getElementById("add-club-done").focus()
         } catch (e) {
           addClubSubmitError.textContent =
-            "요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.";
-          addClubSubmitError.hidden = false;
+            "요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요."
+          addClubSubmitError.hidden = false
         } finally {
-          addClubSubmit.disabled = false;
+          addClubSubmit.disabled = false
         }
       }
 
       addClubForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        submitAddClub();
-      });
+        event.preventDefault()
+        submitAddClub()
+      })
 
       addClubDialog.addEventListener("close", function () {
-        addClubForm.reset();
-        showForm();
-      });
+        addClubForm.reset()
+        showForm()
+      })
     </script>
 
     <script type="module" src="map.js"></script>
