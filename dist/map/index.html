@@ -1059,7 +1059,7 @@
         flex: 0 0 auto;
         flex-direction: column;
         gap: 3px;
-        width: 16.5rem;
+        width: 15rem;
         margin: 0;
         padding: 8px;
 
@@ -1077,34 +1077,38 @@
         display: none;
       }
 
+      /* Each row is a pastel pill whose colour the script picks at random on
+         load (the --pill custom property). The text is dark on light, so the
+         colours clear contrast against the pale backgrounds. */
       #list li {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 0.4rem;
-        padding: 8px 9px;
+        padding: 4px 12px;
         border: 1px solid transparent;
-        border-radius: 8px;
-        color: var(--muted);
+        border-radius: 4px;
+        background: var(--pill, var(--surface-2));
+        color: #394247;
         font-size: 0.82rem;
         cursor: pointer;
         transition:
           background-color 0.15s ease,
-          border-color 0.15s ease;
+          border-color 0.15s ease,
+          filter 0.15s ease;
       }
 
       #list li:hover {
-        background: var(--hover);
-        color: var(--text);
+        filter: brightness(0.95);
       }
 
       /* The chosen hall keeps a chalk-blue spine, so the row, the star on the
          map and the story panel all point at the same place. */
       #list li.active {
-        background: var(--surface-2);
-        border-color: var(--border);
+        border-radius: 4px;
+        border-color: var(--accent);
         box-shadow: inset 2px 0 0 var(--accent);
-        color: var(--text);
+        color: #1b2124;
       }
 
       #list li .hall {
@@ -1118,7 +1122,7 @@
          the rows short in a list that is only 25vh tall on a phone. */
       #list li b {
         display: block;
-        color: var(--text);
+        color: #14181b;
         font-size: 0.9rem;
         font-weight: 600;
         line-height: 1.1;
@@ -1129,7 +1133,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.4rem;
-        color: var(--muted);
+        color: #3f484d;
 
         /* Japanese name and ward line sits quieter than the hall name, and
            tight under it — see the row's own leadings above. */
@@ -1142,7 +1146,7 @@
          visited, which the localStorage record below applies on load. */
       #list li .star {
         flex: 0 0 auto;
-        color: #4e585c;
+        color: #4d585d;
         font-size: 0.95rem;
         line-height: 1;
       }
@@ -1165,7 +1169,7 @@
         gap: 3px 0.6rem;
         margin: 0;
         padding-top: 6px;
-        border-top: 1px solid var(--border-light);
+        border-top: 1px solid rgb(0 0 0 / 18%);
         font-size: 0.75rem;
         line-height: 1.45;
       }
@@ -1175,18 +1179,18 @@
       }
 
       #list li .details dt {
-        color: var(--muted);
+        color: #3f484d;
       }
 
       #list li .details dd {
         margin: 0;
-        color: var(--text);
+        color: #14181b;
       }
 
       /* Website link in the expanded entry. URLs are long, so let them break
          anywhere rather than overflow the narrow panel. */
       #list li .details .site {
-        color: var(--accent);
+        color: #1a4f94;
         overflow-wrap: anywhere;
       }
 
@@ -2592,20 +2596,20 @@
       // — rather than a script array, so a crawler that runs no script still
       // reads every name, address, opening time and story. The map, the side
       // list and the story panel are all built from that markup.
-      const clubElements = document.querySelectorAll("#clubs .club")
+      const clubElements = document.querySelectorAll("#clubs .club");
 
       // One field of a hall's directory entry, found by its data-field hook; an
       // empty string when the club has no such field.
       function hallField(club, name) {
-        const node = club.querySelector('[data-field="' + name + '"]')
+        const node = club.querySelector('[data-field="' + name + '"]');
         // Runs of whitespace collapse to one space on read: the markup wraps
         // long fields across lines.
-        return node ? node.textContent.replace(/\s+/g, " ").trim() : ""
+        return node ? node.textContent.replace(/\s+/g, " ").trim() : "";
       }
 
       const halls = Array.from(clubElements, function (club) {
-        const site = club.querySelector(".club-meta a[href]")
-        const story = club.querySelector(".club-story")
+        const site = club.querySelector(".club-meta a[href]");
+        const story = club.querySelector(".club-story");
         return {
           id: club.dataset.id,
           raceTo: Number(club.dataset.raceTo),
@@ -2633,8 +2637,8 @@
           story: story
             ? story.innerHTML.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ")
             : "",
-        }
-      })
+        };
+      });
 
       // The Yamanote line, baked from OpenStreetMap (relation 1972920, the outer
       // loop) rather than fetched at runtime, so the page stays static and the
@@ -2705,7 +2709,7 @@
         [35.64328, 139.74385],
         [35.63066, 139.73867],
         [35.62865, 139.73851],
-      ]
+      ];
 
       // The line's stations in route order: [English name, Japanese name, lat,
       // lng], read from the relation's stop nodes.
@@ -2740,7 +2744,7 @@
         ["Hamamatsucho", "浜松町", 35.65511, 139.75708],
         ["Tamachi", "田町", 35.64572, 139.7477],
         ["Takanawa Gateway", "高輪ゲートウェイ", 35.63541, 139.74064],
-      ]
+      ];
 
       // Markers are HTML divIcons (see .hall-dot) so the star keeps a constant
       // pixel size while the map zooms; a scaled vector shape would balloon.
@@ -2751,11 +2755,11 @@
         className: "hall-dot",
         iconSize: [32, 32],
         iconAnchor: [16, 16],
-      })
+      });
 
       // CARTO's free API key serves raster tiles up to zoom 18; deeper tiles
       // return HTTP 403 ("Forbidden: raster tiles are available up to zoom 18").
-      const maxTileZoom = 18
+      const maxTileZoom = 18;
 
       const map = L.map("map", {
         maxZoom: maxTileZoom,
@@ -2772,9 +2776,9 @@
         // can be given Japanese accessible names: the defaults are the English
         // "Zoom in"/"Zoom out", which the page's language would mispronounce.
         zoomControl: false,
-      }).setView([35.6895, 139.6917], 12.5)
+      }).setView([35.6895, 139.6917], 12.5);
 
-      L.control.zoom({ zoomInTitle: "拡大", zoomOutTitle: "縮小" }).addTo(map)
+      L.control.zoom({ zoomInTitle: "拡大", zoomOutTitle: "縮小" }).addTo(map);
 
       // CARTO "Dark Matter" tiles, so the map matches the dark page. The
       // keyless dark_all URL only returns a watermark placeholder, hence the key.
@@ -2784,8 +2788,8 @@
           maxZoom: maxTileZoom,
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        }
-      ).addTo(map)
+        },
+      ).addTo(map);
 
       // The line draws in Leaflet's overlay pane, below the marker pane the
       // dots live in, so the halls stay on top and keep their clicks.
@@ -2793,32 +2797,32 @@
         color: "#9acd32",
         opacity: 0.6,
         weight: 3,
-      }).addTo(map)
+      }).addTo(map);
 
       // The directory at the foot of the page folds out in the page's flow,
       // which takes height off this container. Leaflet only re-measures its
       // container on a window resize, so re-measure here too and the map
       // redraws to the size the fold leaves it.
-      const clubs = document.getElementById("clubs")
+      const clubs = document.getElementById("clubs");
       clubs.addEventListener("toggle", function () {
-        map.invalidateSize()
-      })
+        map.invalidateSize();
+      });
 
       // The tagline's help button. The instructions sit inside the folded
       // directory, so opening the dropdown is what puts them in the page's flow;
       // the section is then scrolled to and focused (it carries tabindex="-1"),
       // so a keyboard visitor picks up where the page just moved them.
-      const instructions = document.getElementById("instructions")
+      const instructions = document.getElementById("instructions");
       document.getElementById("help").addEventListener("click", function () {
-        clubs.open = true
+        clubs.open = true;
         // A visitor who asked for less motion gets the jump without the glide.
-        const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         instructions.scrollIntoView({
           block: "start",
           behavior: motion.matches ? "auto" : "smooth",
-        })
-        instructions.focus({ preventScroll: true })
-      })
+        });
+        instructions.focus({ preventScroll: true });
+      });
 
       // Station dots are divIcons for the same reason as the hall dots: Leaflet
       // scales an SVG renderer during the zoom animation, so a circleMarker
@@ -2827,7 +2831,7 @@
         className: "station-dot",
         iconSize: [9, 9],
         iconAnchor: [4.5, 4.5],
-      })
+      });
 
       // The label carries the English name only: the Japanese name is kept in
       // the data for reference, but the page reads in English and the two
@@ -2850,22 +2854,22 @@
             direction: "right",
             offset: [6, 0],
             className: "station-label",
-          })
-      })
+          });
+      });
 
-      const list = document.getElementById("list")
-      const markers = {}
+      const list = document.getElementById("list");
+      const markers = {};
 
       // The panel and its link live in the map container rather than in a
       // Leaflet pane, so the panes can animate underneath without moving them.
-      const storyPanel = document.getElementById("story")
-      const storyTitle = document.getElementById("story-title")
-      const storyText = document.getElementById("story-text")
-      const storyGoal = document.getElementById("story-goal")
-      const storyPlayName = document.getElementById("story-play-name")
-      const storyPlay = document.getElementById("story-play")
-      const storyLink = document.getElementById("story-link")
-      const storyPath = storyLink.querySelector("path")
+      const storyPanel = document.getElementById("story");
+      const storyTitle = document.getElementById("story-title");
+      const storyText = document.getElementById("story-text");
+      const storyGoal = document.getElementById("story-goal");
+      const storyPlayName = document.getElementById("story-play-name");
+      const storyPlay = document.getElementById("story-play");
+      const storyLink = document.getElementById("story-link");
+      const storyPath = storyLink.querySelector("path");
 
       // The panel is a child of the map container, so its pointer events reached
       // Leaflet's drag handler — and a drag turns text selection off for the
@@ -2875,11 +2879,11 @@
       // for the same reason, so do the same here: the story then selects and
       // copies like any other page text, dragging in it no longer pans the map,
       // and a wheel over it scrolls the story instead of zooming the map.
-      L.DomEvent.disableClickPropagation(storyPanel)
-      L.DomEvent.disableScrollPropagation(storyPanel)
+      L.DomEvent.disableClickPropagation(storyPanel);
+      L.DomEvent.disableScrollPropagation(storyPanel);
 
       // The club whose panel is on screen, or null before anything is picked.
-      let selectedHall = null
+      let selectedHall = null;
 
       // A cubic bezier from the club's dot to the top edge of the panel. It
       // leaves the dot horizontally and arrives vertically, so it reads as a
@@ -2888,30 +2892,30 @@
       // the first dashes sit inside the hollow glyph.
       function drawStoryLink() {
         if (!selectedHall) {
-          return
+          return;
         }
         const point = map.latLngToContainerPoint([
           selectedHall.lat,
           selectedHall.lng,
-        ])
-        const box = map.getContainer().getBoundingClientRect()
-        const panel = storyPanel.getBoundingClientRect()
-        const x = panel.left - box.left + panel.width / 2
-        const y = panel.top - box.top
-        const dx = x - point.x
-        const dy = y - point.y
+        ]);
+        const box = map.getContainer().getBoundingClientRect();
+        const panel = storyPanel.getBoundingClientRect();
+        const x = panel.left - box.left + panel.width / 2;
+        const y = panel.top - box.top;
+        const dx = x - point.x;
+        const dy = y - point.y;
 
         storyPath.setAttribute(
           "d",
-          `M ${point.x} ${point.y} C ${point.x + dx * 0.5} ${point.y} ${x} ${y - dy * 0.5} ${x} ${y}`
-        )
+          `M ${point.x} ${point.y} C ${point.x + dx * 0.5} ${point.y} ${x} ${y - dy * 0.5} ${x} ${y}`,
+        );
       }
 
       // The dot travels with the map while the panel stays put, so the curve is
       // recomputed on every change of view. The end events matter too: the last
       // step of a flyTo is a CSS zoom animation, under which a fresh
       // latLngToContainerPoint would not match the dot on screen.
-      map.on("move zoom viewreset resize moveend zoomend", drawStoryLink)
+      map.on("move zoom viewreset resize moveend zoomend", drawStoryLink);
 
       // Where a hall's star should sit after the zoom: a third of the way in
       // from the map's left and top rather than under the panel's centre.
@@ -2924,46 +2928,46 @@
       // itself pushed a sixth of the container's width and height down and to
       // the right.
       function starViewPoint(hall) {
-        const size = map.getSize()
-        const point = map.project([hall.lat, hall.lng], maxTileZoom)
+        const size = map.getSize();
+        const point = map.project([hall.lat, hall.lng], maxTileZoom);
         return map.unproject(
           point.add(L.point(size.x / 6, size.y / 6)),
-          maxTileZoom
-        )
+          maxTileZoom,
+        );
       }
 
       function select(id, pan) {
         list.querySelectorAll("li").forEach(function (item) {
-          item.classList.toggle("active", item.dataset.id === id)
-        })
+          item.classList.toggle("active", item.dataset.id === id);
+        });
         Object.keys(markers).forEach(function (mid) {
-          markers[mid].getElement().classList.toggle("is-chosen", mid === id)
-        })
+          markers[mid].getElement().classList.toggle("is-chosen", mid === id);
+        });
 
-        const item = list.querySelector('li[data-id="' + id + '"]')
+        const item = list.querySelector('li[data-id="' + id + '"]');
         if (item) {
-          item.scrollIntoView({ block: "nearest" })
+          item.scrollIntoView({ block: "nearest" });
         }
 
         const hall = halls.find(function (h) {
-          return h.id === id
-        })
+          return h.id === id;
+        });
 
         // Every club opens the panel: the title and the play button are always
         // useful, so a club without a story simply gets no prose between them.
-        selectedHall = hall
-        map.getContainer().classList.add("has-selection")
+        selectedHall = hall;
+        map.getContainer().classList.add("has-selection");
         // The club names stay English (only the prose is Japanese), so the
         // heading they land in carries its own language.
-        storyTitle.textContent = hall.name
-        storyTitle.lang = "en"
+        storyTitle.textContent = hall.name;
+        storyTitle.lang = "en";
         // Stories are local, trusted data and may carry a link, so they are
         // rendered as HTML rather than text — empty for a club without one.
-        storyText.innerHTML = hall.story || ""
+        storyText.innerHTML = hall.story || "";
         // The hall's target, and the condition for its star: a solo game to this
         // many points, in one game (the 遊び方 section spells this out).
-        storyGoal.textContent = "目標 " + hall.raceTo + "点"
-        storyPlayName.textContent = hall.japaneseName
+        storyGoal.textContent = "目標 " + hall.raceTo + "点";
+        storyPlayName.textContent = hall.japaneseName;
         // Launch a three-cushion race sized for this club. The club id rides
         // along so the game can hand it straight back (?club=) and the star
         // can be filled when the race target is reached; clubName is the label
@@ -2974,7 +2978,7 @@
         // shows the Japan flag regardless of the player's locale, unless the
         // club carries its own data-emoji; a data-table-size, when present, is
         // sent as a real game option.
-        const plaqueEmoji = hall.emoji || "\u{1F1EF}\u{1F1F5}"
+        const plaqueEmoji = hall.emoji || "\u{1F1EF}\u{1F1F5}";
         if (window.mapGameUrl) {
           storyPlay.href = window.mapGameUrl({
             raceTo: hall.raceTo,
@@ -2982,7 +2986,7 @@
             clubJapaneseName: hall.japaneseName,
             emoji: hall.emoji,
             tableSize: hall.tableSize,
-          })
+          });
         } else {
           // map.js not yet loaded (first paint, slow load): fall back to the
           // bare URL; the module will update the panel href when select() is
@@ -2998,42 +3002,55 @@
             "&clubName=" +
             encodeURIComponent(hall.japaneseName) +
             "&custom.emoji=" +
-            encodeURIComponent(plaqueEmoji)
+            encodeURIComponent(plaqueEmoji);
         }
-        drawStoryLink()
+        drawStoryLink();
 
         if (pan) {
-          map.flyTo(starViewPoint(hall), maxTileZoom, { duration: 0.8 })
+          map.flyTo(starViewPoint(hall), maxTileZoom, { duration: 0.8 });
         }
       }
 
       // A cleared club comes back from the game as ?club=<id>&won=1 on this
       // page's URL. The ids are persisted so every completed club keeps its
       // filled star on later visits.
-      const STORAGE_KEY = "map:visited"
-      const query = new URLSearchParams(window.location.search)
-      const visited = new Set()
+      const STORAGE_KEY = "map:visited";
+      const query = new URLSearchParams(window.location.search);
+      const visited = new Set();
       try {
         JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach(
           function (id) {
-            visited.add(id)
-          }
-        )
+            visited.add(id);
+          },
+        );
       } catch (e) {
-        console.log("map: could not read visited clubs", e)
+        console.log("map: could not read visited clubs", e);
       }
       if (query.get("won") === "1" && query.get("club")) {
-        visited.add(query.get("club"))
+        visited.add(query.get("club"));
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(visited)))
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(Array.from(visited)),
+          );
         } catch (e) {
-          console.log("map: could not save visited clubs", e)
+          console.log("map: could not save visited clubs", e);
         }
       }
 
-      halls.forEach(function (hall) {
-        const item = document.createElement("li")
-        item.dataset.id = hall.id
+      // The list rows get pastel pill backgrounds chosen at random on each
+      // load. The golden angle steps the hue per row so neighbours never land
+      // on the same colour, and a random start makes the whole set new every
+      // visit.
+      const pillHue = Math.random() * 360;
+
+      halls.forEach(function (hall, index) {
+        const item = document.createElement("li");
+        item.dataset.id = hall.id;
+        item.style.setProperty(
+          "--pill",
+          "hsl(" + Math.round((pillHue + index * 137.5) % 360) + " 70% 82%)",
+        );
         item.innerHTML = `
           <span class="hall">
             <b lang="en">${hall.name}</b>
@@ -3059,16 +3076,16 @@
               >
             </dd>
           </dl>
-        `
+        `;
         item.addEventListener("click", function () {
-          select(hall.id, true)
-        })
+          select(hall.id, true);
+        });
         // The hollow/filled star pair is the progress hook: both the side-list
         // row and the map marker fill once the club's challenge is completed.
         // `visited` holds every club id recorded in localStorage above.
-        hall.visited = visited.has(hall.id)
-        item.classList.toggle("is-visited", Boolean(hall.visited))
-        list.appendChild(item)
+        hall.visited = visited.has(hall.id);
+        item.classList.toggle("is-visited", Boolean(hall.visited));
+        list.appendChild(item);
 
         // The star outranks the whole Yamanote layer. The drawn line is a pane
         // below this one (overlay 400 against the marker pane's 600), but the
@@ -3090,34 +3107,34 @@
             // label back in as a click target (Leaflet's own CSS supplies the
             // pointer cursor). Station labels stay inert — context, not links.
             interactive: true,
-          })
+          });
         // Clicking the dot zooms to it, same as clicking its row in the panel.
         marker.addEventListener("click", function () {
-          select(hall.id, true)
-        })
+          select(hall.id, true);
+        });
         // The permanent name label is part of the hall's click target too: it
         // sits beside the dot and reads as the club's name on the map. The
         // element only exists because the tooltip is permanent and the marker
         // is already on the map, hence the optional call.
-        const label = marker.getTooltip()?.getElement?.()
+        const label = marker.getTooltip()?.getElement?.();
         if (label) {
           label.addEventListener("click", function () {
-            select(hall.id, true)
-          })
+            select(hall.id, true);
+          });
         }
         // Fill the map star for a completed club, the marker's half of the same
         // visited state the row above carries.
-        const star = marker.getElement()
+        const star = marker.getElement();
         if (star) {
           // Leaflet gives an interactive marker role="button", but no name, so
           // name it with the club it selects. The club names are English on a
           // Japanese page, so the element is tagged lang="en" for the reader.
-          star.setAttribute("aria-label", hall.name)
-          star.lang = "en"
-          star.classList.toggle("is-visited", Boolean(hall.visited))
+          star.setAttribute("aria-label", hall.name);
+          star.lang = "en";
+          star.classList.toggle("is-visited", Boolean(hall.visited));
         }
-        markers[hall.id] = marker
-      })
+        markers[hall.id] = marker;
+      });
 
       // The rows above are what decides this container's height — on a phone the
       // list takes its 25vh cap and the map gives it up — but the map was built
@@ -3128,18 +3145,18 @@
       // so a star framed a third of the way down lands at 247px — the middle of
       // the map — instead of 176px. Re-measure now the rows are in the page; the
       // pan keeps the view where it was.
-      map.invalidateSize()
+      map.invalidateSize();
 
       // Hand focus back to the club the game was started from, so its panel and
       // (on a win) its freshly filled star are on screen immediately.
-      const returnClub = query.get("club")
+      const returnClub = query.get("club");
       if (
         returnClub &&
         halls.some(function (h) {
-          return h.id === returnClub
+          return h.id === returnClub;
         })
       ) {
-        select(returnClub, true)
+        select(returnClub, true);
       }
     </script>
 
