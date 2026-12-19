@@ -36,7 +36,7 @@
     "indexnow:test": "node test/indexnow.mjs --test"
   },
   "dependencies": {
-    "@tailuge/messaging": "1.63.0",
+    "@tailuge/messaging": "1.64.0",
     "fflate": "0.8.4",
     "interactjs": "1.10.29",
     "jsoncrush": "^1.1.8",
@@ -71,7 +71,7 @@
     "ts-jest": "29.4.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
-    "webpack": "5.114.0",
+    "webpack": "5.114.1",
     "webpack-cli": "7.3.3",
     "webpack-dev-server": "6.4.1"
   }

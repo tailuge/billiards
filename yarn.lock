@@ -1835,12 +1835,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tailuge/messaging@npm:1.63.0":
-  version: 1.63.0
-  resolution: "@tailuge/messaging@npm:1.63.0"
+"@tailuge/messaging@npm:1.64.0":
+  version: 1.64.0
+  resolution: "@tailuge/messaging@npm:1.64.0"
   dependencies:
     lit: "npm:^3.3.3"
-  checksum: 10c0/1ce0f5c2d72814a3192b9a2d67b523736220f1c029b69f77a4cf0eca31b5833abf551dea902dc75588018df789b7a93f19714cd99b47878002930c1c5ea466cf
+  checksum: 10c0/eadcd5560cc4dd11b1457b9d75421cc502779a0792f60cf35d148ec2297e153d06386f501b676514a352d3e94e23d1ad07834592aa85a63405def9171d0c65da
   languageName: node
   linkType: hard
 
@@ -3026,7 +3026,7 @@ __metadata:
     "@eslint/js": "npm:10.0.1"
     "@swc/core": "npm:1.16.31"
     "@swc/jest": "npm:0.2.39"
-    "@tailuge/messaging": "npm:1.63.0"
+    "@tailuge/messaging": "npm:1.64.0"
     "@testing-library/dom": "npm:10.4.2"
     "@types/chai": "npm:5.2.3"
     "@types/jest": "npm:30.0.0"
@@ -3056,7 +3056,7 @@ __metadata:
     ts-jest: "npm:29.4.15"
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.76.0"
-    webpack: "npm:5.114.0"
+    webpack: "npm:5.114.1"
     webpack-cli: "npm:7.3.3"
     webpack-dev-server: "npm:6.4.1"
   languageName: unknown
@@ -8316,9 +8316,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:5.114.0":
-  version: 5.114.0
-  resolution: "webpack@npm:5.114.0"
+"webpack@npm:5.114.1":
+  version: 5.114.1
+  resolution: "webpack@npm:5.114.1"
   dependencies:
     "@types/estree": "npm:^1.0.8"
     "@types/json-schema": "npm:^7.0.15"
@@ -8341,7 +8341,7 @@ __metadata:
       optional: true
   bin:
     webpack: bin/webpack.js
-  checksum: 10c0/3a405cb64fca5a9be0ee5683860ed9b697317d2221c2fa9fd59c927cffe3edf71c4f03ac47bc6c4b1fdec89d381604d9f789eaff733c6f005f01eed5209afe21
+  checksum: 10c0/e98f093f2897931f13aaf5512be8edacf081ebc2ba6d5aecad56c31d15bf9a6bc21035a7a6aa98f9659c5bcd0136214654e52804f622b86a7304e4be7432da4c
   languageName: node
   linkType: hard
 
