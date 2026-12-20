@@ -943,6 +943,15 @@
       #list li.is-visited .star::before {
         content: "★";
         color: var(--gold);
+
+        /* Dark outline so the gold filled star stays readable against the
+           light pastel pill, the same shadow cue the map markers use. */
+        text-shadow:
+          1px 0 0 #14181b,
+          -1px 0 0 #14181b,
+          0 1px 0 #14181b,
+          0 -1px 0 #14181b,
+          0 0 2px rgb(0 0 0 / 60%);
       }
 
       /* Points total shown beside the star in the collapsed row. */
@@ -1028,6 +1037,24 @@
           0 0 0 var(--gold-edge),
           inset 0 1px 3px rgb(0 0 0 / 20%);
         transform: translateY(1px);
+      }
+
+      /* The two (×10) opponent buttons are disabled: dimmed, with no pointer
+         events, so they read as unavailable and cannot be clicked. */
+      #list li .details .play[data-game="2"],
+      #list li .details .play[data-game="3"],
+      #list li .details .play[data-game="2"]:hover,
+      #list li .details .play[data-game="3"]:hover,
+      #list li .details .play[data-game="2"]:active,
+      #list li .details .play[data-game="3"]:active {
+        border-color: rgb(0 0 0 / 18%);
+        background-color: rgb(0 0 0 / 8%);
+        background-image: none;
+        box-shadow: none;
+        color: rgb(25 28 30 / 45%);
+        cursor: not-allowed;
+        pointer-events: none;
+        transform: none;
       }
 
       /* Link buttons in the expanded entry: small pills that show the Korean
