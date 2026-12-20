@@ -87,14 +87,17 @@ export const gameOverButtons = {
     tournamentId?: string,
     won?: boolean
   ): string {
-    // Single-player map run: hand control straight back to the map page with
-    // the club id it sent us, so it can fill that club's progress star.
+    // Single-player map run: hand control straight back to the page that sent
+    // us (the map the play link came from), with the club id and win flag it
+    // reads to fill that club's progress star.
     const club = clubIdFromUrl()
     if (club) {
+      const back = globalThis.document?.referrer || ""
+      const sep = back.includes("?") ? "&" : "?"
       return button(
         "rematch",
         "Update map",
-        ` data-notification-url="./map.html?club=${encodeURIComponent(club)}&won=${
+        ` data-notification-url="${back}${sep}club=${encodeURIComponent(club)}&won=${
           won ? 1 : 0
         }"`
       )
