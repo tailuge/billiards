@@ -2082,6 +2082,9 @@
       // return HTTP 403 ("Forbidden: raster tiles are available up to zoom 18").
       const maxTileZoom = 18
 
+      // The view the map starts on. Closing an expanded hall zooms back to it.
+      const appHomeView = { center: [36.5, 127.8], zoom: 7 }
+
       const map = L.map("map", {
         maxZoom: maxTileZoom,
 
@@ -2097,7 +2100,7 @@
         // can be given Korean accessible names: the defaults are the English
         // "Zoom in"/"Zoom out", which the page's language would mispronounce.
         zoomControl: false,
-      }).setView([36.5, 127.8], 7)
+      }).setView(appHomeView.center, appHomeView.zoom)
 
       L.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소" }).addTo(map)
 
@@ -2266,6 +2269,17 @@
         }
       }
 
+      // Close the expanded hall and zoom back out to the starting view.
+      function closeSelected() {
+        Object.keys(rows).forEach(function (key) {
+          rows[key].classList.remove("active")
+        })
+        Object.keys(markers).forEach(function (key) {
+          markers[key].getElement().classList.remove("is-chosen")
+        })
+        map.flyTo(appHomeView.center, appHomeView.zoom, { duration: 0.8 })
+      }
+
       // A cleared club comes back from the game as ?club=<name>&won=1 on this
       // page's URL. The names are persisted so every completed club keeps its
       // filled star on later visits.
@@ -2358,7 +2372,17 @@
             if (event.target.closest("a")) {
               return
             }
-            select(hall.name, true)
+            // Only the top part of the row (the part visible when closed)
+            // toggles it. Clicks inside the expanded details do nothing, so
+            // the buttons and links there can be used.
+            if (event.target.closest(".details")) {
+              return
+            }
+            if (item.classList.contains("active")) {
+              closeSelected()
+            } else {
+              select(hall.name, true)
+            }
           })
           // The hollow/filled star pair is the progress hook: both the side-list
           // row and the map marker fill once the club's challenge is completed.
