@@ -109,10 +109,10 @@ export class LobbyIndicator {
     } else {
       this.ruleType = this.rules.rulename
     }
-    const clubName = new URLSearchParams(globalThis.location?.search ?? "").get(
-      "clubName"
+    const club = new URLSearchParams(globalThis.location?.search ?? "").get(
+      "club"
     )
-    if (clubName) {
+    if (club) {
       this.ruleType = `${this.ruleType}-club`
     }
     this.element = id("lobbyOverlay")

@@ -1,0 +1,71 @@
+/* Map switcher shared by index.html (Tokyo) and kmap.html (Korea).
+   It sits to the right of the help button in the page header. Each flag is a
+   link to its map, and the thumb marks the page that is open now. */
+
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 76px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--border, #27272a);
+  border-radius: 4px;
+  background: var(--bg, #09090b);
+  box-sizing: border-box;
+  font-family:
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  line-height: 1;
+  user-select: none;
+}
+
+.map-toggle .thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 32px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--surface-2, #27272a);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.map-toggle[data-page="jp"] .thumb {
+  transform: translateX(36px);
+}
+
+.map-toggle a {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  border-radius: 3px;
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Dim and slightly shrink the inactive flag. */
+.map-toggle[data-page="kr"] .jp,
+.map-toggle[data-page="jp"] .kr {
+  opacity: 0.35;
+  transform: scale(0.88);
+}
+
+.map-toggle a:hover {
+  opacity: 1;
+  transform: scale(1);
+}

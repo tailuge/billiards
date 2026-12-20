@@ -13,7 +13,7 @@ describe("Portraits", () => {
     globalThis.history.replaceState(
       {},
       "",
-      "?club=matsuyama&clubName=" + encodeURIComponent("松山ビリヤード")
+      "?club=" + encodeURIComponent("松山ビリヤード")
     )
     const session = new Session("tailuge", "id", "1", false)
     const specs = portraitSpecs(soloMode, session, 3)

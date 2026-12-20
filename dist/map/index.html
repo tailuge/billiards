@@ -526,6 +526,7 @@
     <link rel="preconnect" href="https://basemaps.cartocdn.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+    <link rel="stylesheet" href="map-toggle.css" />
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -1649,18 +1650,40 @@
         <h1>東京ビリヤード場めぐり</h1>
         <p>東京のビリヤード場をすべて訪ねられますか？</p>
       </div>
-      <!-- Opens the directory at the instructions (see the click handler).
-           title, not aria-label, so the visible ヘルプ stays the accessible
-           name (WCAG 2.5.3). -->
-      <button
-        type="button"
-        class="help"
-        id="help"
-        aria-controls="clubs"
-        title="遊び方を見る"
-      >
-        ヘルプ
-      </button>
+      <div class="header-actions">
+        <!-- Opens the directory at the instructions (see the click handler).
+             title, not aria-label, so the visible ヘルプ stays the accessible
+             name (WCAG 2.5.3). -->
+        <button
+          type="button"
+          class="help"
+          id="help"
+          aria-controls="clubs"
+          title="遊び方を見る"
+        >
+          ヘルプ
+        </button>
+        <!-- Switches between this map and the Korea map. The thumb marks the
+             page that is open now. -->
+        <nav class="map-toggle" data-page="jp" aria-label="地図の切り替え">
+          <span class="thumb" aria-hidden="true"></span>
+          <a
+            class="kr"
+            href="kmap.html"
+            title="韓国のビリヤード場 地図"
+            aria-label="韓国のビリヤード場 地図"
+            >🇰🇷</a
+          >
+          <a
+            class="jp"
+            href="index.html"
+            title="東京ビリヤード場めぐり"
+            aria-label="東京ビリヤード場めぐり"
+            aria-current="page"
+            >🇯🇵</a
+          >
+        </nav>
+      </div>
     </header>
 
     <main>
@@ -2968,11 +2991,10 @@
         // many points, in one game (the 遊び方 section spells this out).
         storyGoal.textContent = "目標 " + hall.raceTo + "点"
         storyPlayName.textContent = hall.japaneseName
-        // Launch a three-cushion race sized for this club. The club id rides
-        // along so the game can hand it straight back (?club=) and the star
-        // can be filled when the race target is reached; clubName is the label
-        // the game puts on the wall plaque as "player @ club" (Japanese name,
-        // the club's own signage). window.mapGameUrl (from the deferred map.js
+        // Launch a three-cushion race sized for this club. The club name rides
+        // along in ?club= so the game can hand it straight back, put it on the
+        // wall plaque as "player @ club", and use it as the club points key.
+        // The star is filled when the race target is reached. window.mapGameUrl (from the deferred map.js
         // module) adds the user's stored userId, userName, lod, flip and
         // custom.* settings. custom.emoji defaults to 🇯🇵 so the wall portrait
         // shows the Japan flag regardless of the player's locale, unless the
@@ -2982,8 +3004,7 @@
         if (window.mapGameUrl) {
           storyPlay.href = window.mapGameUrl({
             raceTo: hall.raceTo,
-            clubId: hall.id,
-            clubJapaneseName: hall.japaneseName,
+            club: hall.japaneseName,
             emoji: hall.emoji,
             tableSize: hall.tableSize,
           })
@@ -2998,8 +3019,6 @@
               ? "&tableSize=" + encodeURIComponent(hall.tableSize)
               : "") +
             "&club=" +
-            encodeURIComponent(hall.id) +
-            "&clubName=" +
             encodeURIComponent(hall.japaneseName) +
             "&custom.emoji=" +
             encodeURIComponent(plaqueEmoji)
@@ -3011,8 +3030,8 @@
         }
       }
 
-      // A cleared club comes back from the game as ?club=<id>&won=1 on this
-      // page's URL. The ids are persisted so every completed club keeps its
+      // A cleared club comes back from the game as ?club=<name>&won=1 on this
+      // page's URL. The names are persisted so every completed club keeps its
       // filled star on later visits.
       const STORAGE_KEY = "map:visited"
       const query = new URLSearchParams(window.location.search)
@@ -3080,7 +3099,7 @@
         // The hollow/filled star pair is the progress hook: both the side-list
         // row and the map marker fill once the club's challenge is completed.
         // `visited` holds every club id recorded in localStorage above.
-        hall.visited = visited.has(hall.id)
+        hall.visited = visited.has(hall.japaneseName)
         item.classList.toggle("is-visited", Boolean(hall.visited))
         list.appendChild(item)
 
@@ -3147,13 +3166,11 @@
       // Hand focus back to the club the game was started from, so its panel and
       // (on a win) its freshly filled star are on screen immediately.
       const returnClub = query.get("club")
-      if (
-        returnClub &&
-        halls.some(function (h) {
-          return h.id === returnClub
-        })
-      ) {
-        select(returnClub, true)
+      const returnHall = halls.find(function (h) {
+        return h.japaneseName === returnClub
+      })
+      if (returnHall) {
+        select(returnHall.id, true)
       }
     </script>
 

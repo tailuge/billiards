@@ -253,6 +253,7 @@
     <link rel="preconnect" href="https://basemaps.cartocdn.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+    <link rel="stylesheet" href="map-toggle.css" />
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -1565,18 +1566,40 @@
         <h1>한국 당구장 투어</h1>
         <p>한국의 당구장을 모두 방문해 보시겠습니까?</p>
       </div>
-      <!-- Opens the directory at the instructions (see the click handler).
-           title, not aria-label, so the visible 도움말 stays the accessible
-           name (WCAG 2.5.3). -->
-      <button
-        type="button"
-        class="help"
-        id="help"
-        aria-controls="clubs"
-        title="놀이 방법 보기"
-      >
-        도움말
-      </button>
+      <div class="header-actions">
+        <!-- Opens the directory at the instructions (see the click handler).
+             title, not aria-label, so the visible 도움말 stays the accessible
+             name (WCAG 2.5.3). -->
+        <button
+          type="button"
+          class="help"
+          id="help"
+          aria-controls="clubs"
+          title="놀이 방법 보기"
+        >
+          도움말
+        </button>
+        <!-- Switches between this map and the Tokyo map. The thumb marks the
+             page that is open now. -->
+        <nav class="map-toggle" data-page="kr" aria-label="지도 전환">
+          <span class="thumb" aria-hidden="true"></span>
+          <a
+            class="kr"
+            href="kmap.html"
+            title="한국 당구장 지도"
+            aria-label="한국 당구장 지도"
+            aria-current="page"
+            >🇰🇷</a
+          >
+          <a
+            class="jp"
+            href="index.html"
+            title="도쿄 당구장 지도"
+            aria-label="도쿄 당구장 지도"
+            >🇯🇵</a
+          >
+        </nav>
+      </div>
     </header>
 
     <main>
@@ -1868,7 +1891,7 @@
           <span>당구장 이름</span>
           <input
             type="text"
-            name="clubName"
+            name="club"
             maxlength="12"
             autocomplete="organization"
             placeholder="예: 까치당구클럽"
@@ -1982,7 +2005,7 @@
       })
 
       // Points come from one GET on page load. There is no polling. The clubs
-      // are keyed by name (the same value the launch URL sends as clubName), so
+      // are keyed by name (the same value the launch URL sends as club), so
       // data for any other name is discarded. A club with no entry shows 0.
       const API_BASE =
         window.location.hostname === "localhost" ||
@@ -2120,10 +2143,10 @@
         },
       ]
 
-      // Each game button carries the club name so the game can hand it
-      // straight back (?club=) and the star can be filled when the race target
-      // is reached; clubName is the label the game puts on the wall plaque as
-      // "player @ club" and the key for club points. window.mapGameUrl (from
+      // Each game button carries the club name in ?club= so the game can hand
+      // it straight back, put it on the wall plaque as "player @ club", and use
+      // it as the club points key. The star is filled when the race target is
+      // reached. window.mapGameUrl (from
       // the deferred map.js module) adds the user's stored userId, userName,
       // lod, flip and custom.* settings. custom.emoji defaults to 🇰🇷 so the
       // wall portrait shows the Korea flag regardless of the player's locale,
@@ -2135,8 +2158,7 @@
             ruleType: game.ruleType,
             raceTo: game.raceTo,
             opponent: game.opponent,
-            clubId: hall.name,
-            clubJapaneseName: hall.name,
+            club: hall.name,
             emoji: hall.emoji,
             tableSize: hall.tableSize,
           })
@@ -2157,8 +2179,6 @@
               Math.random().toString(36).slice(2, 4)
             : "") +
           "&club=" +
-          encodeURIComponent(hall.name) +
-          "&clubName=" +
           encodeURIComponent(hall.name) +
           "&custom.emoji=" +
           encodeURIComponent(plaqueEmoji)
@@ -2380,9 +2400,9 @@
       const addClubForm = document.getElementById("add-club-form")
       const addClubSuccess = document.getElementById("add-club-success")
       const addClubSubmit = addClubForm.querySelector(".add-club-submit")
-      const clubNameInput = addClubForm.elements.clubName
+      const clubInput = addClubForm.elements.club
       const clubUrlInput = addClubForm.elements.clubUrl
-      const clubNameError = document.getElementById("club-name-error")
+      const clubError = document.getElementById("club-name-error")
       const clubUrlError = document.getElementById("club-url-error")
       const addClubSubmitError = document.getElementById(
         "add-club-submit-error"
@@ -2401,7 +2421,7 @@
       function showForm() {
         addClubSuccess.hidden = true
         addClubForm.hidden = false
-        setFieldError(clubNameInput, clubNameError, "")
+        setFieldError(clubInput, clubError, "")
         setFieldError(clubUrlInput, clubUrlError, "")
         addClubSubmitError.textContent = ""
         addClubSubmitError.hidden = true
@@ -2428,11 +2448,11 @@
         .getElementById("add-club-done")
         .addEventListener("click", closeAddClub)
 
-      ;[clubNameInput, clubUrlInput].forEach(function (input) {
+      ;[clubInput, clubUrlInput].forEach(function (input) {
         input.addEventListener("input", function () {
           setFieldError(
             input,
-            input === clubNameInput ? clubNameError : clubUrlError,
+            input === clubInput ? clubError : clubUrlError,
             ""
           )
         })
@@ -2446,7 +2466,7 @@
 
       async function submitAddClub() {
         if (addClubSubmit.disabled) return
-        const name = clubNameInput.value.trim()
+        const name = clubInput.value.trim()
         const url = clubUrlInput.value.trim()
         const nameMessage = !name
           ? "당구장 이름을 입력해 주세요."
@@ -2458,10 +2478,10 @@
           : !/^https?:\/\/\S+$/i.test(url)
             ? "URL은 http:// 또는 https://로 시작해야 합니다."
             : ""
-        setFieldError(clubNameInput, clubNameError, nameMessage)
+        setFieldError(clubInput, clubError, nameMessage)
         setFieldError(clubUrlInput, clubUrlError, urlMessage)
         if (nameMessage) {
-          clubNameInput.focus()
+          clubInput.focus()
           return
         }
         if (urlMessage) {

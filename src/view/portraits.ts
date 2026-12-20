@@ -50,14 +50,14 @@ export interface PortraitSpec {
 
 /**
  * Wall plaque text: the club name when the game was started from a map club
- * (?clubName=), so the plaque reads as the club's own signage; otherwise the
+ * (?club=), so the plaque reads as the club's own signage; otherwise the
  * player name. The player name itself is never rewritten, so match results
  * keep reporting it unchanged. Resolves to undefined when there is nothing to
  * draw, which hides the plaque.
  */
 function clubFromQuery(): string {
   return (
-    new URLSearchParams(globalThis.location?.search ?? "").get("clubName") ?? ""
+    new URLSearchParams(globalThis.location?.search ?? "").get("club") ?? ""
   )
 }
 

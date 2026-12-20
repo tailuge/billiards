@@ -383,9 +383,9 @@ export class MatchResultHelper {
     if (params.get("berserk") === "true") {
       result.berserk = true
     }
-    const clubName = params.get("clubName")
-    if (clubName) {
-      result.club = clubName
+    const club = params.get("club")
+    if (club) {
+      result.club = club
     }
     // Reveal games are launched with the display name of the card being
     // played (?card=BoA); keep the decoded name so the scoreboard can show it.
