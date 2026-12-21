@@ -34,7 +34,7 @@
   width: 32px;
   height: 28px;
   border-radius: 3px;
-  background: var(--surface-2, #27272a);
+  background: var(--surface-2, #3f3f46);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -58,10 +58,9 @@
     transform 0.2s ease;
 }
 
-/* Dim and slightly shrink the inactive flag. */
+/* Slightly shrink the inactive flag. */
 .map-toggle[data-page="kr"] .jp,
 .map-toggle[data-page="jp"] .kr {
-  opacity: 0.35;
   transform: scale(0.88);
 }
 

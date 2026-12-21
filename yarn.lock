@@ -3039,7 +3039,7 @@ __metadata:
     eslint-plugin-html: "npm:8.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     fflate: "npm:0.8.4"
-    html-validate: "npm:11.29.0"
+    html-validate: "npm:11.30.0"
     http-server: "npm:^14.1.1"
     interactjs: "npm:1.10.29"
     jest: "npm:30.5.2"
@@ -3052,7 +3052,7 @@ __metadata:
     stylelint-config-standard: "npm:41.1.0"
     swc-loader: "npm:0.2.7"
     terser-webpack-plugin: "npm:^5.6.1"
-    three: "npm:0.187.0"
+    three: "npm:0.188.0"
     ts-jest: "npm:29.4.15"
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.76.0"
@@ -4678,9 +4678,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-validate@npm:11.29.0":
-  version: 11.29.0
-  resolution: "html-validate@npm:11.29.0"
+"html-validate@npm:11.30.0":
+  version: 11.30.0
+  resolution: "html-validate@npm:11.30.0"
   dependencies:
     "@html-validate/stylish": "npm:^6.2.0"
     "@sidvind/better-ajv-errors": "npm:7.0.0"
@@ -4706,7 +4706,7 @@ __metadata:
       optional: true
   bin:
     html-validate: bin/html-validate.mjs
-  checksum: 10c0/bb31afb3f3aa06f5be7c31c0f9d16b204ca8bec3b116de136b28af648e9f3c4888c19e90b60ccb367f4339a68f9c390211c90921ade40a522c59ddfa18bae0a4
+  checksum: 10c0/951e54f72b506e3e24bd950c708a851b4850c743b599e076ccfe22572e060848ff18ff51cebd077b146a9c28c6816bc1b3f4de5f9231214d0f201de6758999be
   languageName: node
   linkType: hard
 
@@ -7758,10 +7758,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"three@npm:0.187.0":
-  version: 0.187.0
-  resolution: "three@npm:0.187.0"
-  checksum: 10c0/5c2cfeacbbf7203c3b34305d439cc5c7e9b1a3c2844528c708b2afa36788d25665fabc562212e09cc3981d5d591a31cb20ed3aa506d7cbf6c1720d21e3ea4f3f
+"three@npm:0.188.0":
+  version: 0.188.0
+  resolution: "three@npm:0.188.0"
+  checksum: 10c0/a0ef2e7eb06e086d131eb6ba0a4e18f88c4dca6edb2f8a5ffeb599b5905af8ba40a13d0697fba830476adc62347545c5c763369400fc84563710a56f5fffb77a
   languageName: node
   linkType: hard
 

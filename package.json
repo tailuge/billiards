@@ -40,7 +40,7 @@
     "fflate": "0.8.4",
     "interactjs": "1.10.29",
     "jsoncrush": "^1.1.8",
-    "three": "0.187.0"
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -57,7 +57,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-sonarjs": "4.2.3",
-    "html-validate": "11.29.0",
+    "html-validate": "11.30.0",
     "http-server": "^14.1.1",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
