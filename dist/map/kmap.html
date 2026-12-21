@@ -27,7 +27,10 @@
       content="당구, 3쿠션, 쓰리쿠션, 캐롬, 당구장, 한국, 한국 당구장, 당구 지도"
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://billiards.tailuge.workers.dev/map/" />
+    <link
+      rel="canonical"
+      href="https://billiards.tailuge.workers.dev/map/kmap"
+    />
     <meta property="og:title" content="한국 당구장 투어｜3쿠션 챌린지" />
     <meta
       property="og:description"
@@ -65,12 +68,8 @@
       content="한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지"
     />
 
-    <!-- The halls the page plots, as structured data. Billiard Soma is left
-         out: the page marks it permanently closed, so listing it as a business
-         would send visitors to a shop that is no longer there. Every hall's
-         links, address and position come from the article below, so the markup
-         and the directory cannot drift far apart without the two visibly
-         disagreeing on the page. -->
+    <!-- Structured page and breadcrumb metadata. The hall list itself lives
+         once in the <article class="club"> directory below so it cannot drift. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,9 +81,6 @@
             "name": "한국 당구장 투어｜3쿠션 챌린지",
             "description": "한국의 3쿠션 당구장을 지도에서 둘러보는 챌린지. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다.",
             "inLanguage": "ko",
-            "mainEntity": {
-              "@id": "https://billiards.tailuge.workers.dev/map/#halls"
-            },
             "breadcrumb": {
               "@id": "https://billiards.tailuge.workers.dev/map/#breadcrumb"
             }
@@ -104,130 +100,6 @@
                 "position": 2,
                 "name": "한국 당구장 투어",
                 "item": "https://billiards.tailuge.workers.dev/map/"
-              }
-            ]
-          },
-          {
-            "@type": "ItemList",
-            "@id": "https://billiards.tailuge.workers.dev/map/#halls",
-            "name": "한국 당구장",
-            "numberOfItems": 5,
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "item": {
-                  "@type": "SportsActivityLocation",
-                  "name": "까치당구클럽",
-                  "sameAs": ["https://www.youtube.com/@kkachisanteam"],
-                  "hasMap": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF08FB7edfDURRb0FaSs79GY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "화곡동 339-15 2층",
-                    "addressRegion": "서울특별시 강서구",
-                    "addressCountry": "KR"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 37.5341489,
-                    "longitude": 126.8472234
-                  }
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "item": {
-                  "@type": "SportsActivityLocation",
-                  "name": "용인4구당구동호회",
-                  "sameAs": [
-                    "https://www.youtube.com/channel/UCimhKYRt02_xKymgu12tG5Q"
-                  ],
-                  "hasMap": "https://www.google.com/maps/search/?api=1&query=37.2886073807126,127.111193642652",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "새천년로16번길 7 4층",
-                    "addressRegion": "경기도 용인시 기흥구",
-                    "addressCountry": "KR"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 37.2886073807126,
-                    "longitude": 127.111193642652
-                  }
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "item": {
-                  "@type": "SportsActivityLocation",
-                  "name": "(SM)당구클럽",
-                  "sameAs": [
-                    "https://www.youtube.com/@DAGACHI_TV",
-                    "http://www.billiboard.co.kr/web/club/detail.asp?ComCode=C03257"
-                  ],
-                  "hasMap": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrfIWkHx7ezURfD3xKGqx2hU?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "장수서창동 664-1 401호 4층",
-                    "addressRegion": "인천광역시 남동구",
-                    "addressCountry": "KR"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 37.4517136,
-                    "longitude": 126.7476635
-                  }
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 4,
-                "item": {
-                  "@type": "SportsActivityLocation",
-                  "name": "라이온당구장",
-                  "sameAs": [
-                    "https://www.youtube.com/@황제스킬4구당구TV",
-                    "https://www.daangn.com/kr/local-profile/%EB%9D%BC%EC%9D%B4%EC%98%A8-%EB%8B%B9%EA%B5%AC%EC%9E%A5-i6sr53uab2u4"
-                  ],
-                  "hasMap": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWWuejiHnZTURTkdHQrv18Zw?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "관음동 1383-5 5층",
-                    "addressRegion": "대구광역시 북구",
-                    "addressCountry": "KR"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 35.9400594,
-                    "longitude": 128.5496859
-                  }
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 5,
-                "item": {
-                  "@type": "SportsActivityLocation",
-                  "name": "스카이당구장",
-                  "sameAs": [
-                    "https://www.youtube.com/@한마음4구",
-                    "https://m.place.naver.com/place/1852911708/home"
-                  ],
-                  "hasMap": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJX1tvUPzvZTURQSQsCYCx7mY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "호산동 168-1 2층",
-                    "addressRegion": "대구광역시 달서구",
-                    "addressCountry": "KR"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 35.8542323,
-                    "longitude": 128.4776434
-                  }
-                }
               }
             ]
           }
@@ -1712,7 +1584,7 @@
                   >지도</a
                 >
               </dt>
-              <dt>Address</dt>
+              <dt>주소</dt>
               <dd data-field="address" lang="ko">
                 대한민국, 서울특별시 강서구, 화곡동 339-15 2층
               </dd>
@@ -1740,7 +1612,7 @@
                   >지도</a
                 >
               </dt>
-              <dt>Address</dt>
+              <dt>주소</dt>
               <dd data-field="address" lang="ko">
                 대한민국, 경기도 용인시 기흥구, 새천년로16번길 7 4층
               </dd>
@@ -1771,7 +1643,7 @@
                   >지도</a
                 >
               </dt>
-              <dt>Address</dt>
+              <dt>주소</dt>
               <dd data-field="address" lang="ko">
                 대한민국, 인천광역시 남동구, 장수서창동 664-1 401호 4층
               </dd>
@@ -1802,7 +1674,7 @@
                   >지도</a
                 >
               </dt>
-              <dt>Address</dt>
+              <dt>주소</dt>
               <dd data-field="address" lang="ko">
                 대한민국, 대구광역시 북구, 관음동 1383-5 5층
               </dd>
@@ -1832,9 +1704,120 @@
                   >지도</a
                 >
               </dt>
-              <dt>Address</dt>
+              <dt>주소</dt>
               <dd data-field="address" lang="ko">
                 대한민국, 대구광역시 달서구, 호산동 168-1 2층
+              </dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            data-emoji="🇰🇷"
+            data-lat="37.5695902"
+            data-lng="126.9899405"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">국일관당구클럽</span>
+            </h3>
+            <dl class="club-meta">
+              <dt data-field="map">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsUDcEOeifDURJNYZJV7GUxU?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >지도</a
+                >
+              </dt>
+              <dt>주소</dt>
+              <dd data-field="address" lang="ko">
+                대한민국, 서울특별시 종로구, 관수동
+              </dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            data-emoji="🇰🇷"
+            data-lat="37.54405"
+            data-lng="126.83825"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">BC당구장</span>
+            </h3>
+            <dl class="club-meta">
+              <dt data-field="map">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrZMinkWcfDURlSPHkcvGDVE?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >지도</a
+                >
+              </dt>
+              <dt>주소</dt>
+              <dd data-field="address" lang="ko">
+                대한민국, 서울특별시 강서구, 화곡동 1031-1 2층
+              </dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            data-emoji="🇰🇷"
+            data-lat="37.573455"
+            data-lng="127.071526"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">홍빌리어드당구클럽</span>
+            </h3>
+            <dl class="club-meta">
+              <dt data-field="map">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ50B9Wju7fDUR3eZLmYqUINI?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >지도</a
+                >
+              </dt>
+              <dt>주소</dt>
+              <dd data-field="address" lang="ko">
+                대한민국, 서울특별시 동대문구, 장안동 306-3 지하
+              </dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            data-emoji="🇰🇷"
+            data-lat="37.4904321"
+            data-lng="127.1273283"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">킹콩빌리어드</span>
+            </h3>
+            <dl class="club-meta">
+              <dt data-field="map">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJxfCjS52vfDURZQaow23qebo?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >지도</a
+                >
+              </dt>
+              <dt>주소</dt>
+              <dd data-field="address" lang="ko">
+                대한민국, 서울특별시 송파구, 송이로 194 래미안빌딩 4F
+              </dd>
+            </dl>
+          </article>
+          <article
+            class="club"
+            data-emoji="🇰🇷"
+            data-lat="37.5511663"
+            data-lng="127.2084201"
+          >
+            <h3 class="club-name">
+              <span lang="ko" data-field="name">비즐캐롬클럽</span>
+            </h3>
+            <dl class="club-meta">
+              <dt data-field="map">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-b6cg36xfDURLcb6A4SeGT4?entry=gemini&amp;utm_source=gemini&amp;utm_campaign=gem-default"
+                  >지도</a
+                >
+              </dt>
+              <dt>주소</dt>
+              <dd data-field="address" lang="ko">
+                대한민국, 경기도 하남시, 덕풍동 744-2 풍산캐슬빌딩 10층
+                1001호-1005호
               </dd>
             </dl>
           </article>
