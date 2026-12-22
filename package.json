@@ -50,7 +50,7 @@
     "@types/chai": "5.2.3",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.12",
-    "@types/three": "0.187.0",
+    "@types/three": "0.188.0",
     "canvas": "3.2.5",
     "chai": "6.3.0",
     "concurrently": "10.1.0",
@@ -70,8 +70,8 @@
     "terser-webpack-plugin": "^5.6.1",
     "ts-jest": "29.4.15",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
-    "webpack": "5.114.1",
+    "typescript-eslint": "8.77.0",
+    "webpack": "5.114.2",
     "webpack-cli": "7.3.3",
     "webpack-dev-server": "6.4.1"
   }
