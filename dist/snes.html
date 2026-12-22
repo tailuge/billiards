@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #120d0a;
-      --ui-bg: rgba(20, 14, 18, 0.92);
+      --ui-bg: rgb(20 14 18 / 92%);
       --ui-border: #d8c8a8;
       --ui-border-inner: #6e5a44;
       --text: #f4ebd8;
@@ -17,7 +17,6 @@
     * {
       box-sizing: border-box;
       user-select: none;
-      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -28,14 +27,14 @@
       height: 100%;
       overflow: hidden;
       background-color: var(--bg);
-      font-family: "Courier New", Courier, monospace;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Courier New", sans-serif;
       color: var(--text);
     }
 
     #viewport {
       position: relative;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -45,11 +44,45 @@
 
     canvas {
       display: block;
+      max-width: 100%;
+      max-height: 100%;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 0 2px #3b2a1e;
+      box-shadow: 0 12px 40px rgb(0 0 0 / 85%), 0 0 0 2px #3b2a1e;
       cursor: pointer;
       touch-action: none;
+    }
+
+    /* Crisp native-resolution overlay layer for floating NPC names */
+    #name-layer {
+      position: absolute;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .npc-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: none;
+      transform: translate(-50%, -100%);
+      padding: 2px 4px 0;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: #f4ebd8;
+      background: rgb(18 12 16 / 90%);
+      border: 1px solid #d8c8a8;
+      border-radius: 2px;
+      will-change: transform;
+    }
+
+    .npc-tag.selected {
+      border-color: #f2c94c;
+      color: #f2c94c;
+      z-index: 6;
     }
 
     /* Minimal retro SNES-style HUD */
@@ -72,7 +105,7 @@
       border: 2px solid var(--ui-border);
       box-shadow:
         inset 0 0 0 2px var(--ui-border-inner),
-        0 4px 0 rgba(0, 0, 0, 0.55);
+        0 4px 0 rgb(0 0 0 / 55%);
       border-radius: 3px;
       padding: 4px 8px;
       display: flex;
@@ -174,14 +207,16 @@
       padding: 0 2px;
     }
 
-    @media (max-width: 520px) {
+    @media (width <= 520px) {
       .snes-title {
         display: none;
       }
+
       .snes-box {
         font-size: 11px;
         padding: 3px 6px;
       }
+
       .btn-ctrl {
         width: 26px;
         height: 26px;
@@ -192,30 +227,31 @@
 <body>
   <div id="viewport">
     <canvas id="gameCanvas"></canvas>
+    <div id="name-layer" aria-hidden="true"></div>
   </div>
 
   <!-- Minimal top HUD -->
   <div id="hud">
     <div class="snes-box">
-      <span class="snes-title">Cue Hall</span>
-      <span>TAP NPC</span>
+      <span class="snes-title">당구장</span>
+      <span>NPC 클릭</span>
     </div>
 
-    <div class="snes-box" aria-label="Patron Controls">
-      <button id="btn-minus" class="btn-ctrl" title="Remove Patron">-</button>
+    <div class="snes-box" role="group" aria-label="Patron Controls">
+      <button id="btn-minus" type="button" class="btn-ctrl" title="Remove Patron">-</button>
       <span id="count-display">22/50</span>
-      <button id="btn-plus" class="btn-ctrl" title="Add Patron">+</button>
+      <button id="btn-plus" type="button" class="btn-ctrl" title="Add Patron">+</button>
     </div>
   </div>
 
   <!-- Compact bottom dialog box when an avatar is selected -->
   <div id="inspector" class="snes-box" role="status" aria-live="polite">
     <div class="inspector-row">
-      <span id="insp-name">NAME</span>
-      <button id="insp-close" title="Close">[x]</button>
+      <span id="insp-name">이름</span>
+      <button id="insp-close" type="button" title="닫기">[x]</button>
     </div>
     <div class="inspector-row">
-      <span id="insp-status">wandering</span>
+      <span id="insp-status">돌아다니는 중</span>
     </div>
   </div>
 
@@ -240,6 +276,7 @@
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d", { alpha: false });
       ctx.imageSmoothingEnabled = false;
+      const nameLayer = document.getElementById("name-layer");
 
       const countDisplay = document.getElementById("count-display");
       const btnMinus = document.getElementById("btn-minus");
@@ -249,17 +286,16 @@
       const inspStatus = document.getElementById("insp-status");
       const inspClose = document.getElementById("insp-close");
 
-      // ============================================================
-      // 2. PALETTES & DATA
+      let lastInspStatus = "";
       // ============================================================
       const NAMES = [
-        "Arthur", "Mira", "Toby", "Gwen", "Bram", "Kira", "Dorian", "Lina",
-        "Otis", "Nora", "Felix", "Tess", "Rowan", "Sera", "Caleb", "Iris",
-        "Milo", "Veda", "Jude", "Cleo", "Arlo", "June", "Hugh", "Wren",
-        "Silas", "Faye", "Ezra", "Maya", "Leon", "Ruby", "Nico", "Opal",
-        "Theo", "Cora", "Soren", "Lola", "Hugo", "Iris", "Zeke", "Alma",
-        "Paul", "Rose", "Gale", "Dawn", "Kurt", "Nadia", "Boyd", "Vera",
-        "Rory", "Elsa"
+        "민수", "지영", "현우", "서연", "준호", "수빈", "도윤", "하은",
+        "성민", "예진", "태현", "지민", "동욱", "유진", "재호", "소희",
+        "영수", "미경", "상훈", "은지", "진우", "다은", "기태", "채원",
+        "우진", "보라", "승호", "나영", "경민", "혜린", "정우", "윤서",
+        "시우", "가은", "석진", "아름", "형준", "민지", "건우", "세아",
+        "철수", "영희", "호진", "지혜", "태영", "수진", "민재", "연우",
+        "준영", "하윤"
       ];
 
       const SKIN_TONES = ["#f2cbb0", "#e2b28f", "#c9926b", "#9e6a47", "#f6d7c1"];
@@ -292,6 +328,9 @@
         { id: "right", x: WALL_RIGHT - 16, y: 112, w: 16, h: 120, side: "right" }
       ];
 
+      // Reception payment counter flush against the bottom-right wall edges
+      const receptionDesk = { x: WALL_RIGHT - 56, y: WALL_BOTTOM - 22, w: 56, h: 22 };
+
       // Round bar stools along the top bar counter and side noodle ledges
       const stools = [
         // Along top center bar counter (y=52 is bottom of bar)
@@ -314,12 +353,12 @@
       const TABLE_W = 84;
       const TABLE_H = 44;
       const tables = [
-        { id: 0, x: 58,  y: 96,  w: TABLE_W, h: TABLE_H, felt: "#2c6b48", feltDark: "#225438", balls: [] },
-        { id: 1, x: 198, y: 96,  w: TABLE_W, h: TABLE_H, felt: "#2e5e7a", feltDark: "#234a61", balls: [] },
-        { id: 2, x: 338, y: 96,  w: TABLE_W, h: TABLE_H, felt: "#2c6b48", feltDark: "#225438", balls: [] },
-        { id: 3, x: 58,  y: 194, w: TABLE_W, h: TABLE_H, felt: "#2e5e7a", feltDark: "#234a61", balls: [] },
-        { id: 4, x: 198, y: 194, w: TABLE_W, h: TABLE_H, felt: "#2c6b48", feltDark: "#225438", balls: [] },
-        { id: 5, x: 338, y: 194, w: TABLE_W, h: TABLE_H, felt: "#2e5e7a", feltDark: "#234a61", balls: [] }
+        { id: 0, x: 58,  y: 96,  w: TABLE_W, h: TABLE_H, felt: "#2c6b48", feltDark: "#225438", sagu: false, balls: [] },
+        { id: 1, x: 198, y: 96,  w: TABLE_W, h: TABLE_H, felt: "#2e5e7a", feltDark: "#234a61", sagu: true,  balls: [] },
+        { id: 2, x: 338, y: 96,  w: TABLE_W, h: TABLE_H, felt: "#2c6b48", feltDark: "#225438", sagu: false, balls: [] },
+        { id: 3, x: 58,  y: 194, w: TABLE_W, h: TABLE_H, felt: "#2e5e7a", feltDark: "#234a61", sagu: true,  balls: [] },
+        { id: 4, x: 198, y: 194, w: TABLE_W, h: TABLE_H, felt: "#2c6b48", feltDark: "#225438", sagu: false, balls: [] },
+        { id: 5, x: 338, y: 194, w: TABLE_W, h: TABLE_H, felt: "#2e5e7a", feltDark: "#234a61", sagu: true,  balls: [] }
       ];
 
       // Populate tiny colored billiard balls on each table
@@ -328,7 +367,23 @@
         const innerY = t.y + 10;
         const innerW = t.w - 24;
         const innerH = t.h - 20;
-        if (idx % 2 === 0) {
+        if (t.sagu) {
+          // Korean 4-ball (sagu): 1 yellow, 1 white, and 2 red balls
+          const saguColors = ["#e8e4d8", "#e0b83a", "#c93b32", "#c93b32"];
+          const spots = [
+            [12, Math.floor(innerH * 0.3)],
+            [18, Math.floor(innerH * 0.72)],
+            [innerW - 14, Math.floor(innerH * 0.28)],
+            [innerW - 22, Math.floor(innerH * 0.68)]
+          ];
+          saguColors.forEach((c, i) => {
+            t.balls.push({
+              rx: spots[i][0] + Math.floor(Math.random() * 5) - 2,
+              ry: spots[i][1] + Math.floor(Math.random() * 3) - 1,
+              c
+            });
+          });
+        } else {
           // Fresh rack triangle + cue ball
           t.balls.push({ rx: 14, ry: innerH / 2, c: BALL_COLORS[0] });
           const startX = innerW - 22;
@@ -343,16 +398,6 @@
               });
               b++;
             }
-          }
-        } else {
-          // Mid-game scattered balls
-          t.balls.push({ rx: 18, ry: 12, c: BALL_COLORS[0] });
-          for (let i = 1; i <= 6; i++) {
-            t.balls.push({
-              rx: 8 + Math.floor(Math.random() * (innerW - 14)),
-              ry: 4 + Math.floor(Math.random() * (innerH - 8)),
-              c: BALL_COLORS[i]
-            });
           }
         }
         // Keep references for drawing
@@ -458,65 +503,125 @@
         bctx.fillRect(WALL_LEFT - 2, WALL_BOTTOM, WALL_RIGHT - WALL_LEFT + 4, 2);
 
         // ---- Props along top wall ----
-        // Left: Cue Rack
-        drawCueRack(48, 18);
         // Center: Cozy Snack/Drink Counter
         drawBarCounter(182, 28, 116, 24);
-        // Right: Chalkboard & Framed Painting
+        // Right: Chalkboard & Drink Vending Machine
         drawWallBoard(356, 14, 46, 22);
-        drawCueRack(416, 18);
+        drawVendingMachine(418, 16);
 
         // Small doorway mat at bottom center
         bctx.fillStyle = "#4d2b24";
         bctx.fillRect(WORLD_W / 2 - 22, WALL_BOTTOM - 6, 44, 6);
         bctx.fillStyle = "#7a4438";
         bctx.fillRect(WORLD_W / 2 - 19, WALL_BOTTOM - 5, 38, 4);
-      }
 
-      function drawCueRack(x, y) {
-        bctx.fillStyle = "#2b190f";
-        bctx.fillRect(x, y, 28, 30);
-        bctx.fillStyle = "#6e492c";
-        bctx.fillRect(x + 1, y + 1, 26, 3);
-        bctx.fillRect(x + 1, y + 26, 26, 3);
-        // 4 pool cues
-        for (let i = 0; i < 4; i++) {
-          const cx = x + 4 + i * 6;
-          bctx.fillStyle = "#d9c29c";
-          bctx.fillRect(cx, y + 2, 2, 16);
-          bctx.fillStyle = "#3a2518";
-          bctx.fillRect(cx, y + 18, 2, 9);
-          bctx.fillStyle = "#4b7a9e"; // chalk tip
-          bctx.fillRect(cx, y + 2, 2, 1);
+        // Pre-bake static wooden side counters onto background canvas
+        for (let i = 0; i < counters.length; i++) {
+          const c = counters[i];
+          const x = Math.round(c.x);
+          const y = Math.round(c.y);
+          bctx.fillStyle = "rgba(0,0,0,0.34)";
+          if (c.side === "left") {
+            bctx.fillRect(x + c.w, y + 2, 4, c.h);
+          } else {
+            bctx.fillRect(x - 4, y + 2, 4, c.h);
+          }
+          bctx.fillStyle = "#382114";
+          bctx.fillRect(x, y, c.w, c.h);
+          bctx.fillStyle = "#91633e";
+          bctx.fillRect(x, y, c.w, c.h - 4);
+          bctx.fillStyle = "#b38156";
+          bctx.fillRect(x + 1, y + 1, c.w - 2, 2);
+          bctx.fillRect(x + (c.side === "left" ? c.w - 2 : 1), y + 1, 2, c.h - 6);
+          bctx.fillStyle = "#26150c";
+          bctx.fillRect(x, y + c.h - 2, c.w, 2);
         }
       }
 
+      // Pre-bake static overhead pendant light overlay onto an offscreen canvas
+      const lightCanvas = document.createElement("canvas");
+      lightCanvas.width = WORLD_W;
+      lightCanvas.height = WORLD_H;
+      const lctx = lightCanvas.getContext("2d");
+      lctx.imageSmoothingEnabled = false;
+      function bakeLights() {
+        for (let i = 0; i < tables.length; i++) {
+          const t = tables[i];
+          const cx = t.x + t.w / 2;
+          const cy = t.y + t.h / 2;
+          const grad = lctx.createRadialGradient(cx, cy, 8, cx, cy, 66);
+          grad.addColorStop(0, "rgba(255, 224, 150, 0.24)");
+          grad.addColorStop(0.6, "rgba(255, 195, 110, 0.08)");
+          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          lctx.fillStyle = grad;
+          lctx.fillRect(cx - 66, cy - 66, 132, 132);
+        }
+      }
+      bakeLights();
+
+      function drawVendingMachine(x, y) {
+        const w = 28;
+        const h = 38;
+        // Shadow onto floor/wall
+        bctx.fillStyle = "rgba(0, 0, 0, 0.36)";
+        bctx.fillRect(x + 2, y + h, w - 2, 3);
+        // Outer metallic cabinet (retro red/white drink machine)
+        bctx.fillStyle = "#1c181a";
+        bctx.fillRect(x, y, w, h);
+        bctx.fillStyle = "#b83b32";
+        bctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+        // Top highlight edge
+        bctx.fillStyle = "#d95b52";
+        bctx.fillRect(x + 1, y + 1, w - 2, 2);
+        // Dimmed display window backlight
+        bctx.fillStyle = "#8ea8b5";
+        bctx.fillRect(x + 3, y + 4, w - 6, 16);
+        bctx.fillStyle = "#68818e";
+        bctx.fillRect(x + 3, y + 10, w - 6, 1);
+        bctx.fillRect(x + 3, y + 15, w - 6, 1);
+        // Tiny colorful drink cans/bottles inside
+        const cans = ["#e0463c", "#3b82c4", "#5cb85c", "#f0c24b", "#8e5ea2", "#e67e22"];
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 5; c++) {
+            bctx.fillStyle = cans[(r * 5 + c) % cans.length];
+            bctx.fillRect(x + 4 + c * 4, y + 6 + r * 5, 3, 4);
+            bctx.fillStyle = "rgba(255,255,255,0.45)";
+            bctx.fillRect(x + 4 + c * 4, y + 6 + r * 5, 1, 2);
+          }
+        }
+        // Selection buttons & coin slot panel
+        bctx.fillStyle = "#2b2528";
+        bctx.fillRect(x + 3, y + 22, w - 6, 5);
+        bctx.fillStyle = "#f2c94c";
+        bctx.fillRect(x + 5, y + 24, 2, 1);
+        bctx.fillRect(x + 9, y + 24, 2, 1);
+        bctx.fillRect(x + 13, y + 24, 2, 1);
+        bctx.fillStyle = "#95a5a6";
+        bctx.fillRect(x + 20, y + 23, 3, 3);
+        // Bottom pickup chute
+        bctx.fillStyle = "#181416";
+        bctx.fillRect(x + 4, y + 29, w - 8, 7);
+        bctx.fillStyle = "#3a3336";
+        bctx.fillRect(x + 5, y + 30, w - 10, 2);
+      }
+
       function drawBarCounter(x, y, w, h) {
-        // Shadow
-        bctx.fillStyle = "rgba(0,0,0,0.35)";
-        bctx.fillRect(x - 2, y + h, w + 4, 4);
-        // Front wood body
+        // Counter body
         bctx.fillStyle = "#382114";
         bctx.fillRect(x, y, w, h);
-        // Countertop
+        // Wooden countertop
         bctx.fillStyle = "#91633e";
-        bctx.fillRect(x - 2, y, w + 4, 7);
+        bctx.fillRect(x, y, w, 10);
         bctx.fillStyle = "#b38156";
-        bctx.fillRect(x - 2, y, w + 4, 2);
-        // Little mugs/bottles on counter
-        const items = [
-          { dx: 14, c: "#6ba353" },
-          { dx: 26, c: "#d99d3b" },
-          { dx: 34, c: "#8a3c3c" },
-          { dx: 82, c: "#4e7ea8" },
-          { dx: 92, c: "#d9d0bd" }
-        ];
-        items.forEach(it => {
-          bctx.fillStyle = it.c;
-          bctx.fillRect(x + it.dx, y - 3, 4, 6);
-          bctx.fillStyle = "rgba(255,255,255,0.4)";
-          bctx.fillRect(x + it.dx + 1, y - 2, 1, 2);
-        });
+        bctx.fillRect(x + 1, y + 1, w - 2, 2);
+        // Front vertical trim panels
+        bctx.fillStyle = "#4e3221";
+        for (let px = x + 4; px < x + w - 4; px += 18) {
+          bctx.fillRect(px, y + 12, 14, h - 14);
+        }
+        // Bottom baseboard
+        bctx.fillStyle = "#26150c";
+        bctx.fillRect(x, y + h - 2, w, 2);
       }
 
       function drawWallBoard(x, y, w, h) {
@@ -541,6 +646,15 @@
       function isBlocked(x, y, pad = 6) {
         if (x < WALL_LEFT + pad || x > WALL_RIGHT - pad) return true;
         if (y < WALL_TOP + 6 || y > WALL_BOTTOM - 3) return true;
+        // Reception desk & staff area at bottom right
+        if (
+          x > receptionDesk.x - pad &&
+          x < receptionDesk.x + receptionDesk.w + pad &&
+          y > receptionDesk.y - 12 &&
+          y < WALL_BOTTOM
+        ) {
+          return true;
+        }
         // Side noodle counters
         for (let i = 0; i < counters.length; i++) {
           const c = counters[i];
@@ -629,9 +743,16 @@
           : getRandomOpenSpot();
 
         const idx = (nextId - 1) % NAMES.length;
+        const avatarName = NAMES[idx];
+        const tagEl = document.createElement("div");
+        tagEl.className = "npc-tag";
+        tagEl.textContent = avatarName;
+        nameLayer.appendChild(tagEl);
+
         const avatar = {
           id: nextId++,
-          name: NAMES[idx],
+          name: avatarName,
+          tagEl,
           x: spot.x,
           y: spot.y,
           tx: spot.x,
@@ -641,7 +762,7 @@
           speed: 22 + Math.random() * 14,
           state: "idle", // "idle" | "walk" | "to_stool" | "eating"
           targetStool: null,
-          statusText: "watching",
+          statusText: "구경 중",
           timer: 1 + Math.random() * 3,
           animTime: Math.random() * 10,
           skin: SKIN_TONES[Math.floor(Math.random() * SKIN_TONES.length)],
@@ -665,7 +786,7 @@
             a.tx = stool.x;
             a.ty = stool.y;
             a.desiredFace = stool.face;
-            a.statusText = "heading to noodles";
+            a.statusText = "국수 먹으러 가는 중";
             a.state = "to_stool";
             a.timer = 7 + Math.random() * 3;
             return;
@@ -677,13 +798,13 @@
           a.tx = s.x;
           a.ty = s.y;
           a.desiredFace = s.face;
-          a.statusText = Math.random() < 0.5 ? "lining up shot" : "watching game";
+          a.statusText = Math.random() < 0.5 ? "각도 잡는 중" : "게임 구경 중";
         } else {
           const s = getRandomOpenSpot();
           a.tx = s.x;
           a.ty = s.y;
           a.desiredFace = null;
-          a.statusText = "wandering";
+          a.statusText = "돌아다니는 중";
         }
         a.state = "walk";
         a.timer = 4 + Math.random() * 4;
@@ -698,6 +819,9 @@
           const removed = avatars.pop();
           if (removed) {
             releaseStool(removed);
+            if (removed.tagEl && removed.tagEl.parentNode) {
+              removed.tagEl.parentNode.removeChild(removed.tagEl);
+            }
             if (removed.id === selectedAvatarId) {
               selectAvatar(null);
             }
@@ -711,12 +835,15 @@
       function selectAvatar(avatar) {
         if (!avatar) {
           selectedAvatarId = null;
+          lastInspStatus = "";
           inspector.classList.remove("visible");
           return;
         }
         selectedAvatarId = avatar.id;
         inspName.textContent = avatar.name;
-        inspStatus.textContent = avatar.statusText;
+        const nextStatus = avatar.state === "walk" ? "돌아다니는 중" : avatar.statusText;
+        lastInspStatus = nextStatus;
+        inspStatus.textContent = nextStatus;
         inspector.classList.add("visible");
       }
 
@@ -748,7 +875,7 @@
                   a.y = a.targetStool.y;
                   a.dir = a.targetStool.face;
                   a.state = "eating";
-                  a.statusText = Math.random() < 0.5 ? "eating noodles" : "slurping ramen";
+                  a.statusText = Math.random() < 0.5 ? "국수 먹는 중" : "라면 후루룩";
                   a.timer = 6 + Math.random() * 7;
                 } else {
                   releaseStool(a);
@@ -798,9 +925,13 @@
             }
           }
 
-          // Keep inspector status synced
+          // Keep inspector status synced (only touch DOM when text changes)
           if (a.id === selectedAvatarId) {
-            inspStatus.textContent = a.state === "walk" ? "wandering" : a.statusText;
+            const nextStatus = a.state === "walk" ? "돌아다니는 중" : a.statusText;
+            if (nextStatus !== lastInspStatus) {
+              lastInspStatus = nextStatus;
+              inspStatus.textContent = nextStatus;
+            }
           }
         }
       }
@@ -939,21 +1070,23 @@
         ctx.fillStyle = "rgba(255,255,255,0.14)";
         ctx.fillRect(fx + 14, fy + 2, 1, fh - 4);
 
-        // Brass corner plates + pockets
-        const pockets = [
-          [fx - 2, fy - 2],
-          [fx + fw / 2 - 2, fy - 3],
-          [fx + fw - 3, fy - 2],
-          [fx - 2, fy + fh - 3],
-          [fx + fw / 2 - 2, fy + fh - 2],
-          [fx + fw - 3, fy + fh - 3]
-        ];
-        pockets.forEach(([px, py]) => {
-          ctx.fillStyle = "#b8964e"; // brass rim
-          ctx.fillRect(px - 1, py - 1, 7, 7);
-          ctx.fillStyle = "#120c09"; // pocket hole
-          ctx.fillRect(px, py, 5, 5);
-        });
+        // Brass corner plates + pockets (only on pool tables, omitted on Korean sagu carom tables)
+        if (!t.sagu) {
+          const pockets = [
+            [fx - 2, fy - 2],
+            [fx + fw / 2 - 2, fy - 3],
+            [fx + fw - 3, fy - 2],
+            [fx - 2, fy + fh - 3],
+            [fx + fw / 2 - 2, fy + fh - 2],
+            [fx + fw - 3, fy + fh - 3]
+          ];
+          pockets.forEach(([px, py]) => {
+            ctx.fillStyle = "#1b452d"; // dark green rim
+            ctx.fillRect(px - 1, py - 1, 7, 7);
+            ctx.fillStyle = "#120c09"; // pocket hole
+            ctx.fillRect(px, py, 5, 5);
+          });
+        }
 
         // Tiny billiard balls on felt
         for (let i = 0; i < t.balls.length; i++) {
@@ -967,6 +1100,48 @@
           ctx.fillStyle = "rgba(255,255,255,0.5)";
           ctx.fillRect(bx, by, 1, 1);
         }
+      }
+
+      function drawReceptionDesk(d) {
+        const x = Math.round(d.x);
+        const y = Math.round(d.y);
+        // Subtle floor shadow along the open left side
+        ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
+        ctx.fillRect(x - 3, y + 2, 3, d.h - 2);
+        // Dark wood counter body (matches other counters)
+        ctx.fillStyle = "#382114";
+        ctx.fillRect(x, y, d.w, d.h);
+        // Wooden countertop
+        ctx.fillStyle = "#91633e";
+        ctx.fillRect(x, y, d.w, 10);
+        // Top highlight bevel
+        ctx.fillStyle = "#b38156";
+        ctx.fillRect(x + 1, y + 1, d.w - 2, 2);
+        ctx.fillStyle = "#6b472b";
+        ctx.fillRect(x, y + 9, d.w, 1);
+        // Front vertical trim panels
+        ctx.fillStyle = "#4e3221";
+        for (let px = x + 4; px < x + d.w - 4; px += 18) {
+          ctx.fillRect(px, y + 12, 14, d.h - 14);
+        }
+        // Bottom baseboard
+        ctx.fillStyle = "#26150c";
+        ctx.fillRect(x, y + d.h - 2, d.w, 2);
+        // Cash register
+        ctx.fillStyle = "#2b2528";
+        ctx.fillRect(x + 6, y + 2, 11, 6);
+        ctx.fillStyle = "#8ab4c9";
+        ctx.fillRect(x + 8, y + 3, 7, 2);
+        // Card payment terminal
+        ctx.fillStyle = "#1c2024";
+        ctx.fillRect(x + 23, y + 3, 5, 5);
+        ctx.fillStyle = "#5cb85c";
+        ctx.fillRect(x + 24, y + 4, 3, 2);
+        // Small receipt tray / ledger
+        ctx.fillStyle = "#42678a";
+        ctx.fillRect(x + d.w - 15, y + 3, 10, 5);
+        ctx.fillStyle = "#e8dfc8";
+        ctx.fillRect(x + d.w - 14, y + 4, 8, 3);
       }
 
       function drawAvatar(a, timeSec) {
@@ -1036,7 +1211,8 @@
         }
 
         // Selection reticle + floating pixel name badge
-        if (a.id === selectedAvatarId) {
+        const isSelected = a.id === selectedAvatarId;
+        if (isSelected) {
           const arrowBob = Math.round(Math.sin(timeSec * 6) * 1.5);
           const ay = py - 21 + seatOffset + arrowBob;
           ctx.fillStyle = "#18100c";
@@ -1045,49 +1221,35 @@
           ctx.fillRect(px - 2, ay - 2, 4, 2);
           ctx.fillRect(px - 1, ay, 2, 1);
           ctx.fillRect(px, ay + 1, 1, 1);
-
-          // Tiny floating name tag above arrow
-          ctx.font = "bold 7px monospace";
-          const tw = ctx.measureText(a.name).width;
-          const bx = Math.round(px - tw / 2 - 3);
-          const by = ay - 13;
-          ctx.fillStyle = "rgba(18, 12, 16, 0.9)";
-          ctx.fillRect(bx, by, tw + 6, 9);
-          ctx.strokeStyle = "#d8c8a8";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(bx + 0.5, by + 0.5, tw + 5, 8);
-          ctx.fillStyle = "#f4ebd8";
-          ctx.fillText(a.name, bx + 3, by + 7);
         }
       }
 
-      function drawOverheadLights() {
-        ctx.save();
-        ctx.globalCompositeOperation = "screen";
-        for (let i = 0; i < tables.length; i++) {
-          const t = tables[i];
-          const cx = t.x + t.w / 2;
-          const cy = t.y + t.h / 2;
-          const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 66);
-          grad.addColorStop(0, "rgba(255, 224, 150, 0.24)");
-          grad.addColorStop(0.6, "rgba(255, 195, 110, 0.08)");
-          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = grad;
-          ctx.fillRect(cx - 66, cy - 66, 132, 132);
+      // Reusable draw list to avoid per-frame array allocations
+      const drawList = [];
+
+      function updateNameTags(timeSec) {
+        for (let i = 0; i < avatars.length; i++) {
+          const a = avatars[i];
+          const isSelected = a.id === selectedAvatarId;
+          const seatOffset = a.state === "eating" ? -2 : 0;
+          const tagWorldY = isSelected
+            ? a.y - 24 + seatOffset + Math.sin(timeSec * 6) * 1.5
+            : a.y - 18 + seatOffset;
+
+          const sx = (a.x / WORLD_W) * currentCssW;
+          const sy = (tagWorldY / WORLD_H) * currentCssH;
+          a.tagEl.style.display = "block";
+          a.tagEl.className = isSelected ? "npc-tag selected" : "npc-tag";
+          a.tagEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -100%)`;
         }
-        ctx.restore();
       }
 
       function render(timeSec) {
-        // 1. Baked wooden floor & walls
+        // 1. Baked wooden floor, walls & side counters
         ctx.drawImage(bgCanvas, 0, 0);
 
-        // 2. Collect counters, stools, noodle bowls, tables & avatars for Y-sorting
-        const drawList = [];
-        for (let i = 0; i < counters.length; i++) {
-          const c = counters[i];
-          drawList.push({ sortY: c.y + c.h, type: "counter", obj: c });
-        }
+        // 2. Collect stools, noodle bowls, tables, desk & avatars for Y-sorting
+        drawList.length = 0;
         for (let i = 0; i < stools.length; i++) {
           const s = stools[i];
           drawList.push({ sortY: s.y - 1, type: "stool", obj: s });
@@ -1097,6 +1259,7 @@
           const t = tables[i];
           drawList.push({ sortY: t.y + t.h - 2, type: "table", obj: t });
         }
+        drawList.push({ sortY: receptionDesk.y + receptionDesk.h, type: "desk", obj: receptionDesk });
         for (let i = 0; i < avatars.length; i++) {
           const a = avatars[i];
           drawList.push({ sortY: a.y, type: "avatar", obj: a });
@@ -1105,40 +1268,56 @@
 
         for (let i = 0; i < drawList.length; i++) {
           const item = drawList[i];
-          if (item.type === "counter") {
-            drawCounter(item.obj);
-          } else if (item.type === "stool") {
+          if (item.type === "stool") {
             drawStool(item.obj);
           } else if (item.type === "bowl") {
             drawNoodleBowl(item.obj, timeSec);
           } else if (item.type === "table") {
             drawTable(item.obj);
+          } else if (item.type === "desk") {
+            drawReceptionDesk(item.obj);
           } else {
             drawAvatar(item.obj, timeSec);
           }
         }
 
-        // 3. Cozy warm pendant light pools over each table
-        drawOverheadLights();
+        // 3. Single blit of pre-baked overhead pendant light pools
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.drawImage(lightCanvas, 0, 0);
+        ctx.restore();
+
+        // 4. Sync crisp HTML name tags over the canvas
+        updateNameTags(timeSec);
       }
 
       // ============================================================
       // 9. RESPONSIVE CANVAS SCALING & POINTER INTERACTION
       // ============================================================
+      const viewportEl = document.getElementById("viewport");
+      let currentCssW = WORLD_W;
+      let currentCssH = WORLD_H;
       function resizeCanvas() {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
+        const vw = viewportEl.clientWidth || window.innerWidth;
+        const vh = viewportEl.clientHeight || window.innerHeight;
+        // Scale to fit available panel space while preserving original aspect ratio
         const scale = Math.min(vw / WORLD_W, vh / WORLD_H);
         const cssW = Math.floor(WORLD_W * scale);
         const cssH = Math.floor(WORLD_H * scale);
-
+        currentCssW = cssW;
+        currentCssH = cssH;
         canvas.width = WORLD_W;
         canvas.height = WORLD_H;
         canvas.style.width = `${cssW}px`;
         canvas.style.height = `${cssH}px`;
+        nameLayer.style.width = `${cssW}px`;
+        nameLayer.style.height = `${cssH}px`;
         ctx.imageSmoothingEnabled = false;
       }
 
+      if (window.ResizeObserver) {
+        new ResizeObserver(resizeCanvas).observe(viewportEl);
+      }
       window.addEventListener("resize", resizeCanvas);
       resizeCanvas();
 
