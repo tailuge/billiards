@@ -942,10 +942,6 @@
     display: flex;
     flex-direction: column;
   }
-  :host([sidebar]) user-list {
-    flex: 1 1 auto;
-    min-height: 0;
-  }
   .panel-header {
     display: flex;
     align-items: center;
@@ -1000,77 +996,10 @@
     :host::-webkit-scrollbar {
       display: none;
     }
-    h1 {
-      font-size: 1rem;
-      color: var(--text-dim);
-      text-align: left;
-      margin: 0;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-    h1 a {
-      color: inherit;
-      text-decoration: none;
-    }
-    h1 a:hover {
-      text-decoration: underline;
-    }
-    h1 .version {
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      margin-left: 0.25rem;
-      vertical-align: super;
-      font-weight: 200;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      gap: 0.4rem;
-    }
-    .topbar .logo {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-      filter: grayscale(100%);
-      opacity: 0.7;
-    }
-    .topbrand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-      color: inherit;
-      flex-shrink: 0;
-    }
-    .topbrand:hover {
-      opacity: 0.85;
-    }
-    .topbrand .logo {
-      opacity: 1;
-      transition: opacity 0.2s;
-    }
-    .topbar h1 {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
-    }
-    .topbar settings-modal {
-      flex-shrink: 0;
-    }
-    .topbar user-badge {
-      min-width: 0;
-    }
-    /* The name hint hangs off the badge. It is absolute inside this wrapper, so
-       it needs no measurement: the wrap is exactly as wide as the badge. */
-    .badge-wrap {
-      position: relative;
-      display: flex;
-      min-width: 0;
+    app-topbar {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
     }
     .panel {
       background: var(--surface);
@@ -1163,7 +1092,7 @@
       gap: 0.2rem;
       flex: 1;
     }
-  `];var Ke=1856,Ve=r=>`v${Math.floor(r/100)}.${String(r%100).padStart(2,"0")}`;var gt=typeof localStorage<"u"&&localStorage.getItem("useProxy")==="true"?"nchanproxy.tailuge.workers.dev":"billiards-network.onrender.com",de=typeof window<"u"&&(window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"),bt=de?`ws://${window.location.hostname}:80`:`wss://${gt}`;var w=de?"":"https://billiards-network.onrender.com",C=typeof window<"u"&&window.location.hostname.includes("vercel"),gi=`${bt.replace(/^ws/,"http")}/health`;var bi=de?`http://${window.location.hostname}:8080/`:"https://billiards.tailuge.workers.dev/";var fi=60*1e3,ft=0;typeof document<"u"&&document.addEventListener("visibilitychange",()=>{document.hidden||(ft=0)});var xt={eightball:"eightball",snooker:"snooker",threecushion:"threecushion","threecushion:traditional":"threecushion",nineball:"nineball",sagu:"sagu",libre:"libre"},vt={eightball:"\u{1F3B1}",snooker:"\u{1F534}",threecushion:"\u2462",nineball:"\u2468",sagu:"\u2463"},yt=r=>{let t=(typeof location>"u"?"":location.pathname.replace(/[^/]*$/,"")).split("/").filter(Boolean).length;return`${"../".repeat(t)}assets/${r}`},wt={"-club":"\u{1F9ED}","-bot":"\u{1F916}","-exam":"\u{1F4DC}","-speedrun":"\u{1F45F}"},_t=r=>{if(r==="reveal")return s`<span title="reveal" aria-label="reveal">🂡</span>`;for(let[t,i]of Object.entries(wt))if(r.endsWith(t)){let a=r.slice(0,-t.length),n=vt[a];if(n)return s`<span title="${r}" aria-label="${r}"
+  `];var Ke=1859,Ve=r=>`v${Math.floor(r/100)}.${String(r%100).padStart(2,"0")}`;var gt=typeof localStorage<"u"&&localStorage.getItem("useProxy")==="true"?"nchanproxy.tailuge.workers.dev":"billiards-network.onrender.com",de=typeof window<"u"&&(window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"),bt=de?`ws://${window.location.hostname}:80`:`wss://${gt}`;var w=de?"":"https://billiards-network.onrender.com",C=typeof window<"u"&&window.location.hostname.includes("vercel"),gi=`${bt.replace(/^ws/,"http")}/health`;var bi=de?`http://${window.location.hostname}:8080/`:"https://billiards.tailuge.workers.dev/";var fi=60*1e3,ft=0;typeof document<"u"&&document.addEventListener("visibilitychange",()=>{document.hidden||(ft=0)});var xt={eightball:"eightball",snooker:"snooker",threecushion:"threecushion","threecushion:traditional":"threecushion",nineball:"nineball",sagu:"sagu",libre:"libre"},vt={eightball:"\u{1F3B1}",snooker:"\u{1F534}",threecushion:"\u2462",nineball:"\u2468",sagu:"\u2463"},yt=r=>{let t=(typeof location>"u"?"":location.pathname.replace(/[^/]*$/,"")).split("/").filter(Boolean).length;return`${"../".repeat(t)}assets/${r}`},wt={"-club":"\u{1F9ED}","-bot":"\u{1F916}","-exam":"\u{1F4DC}","-speedrun":"\u{1F45F}"},_t=r=>{if(r==="reveal")return s`<span title="reveal" aria-label="reveal">🂡</span>`;for(let[t,i]of Object.entries(wt))if(r.endsWith(t)){let a=r.slice(0,-t.length),n=vt[a];if(n)return s`<span title="${r}" aria-label="${r}"
           >${n}${i}</span
         >`}let e=xt[r];return e?s`<img
         src=${yt(`${e}.png`)}

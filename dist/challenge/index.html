@@ -1456,13 +1456,9 @@
          `sagu-eat` is what getEmoji spots (../utils.js), the way the map uses
          `-map`/`-club`; matching the game's rule also keeps the handoff from
          looking like a rule change. -->
-    <app-topbar
-      rule-type="sagu-eat"
-      online-count
-      name-hint
-      no-version
-    ></app-topbar>
-    <remote-inbox></remote-inbox>
+    <lobby-session rule-type="sagu-eat" no-version handoff>
+      <app-topbar online-count name-hint></app-topbar>
+    </lobby-session>
 
     <header>
       <h1>한국 음식 탐험 🍜</h1>

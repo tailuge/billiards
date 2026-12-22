@@ -112,7 +112,10 @@ https://4388.fun/g/2295
 
 https://popshof.com/practice
 
+https://vibegamebox.com/games/billiards-3d/
+
 https://github.com/hlxwell/billiard-simulator
+
 https://pool-trainer-gamma.vercel.app/
 
 https://damoang.net/lecture/11746
