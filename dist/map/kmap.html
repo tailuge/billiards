@@ -243,7 +243,7 @@
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 2px;
 
         /* Gutter between the panel and the viewport, matching the lobby's
            inset content column. */
@@ -280,7 +280,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        padding: 0.4rem 0 0.55rem;
+        padding: 1px 0;
         border-bottom: 1px solid var(--border-light);
       }
 
@@ -291,19 +291,44 @@
       h1 {
         margin: 0;
         font-family: var(--serif);
-        font-size: clamp(1.3rem, 3.4vw, 1.7rem);
+        font-size: clamp(1rem, 2.4vw, 1.25rem);
         font-weight: 600;
         letter-spacing: 0.05em;
-        line-height: 1.2;
+        line-height: 1.1;
       }
 
       /* The tagline stays quiet and wraps under the title on narrow screens,
          so it never crowds the map. */
       header p {
-        margin: 0.25rem 0 0;
+        margin: 1px 0 0;
         color: var(--muted);
-        font-size: 0.75rem;
-        line-height: 1.4;
+        font-size: 0.7rem;
+        line-height: 1.2;
+      }
+
+      /* Shorter flag switcher: the shared map-toggle.css keeps its 36px height
+         and 3px padding; this page's compact masthead overrides them. */
+      .map-toggle {
+        width: 62px;
+        height: 28px;
+        padding: 0;
+      }
+
+      .map-toggle .thumb {
+        top: 1px;
+        left: 1px;
+        width: 28px;
+        height: 24px;
+      }
+
+      .map-toggle[data-page="jp"] .thumb {
+        transform: translateX(32px);
+      }
+
+      .map-toggle a {
+        width: 28px;
+        height: 24px;
+        font-size: 14px;
       }
 
       /* The tagline's help button. The instructions live inside the folded
@@ -358,9 +383,10 @@
       app-topbar,
       header,
       footer,
-      main {
+      main,
+      snes-hall {
         width: 100%;
-        max-width: min(80rem, 100%);
+        max-width: 900px;
         margin-inline: auto;
       }
 
@@ -392,13 +418,23 @@
         min-height: 0;
         max-height: calc(100vh - var(--chrome));
         max-height: calc(100dvh - var(--chrome));
-        margin-top: 0.4rem;
+        margin-top: 0;
         padding: 0;
         overflow: hidden;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 4px;
         box-shadow: 0 18px 36px -30px #000;
+      }
+
+      snes-hall {
+        display: block;
+        flex: 0 0 auto;
+        width: min(100%, calc(50vh * 1.6));
+        width: min(100%, calc(50dvh * 1.6));
+        aspect-ratio: 480 / 300;
+        margin-inline: auto;
+        border-radius: 4px;
       }
 
       /* The hall directory: every club the map plots, kept in the page as real
@@ -891,6 +927,17 @@
         border-radius: 0;
       }
 
+      /* Soft inner shadow over the tiles: the pane sits above Leaflet's panes
+         so the edge darkens without touching the map controls' interactions. */
+      #map::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1000;
+        pointer-events: none;
+        box-shadow: inset 0 0 100px rgb(0 0 0 / 80%);
+      }
+
       .leaflet-container {
         background: var(--bg);
         font-family: inherit;
@@ -1349,14 +1396,6 @@
           padding: 0 0.5rem 0.5rem;
         }
 
-        header {
-          padding: 0.3rem 0 0.45rem;
-        }
-
-        h1 {
-          font-size: 1.2rem;
-        }
-
         /* On a narrow screen the chrome above and below is smaller, so main
            gets its own cap. The map and the floating list keep the same
            layout as on a desktop. */
@@ -1430,6 +1469,8 @@
       </div>
       <div id="map"></div>
     </main>
+
+    <snes-hall fill></snes-hall>
 
     <!-- The hall directory: every club the map plots, as real HTML rather than
                    a script array, so a crawler that runs no script still reads each
