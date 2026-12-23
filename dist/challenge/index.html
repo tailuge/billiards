@@ -1072,13 +1072,13 @@
       }
 
       /* A linked picture under the guide heading, like the dish card's image:
-         a quiet, outlined frame on the page colour. It floats left so the
-         guide's first paragraph wraps beside it, and clears the panel's
-         two-column split on wide screens. */
+         a quiet, outlined frame on the page colour. It takes the full width of
+         its column, so on wide screens it fills one guide column and the prose
+         starts below it. */
       .guide-image-link {
         float: left;
-        width: min(45%, 16rem);
-        margin: 0.3rem 0.75rem 0.4rem 0;
+        width: 100%;
+        margin: 0.3rem 0 0.4rem;
       }
 
       .guide-image {
@@ -1088,6 +1088,21 @@
         border: 1px solid var(--border);
         border-radius: 4px;
         background: var(--bg);
+      }
+
+      /* Label under the guide picture: a small link in the accent colour, so
+         the picture reads as a way into the club map. */
+      .guide-image-caption {
+        display: block;
+        margin-top: 0.3rem;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .guide-image-link:hover .guide-image-caption {
+        text-decoration: underline;
       }
 
       /* The closing note's heading sits mid-panel, where it needs the
@@ -1716,6 +1731,7 @@
             alt="한국 당구장 지도 kmap"
             loading="lazy"
           />
+          <span class="guide-image-caption">내 클럽 찾기</span>
         </a>
         <p class="guide-text">
           사구는 수구 두 개와 빨간 공 두 개, 총 네 개의 공으로 즐기는 한국식

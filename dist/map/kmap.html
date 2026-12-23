@@ -20,7 +20,7 @@
     <title>우리 당구장에 힘을 모아주세요!｜3쿠션 클럽 배틀</title>
     <meta
       name="description"
-      content="우리 당구장에 힘을 모아주세요! 한국의 3쿠션 당구장을 지도에서 찾아 게임을 즐기면 그 클럽의 포인트와 순위가 올라가는 클럽 배틀. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다."
+      content="우리 동네 당구장을 응원해 주세요! 전국 당구장 순위에 도전하고, 온라인 3쿠션 게임을 즐기며 좋아하는 당구장에 포인트를 모아보세요. 새로운 당구장도 직접 추가할 수 있습니다"
     />
     <meta
       name="keywords"
@@ -37,7 +37,7 @@
     />
     <meta
       property="og:description"
-      content="우리 당구장에 힘을 모아주세요! 한국의 3쿠션 당구장을 지도에서 찾아 게임을 즐기면 그 클럽의 포인트와 순위가 올라가는 클럽 배틀. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다."
+      content="우리 동네 당구장을 응원해 주세요! 전국 당구장 순위에 도전하고, 온라인 3쿠션 게임을 즐기며 좋아하는 당구장에 포인트를 모아보세요. 새로운 당구장도 직접 추가할 수 있습니다"
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
@@ -63,7 +63,7 @@
     />
     <meta
       name="twitter:description"
-      content="우리 당구장에 힘을 모아주세요! 한국의 3쿠션 당구장을 지도에서 찾아 게임을 즐기면 그 클럽의 포인트와 순위가 올라가는 클럽 배틀. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다."
+      content="우리 동네 당구장을 응원해 주세요! 전국 당구장 순위에 도전하고, 온라인 3쿠션 게임을 즐기며 좋아하는 당구장에 포인트를 모아보세요. 새로운 당구장도 직접 추가할 수 있습니다"
     />
     <meta
       name="twitter:image"
@@ -85,7 +85,7 @@
             "@id": "https://billiards.tailuge.workers.dev/map/#webpage",
             "url": "https://billiards.tailuge.workers.dev/map/",
             "name": "우리 당구장에 힘을 모아주세요!｜3쿠션 클럽 배틀",
-            "description": "우리 당구장에 힘을 모아주세요! 한국의 3쿠션 당구장을 지도에서 찾아 게임을 즐기면 그 클럽의 포인트와 순위가 올라가는 클럽 배틀. 각 당구장의 주소와 위치를 보며 브라우저에서 3쿠션 게임을 즐길 수 있습니다.",
+            "description": "우리 동네 당구장을 응원해 주세요! 전국 당구장 순위에 도전하고, 온라인 3쿠션 게임을 즐기며 좋아하는 당구장에 포인트를 모아보세요. 새로운 당구장도 직접 추가할 수 있습니다",
             "inLanguage": "ko",
             "breadcrumb": {
               "@id": "https://billiards.tailuge.workers.dev/map/#breadcrumb"
@@ -130,6 +130,7 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://basemaps.cartocdn.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="../assets/threecushion.png" />
 
     <link rel="stylesheet" href="map-toggle.css" />
     <link
@@ -603,6 +604,7 @@
       /* Japanese reads better with looser leading than the stories' 1.7, and
          the measure is capped because the note spans both columns. */
       .clubs-note p,
+      .clubs-note ul,
       .clubs-note ol {
         max-width: 42rem;
         margin: 0;
@@ -611,6 +613,7 @@
         line-height: 1.8;
       }
 
+      .clubs-note ul,
       .clubs-note ol {
         padding-left: 1.4rem;
       }
@@ -1471,6 +1474,9 @@
     </main>
 
     <snes-hall fill></snes-hall>
+    <p class="sr-only" lang="ko">
+      실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장
+    </p>
 
     <!-- The hall directory: every club the map plots, as real HTML rather than
                    a script array, so a crawler that runs no script still reads each
@@ -1494,13 +1500,18 @@
                them. -->
           <section class="clubs-note" lang="ko" id="instructions" tabindex="-1">
             <h2>놀이 방법</h2>
+            <p>우리 동네 당구장을 응원해 주세요!</p>
+            <ul>
+              <li>전국 당구장 랭킹에 도전하세요.</li>
+              <li>
+                좋아하는 당구장을 선택하고 온라인 당구 게임을 즐겨보세요.
+              </li>
+              <li>게임을 할 때마다 해당 당구장에 포인트가 쌓입니다.</li>
+              <li>친구들과 함께 우리 당구장의 순위를 올려보세요.</li>
+            </ul>
             <p>
-              목록에서 동네 당구장을 찾아 게임 한 판 어때요? 플레이할 때마다
-              포인트가 그 클럽의 총점에 쏙쏙 더해지고, 클럽 순위도 쭉 올라가요.
-              좋아하는 클럽이 있다면 많이많이 플레이해서 응원해 주세요. 한국의
-              모든 당구장을 다 돌아다니는 것도 잊지 마시고요! 그리고 우리 동네
-              당구장이나 학교가 보이지 않는다면, 부담 갖지 말고 편하게 ‘내
-              당구장 추가’로 알려 주세요. 금방 함께할 수 있어요!
+              우리 동네 당구장이나 학교가 보이지 않는다면, 부담 갖지 말고 편하게
+              ‘내 당구장 추가’로 알려 주세요. 금방 함께할 수 있어요!
             </p>
           </section>
 
@@ -2108,6 +2119,8 @@
       }
 
       function select(name, pan) {
+        const snesHall = document.querySelector("snes-hall")
+        if (snesHall) snesHall.club = name
         Object.keys(rows).forEach(function (key) {
           rows[key].classList.toggle("active", key === name)
         })
@@ -2132,6 +2145,8 @@
 
       // Close the expanded hall and zoom back out to the starting view.
       function closeSelected() {
+        const snesHall = document.querySelector("snes-hall")
+        if (snesHall) snesHall.club = ""
         Object.keys(rows).forEach(function (key) {
           rows[key].classList.remove("active")
         })
