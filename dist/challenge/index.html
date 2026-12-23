@@ -845,10 +845,6 @@
         gap: 0.2rem;
       }
 
-      .score-popover .play-btn {
-        margin-top: 0.35rem;
-      }
-
       /* The card's off-ramp, for a player who is done rather than retrying:
          quieter than the replay button, so it reads as leaving and not as the
          recommended next step. A real link, so it navigates like any other and
@@ -920,6 +916,21 @@
       .score-popover-link:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 1px;
+      }
+
+      /* One action on the card is highlighted at random each time it opens. */
+      .score-popover-actions .is-highlighted,
+      .score-popover-actions .is-highlighted:hover {
+        border: 1px solid #1b417c;
+        background-color: #2f6fd6;
+        background-image: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 14%) 0%,
+          rgb(255 255 255 / 3%) 48%,
+          rgb(0 0 0 / 12%) 100%
+        );
+        color: #fff;
+        box-shadow: 0 1px 0 #1b417c;
       }
 
       .score-label {
@@ -1582,7 +1593,7 @@
                 <button
                   type="button"
                   id="hiscore-popover-play"
-                  class="play-btn"
+                  class="score-popover-share"
                 >
                   한 판 더 시키기
                 </button>
