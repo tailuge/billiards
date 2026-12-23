@@ -1071,6 +1071,25 @@
         margin-top: 0.25rem;
       }
 
+      /* A linked picture under the guide heading, like the dish card's image:
+         a quiet, outlined frame on the page colour. It floats left so the
+         guide's first paragraph wraps beside it, and clears the panel's
+         two-column split on wide screens. */
+      .guide-image-link {
+        float: left;
+        width: min(45%, 16rem);
+        margin: 0.3rem 0.75rem 0.4rem 0;
+      }
+
+      .guide-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--bg);
+      }
+
       /* The closing note's heading sits mid-panel, where it needs the
          separation the panel title at the top already gets from the edge. */
       .guide-panel h3.guide-title {
@@ -1687,6 +1706,17 @@
            a time limit. -->
       <section class="panel guide-panel" aria-labelledby="guide-title">
         <h2 id="guide-title" class="guide-title">사구(4구) 당구 게임 안내</h2>
+        <a
+          class="guide-image-link"
+          href="https://billiards.tailuge.workers.dev/map/kmap"
+        >
+          <img
+            class="guide-image"
+            src="https://billiards.tailuge.workers.dev/images/snes.png"
+            alt="한국 당구장 지도 kmap"
+            loading="lazy"
+          />
+        </a>
         <p class="guide-text">
           사구는 수구 두 개와 빨간 공 두 개, 총 네 개의 공으로 즐기는 한국식
           당구입니다. 내 수구로 두 개의 공을 연속해서 맞히면 득점하는
