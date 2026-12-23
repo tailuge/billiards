@@ -24,7 +24,7 @@
     />
     <meta
       name="keywords"
-      content="당구, 3쿠션, 쓰리쿠션, 캐롬, 당구장, 한국, 한국 당구장, 당구 지도, 클럽 배틀"
+      content="당구, 3쿠션, 쓰리쿠션, 사구, 4구, 캐롬, 당구장, 한국, 한국 당구장, 당구 지도, 클럽 배틀"
     />
     <meta name="robots" content="index, follow" />
     <link
@@ -47,13 +47,11 @@
     />
     <meta
       property="og:image"
-      content="https://billiards.tailuge.workers.dev/images/map.png"
+      content="https://billiards.tailuge.workers.dev/images/snes.png"
     />
-    <meta property="og:image:width" content="360" />
-    <meta property="og:image:height" content="636" />
     <meta
       property="og:image:alt"
-      content="우리 당구장에 힘을 모아주세요! 한국의 3쿠션 당구장 클럽 배틀 지도"
+      content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -67,11 +65,11 @@
     />
     <meta
       name="twitter:image"
-      content="https://billiards.tailuge.workers.dev/images/map.png"
+      content="https://billiards.tailuge.workers.dev/images/snes.png"
     />
     <meta
       name="twitter:image:alt"
-      content="우리 당구장에 힘을 모아주세요! 한국의 3쿠션 당구장 클럽 배틀 지도"
+      content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
     />
 
     <!-- Structured page and breadcrumb metadata. The hall list itself lives
@@ -1473,9 +1471,10 @@
       <div id="map"></div>
     </main>
 
-    <snes-hall fill></snes-hall>
-    <p class="sr-only" lang="ko">
-      실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장
+    <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+    <p class="sr-only" lang="ko" id="hall-desc">
+      실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을
+      즐기는 모습을 확인해 보세요.
     </p>
 
     <!-- The hall directory: every club the map plots, as real HTML rather than
@@ -1504,7 +1503,8 @@
             <ul>
               <li>전국 당구장 랭킹에 도전하세요.</li>
               <li>
-                좋아하는 당구장을 선택하고 온라인 당구 게임을 즐겨보세요.
+                좋아하는 당구장을 선택하고 온라인에서 3쿠션과 사구 게임을
+                즐겨보세요.
               </li>
               <li>게임을 할 때마다 해당 당구장에 포인트가 쌓입니다.</li>
               <li>친구들과 함께 우리 당구장의 순위를 올려보세요.</li>

@@ -3,7 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SNES Billiards Hall</title>
+    <title>SNES Billiards Hall｜실시간 온라인 당구장</title>
+    <meta
+      name="description"
+      content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
+    />
+    <meta
+      name="keywords"
+      content="당구, 온라인 당구, 3쿠션, 쓰리쿠션, 사구, 4구, 캐롬, 당구장, 실시간"
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://billiards.tailuge.workers.dev/map/snes"
+    />
+    <meta
+      property="og:title"
+      content="SNES Billiards Hall｜실시간 온라인 당구장"
+    />
+    <meta
+      property="og:description"
+      content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta
+      property="og:url"
+      content="https://billiards.tailuge.workers.dev/map/snes"
+    />
+    <meta
+      property="og:image"
+      content="https://billiards.tailuge.workers.dev/images/snes.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SNES Billiards Hall｜실시간 온라인 당구장"
+    />
+    <meta
+      name="twitter:description"
+      content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
+    />
+    <meta
+      name="twitter:image"
+      content="https://billiards.tailuge.workers.dev/images/snes.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
+    />
     <link
       rel="preconnect"
       href="https://billiards-network.onrender.com"
@@ -20,6 +73,20 @@
 
       * {
         box-sizing: border-box;
+      }
+
+      /* Text for screen readers only: describes the hall that the canvas
+         draws. The accessible equivalent of the visible scene. */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
       }
 
       html,
@@ -109,7 +176,11 @@
       </div>
     </header>
 
-    <snes-hall></snes-hall>
+    <snes-hall aria-describedby="hall-desc"></snes-hall>
+    <p class="sr-only" lang="ko" id="hall-desc">
+      실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을
+      즐기는 모습을 확인해 보세요.
+    </p>
 
     <script type="module" src="snes.js"></script>
   </body>
