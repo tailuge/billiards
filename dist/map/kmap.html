@@ -482,6 +482,40 @@
         margin-top: 0.15rem;
       }
 
+      /* Share button: a small icon inline with the note, sharing this page
+         without its query parameters. The tick shows after a desktop copy. */
+      .manager-note .share-page {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0.3em;
+        padding: 0.15em;
+        border: 0;
+        border-radius: 4px;
+        background: none;
+        color: inherit;
+        vertical-align: middle;
+        cursor: pointer;
+      }
+
+      .manager-note .share-page svg {
+        width: 1em;
+        height: 1em;
+      }
+
+      .manager-note .share-page:hover,
+      .manager-note .share-page:focus-visible {
+        background: rgb(128 128 128 / 0.2);
+      }
+
+      .manager-note .share-page.copied svg {
+        display: none;
+      }
+
+      .manager-note .share-page.copied::after {
+        content: "✓";
+      }
+
       /* The hall directory: every club the map plots, kept in the page as real
          HTML (see the footer) so a crawler that runs no script still reads
          each name, address, opening time and story. Collapsed it is one muted
@@ -1542,7 +1576,29 @@
         <won-counter></won-counter>
         <p class="manager-note" lang="ko">
           클럽을 등록하고 새로운 친구들을 초대하면 매출이 쑥쑥 올라가요! – 참,
-          고양이 간식 챙겨 주는 것도 잊지 마세요 🐱
+          고양이 간식 챙겨 주는 것도 잊지 마세요 🐈<button
+            type="button"
+            class="share-page"
+            title="이 페이지 공유"
+            aria-label="이 페이지 공유"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
         </p>
         <p class="manager-note" lang="ko">
           지금 다른 사람들이 당구장에서 게임을 즐기고 있어요!
@@ -2573,6 +2629,31 @@
       addClubDialog.addEventListener("close", function () {
         addClubForm.reset();
         showForm();
+      });
+    </script>
+
+    <script>
+      // Share this page without its query parameters: the OS share sheet on
+      // phones, else a clipboard copy with a tick on the button.
+      const shareUrl = window.location.origin + window.location.pathname;
+      document.querySelectorAll(".share-page").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (
+            navigator.share &&
+            /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ) {
+            navigator
+              .share({ title: document.title, url: shareUrl })
+              .catch(function () {});
+            return;
+          }
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            button.classList.add("copied");
+            setTimeout(function () {
+              button.classList.remove("copied");
+            }, 1500);
+          });
+        });
       });
     </script>
 
