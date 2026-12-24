@@ -449,8 +449,16 @@
         border-radius: 4px;
       }
 
-      /* Counter panel fills the space right of the hall; reserve its height
-         before the deferred module upgrades <won-counter>. */
+      /* Counter panel fills the space right of the hall; the note sits under
+         it, so the panel gives up that height. Reserve its height before the
+         deferred module upgrades <won-counter>. */
+      .hall-row .manager-col {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 100px;
+      }
+
       .hall-row won-counter {
         --won-radius: 4px;
 
@@ -459,6 +467,15 @@
         width: auto;
         min-width: 100px;
         min-height: 7.5rem;
+      }
+
+      .manager-note {
+        max-width: 100%;
+        margin: 0.4rem auto 0;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
       }
 
       /* The hall directory: every club the map plots, kept in the page as real
@@ -1443,8 +1460,12 @@
           margin-inline: auto;
         }
 
-        .hall-row won-counter {
+        .hall-row .manager-col {
           flex: 0 0 auto;
+          width: 100%;
+        }
+
+        .hall-row won-counter {
           width: 100%;
         }
       }
@@ -1513,7 +1534,13 @@
 
     <div class="hall-row">
       <snes-hall fill aria-describedby="hall-desc"></snes-hall>
-      <won-counter></won-counter>
+      <div class="manager-col">
+        <won-counter></won-counter>
+        <p class="manager-note" lang="ko">
+          클럽을 등록하고 새 친구를 초대하면 매출이 쑥쑥 올라요! – 참, 고양이
+          간식 주는 것도 잊지 마세요 🐱
+        </p>
+      </div>
     </div>
     <p class="sr-only" lang="ko" id="hall-desc">
       실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을

@@ -162,15 +162,32 @@
       }
 
       /* Counter panel below the game: full width up to a readable size,
-         centred under the hall. Reserve its height before the module loads. */
-      won-counter {
-        display: block;
+         centred under the hall, with its note directly below. Reserve its
+         height before the module loads. */
+      .manager-col {
+        display: flex;
         flex: 0 0 auto;
+        flex-direction: column;
         width: 100%;
         max-width: min(30rem, 100%);
+        margin: 0.4rem auto 0;
+      }
+
+      won-counter {
+        display: block;
+        flex: 1 1 auto;
+        width: 100%;
         min-width: 100px;
         min-height: 7.5rem;
-        margin: 0.4rem auto 0;
+      }
+
+      .manager-note {
+        max-width: 100%;
+        margin: 0.4rem 0 0;
+        color: var(--page-muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
       }
 
       @media (width <= 520px) {
@@ -193,7 +210,13 @@
     </header>
 
     <snes-hall fill aria-describedby="hall-desc"></snes-hall>
-    <won-counter></won-counter>
+    <div class="manager-col">
+      <won-counter></won-counter>
+      <p class="manager-note" lang="ko">
+        클럽을 등록하고 새 친구를 초대하면 매출이 쑥쑥 올라요! – 참, 고양이 간식
+        주는 것도 잊지 마세요 🐱
+      </p>
+    </div>
     <p class="sr-only" lang="ko" id="hall-desc">
       실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을
       즐기는 모습을 확인해 보세요.
