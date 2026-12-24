@@ -291,7 +291,7 @@
     <script>
       // Share this page without its query parameters: the OS share sheet on
       // phones, else a clipboard copy with a tick on the button.
-      const shareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = window.location.origin + window.location.pathname
       document.querySelectorAll(".share-page").forEach(function (button) {
         button.addEventListener("click", function () {
           if (
@@ -300,17 +300,17 @@
           ) {
             navigator
               .share({ title: document.title, url: shareUrl })
-              .catch(function () {});
-            return;
+              .catch(function () {})
+            return
           }
           navigator.clipboard.writeText(shareUrl).then(function () {
-            button.classList.add("copied");
+            button.classList.add("copied")
             setTimeout(function () {
-              button.classList.remove("copied");
-            }, 1500);
-          });
-        });
-      });
+              button.classList.remove("copied")
+            }, 1500)
+          })
+        })
+      })
     </script>
 
     <script type="module" src="snes.js"></script>
