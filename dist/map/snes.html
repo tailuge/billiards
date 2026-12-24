@@ -152,10 +152,25 @@
       }
 
       /* Reserve the panel's rounded border before the deferred module upgrades
-         <snes-hall>, so the canvas does not jump when the element first paints. */
+         <snes-hall>, so the canvas does not jump when the element first paints.
+         It fills the space left above the counter panel. */
       snes-hall {
         display: block;
+        flex: 1 1 auto;
+        min-height: 0;
         margin-top: 0.4rem;
+      }
+
+      /* Counter panel below the game: full width up to a readable size,
+         centred under the hall. Reserve its height before the module loads. */
+      won-counter {
+        display: block;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: min(30rem, 100%);
+        min-width: 100px;
+        min-height: 7.5rem;
+        margin: 0.4rem auto 0;
       }
 
       @media (width <= 520px) {
@@ -177,7 +192,8 @@
       </div>
     </header>
 
-    <snes-hall aria-describedby="hall-desc"></snes-hall>
+    <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+    <won-counter></won-counter>
     <p class="sr-only" lang="ko" id="hall-desc">
       실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을
       즐기는 모습을 확인해 보세요.
