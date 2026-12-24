@@ -71,7 +71,7 @@
     "ts-jest": "29.4.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
-    "webpack": "5.114.2",
+    "webpack": "5.114.3",
     "webpack-cli": "7.3.3",
     "webpack-dev-server": "6.4.1"
   }
