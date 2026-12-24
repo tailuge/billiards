@@ -162,8 +162,8 @@
       }
 
       /* Counter panel below the game: full width up to a readable size,
-         centred under the hall, with its note directly below. Reserve its
-         height before the module loads. */
+         centred under the hall. The note is slotted inside the panel; hide
+         it until the element upgrades so it does not flash below the panel. */
       .manager-col {
         display: flex;
         flex: 0 0 auto;
@@ -179,6 +179,10 @@
         width: 100%;
         min-width: 100px;
         min-height: 7.5rem;
+      }
+
+      won-counter:not(:defined) .manager-note {
+        visibility: hidden;
       }
 
       .manager-note {
@@ -249,36 +253,35 @@
 
     <snes-hall fill aria-describedby="hall-desc"></snes-hall>
     <div class="manager-col">
-      <won-counter></won-counter>
-      <p class="manager-note" lang="ko">
-        클럽을 등록하고 새로운 친구들을 초대하면 매출이 쑥쑥 올라가요! – 참,
-        고양이 간식 챙겨 주는 것도 잊지 마세요 🐈<button
-          type="button"
-          class="share-page"
-          title="이 페이지 공유"
-          aria-label="이 페이지 공유"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+      <won-counter>
+        <p class="manager-note" lang="ko">
+          클럽을 등록하고 새로운 친구들을 초대하면 매출이 쑥쑥 올라가요! – 참,
+          고양이 간식 챙겨 주는 것도 잊지 마세요 🐈<button
+            type="button"
+            class="share-page"
+            title="이 페이지 공유"
+            aria-label="이 페이지 공유"
           >
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-        </button>
-      </p>
-      <p class="manager-note" lang="ko">
-        지금 다른 사람들이 당구장에서 게임을 즐기고 있어요!
-      </p>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+          지금 다른 사람들이 당구장에서 게임을 즐기고 있어요!
+        </p>
+      </won-counter>
     </div>
     <p class="sr-only" lang="ko" id="hall-desc">
       실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을
