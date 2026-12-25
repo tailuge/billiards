@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SNES Billiards Hall｜실시간 온라인 당구장</title>
+    <title>SNES 당구장 매니저｜실시간 온라인 당구장</title>
     <meta
       name="description"
       content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
@@ -19,7 +19,7 @@
     />
     <meta
       property="og:title"
-      content="SNES Billiards Hall｜실시간 온라인 당구장"
+      content="SNES 당구장 매니저｜실시간 온라인 당구장"
     />
     <meta
       property="og:description"
@@ -43,7 +43,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="SNES Billiards Hall｜실시간 온라인 당구장"
+      content="SNES 당구장 매니저｜실시간 온라인 당구장"
     />
     <meta
       name="twitter:description"
@@ -58,6 +58,10 @@
       content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
     />
     <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>"
+    />
+    <link
       rel="preconnect"
       href="https://billiards-network.onrender.com"
       crossorigin
@@ -68,6 +72,9 @@
         --page-border-light: #2a3033;
         --page-text: #f4ebd8;
         --page-muted: #a8aeab;
+        --serif:
+          "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP",
+          serif;
 
         color-scheme: dark;
       }
@@ -107,16 +114,23 @@
       body {
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 2px;
         padding: 0 1rem 1rem;
       }
 
       app-topbar,
-      header,
-      snes-hall {
+      header {
         width: 100%;
         max-width: min(80rem, 100%);
         margin-inline: auto;
+      }
+
+      /* 480 x 1.5: the hall canvas scaled up by one and a half. */
+      snes-hall {
+        width: 100%;
+        max-width: min(720px, 100%);
+        margin-inline: auto;
+        border-radius: 4px;
       }
 
       /* Reserve the shared top bar's height before its deferred module upgrades
@@ -130,17 +144,17 @@
         flex: 0 0 auto;
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
         gap: 0.75rem;
-        padding: 0.4rem 0 0.55rem;
-        border-bottom: 1px solid var(--page-border-light);
+        padding: 0.15rem 0 0.2rem;
       }
 
       h1 {
         margin: 0;
+        font-family: var(--serif);
         font-size: clamp(1.2rem, 3vw, 1.5rem);
         font-weight: 600;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         line-height: 1.2;
       }
 
@@ -156,9 +170,10 @@
          It fills the space left above the counter panel. */
       snes-hall {
         display: block;
-        flex: 1 1 auto;
+        flex: 0 0 auto;
+        aspect-ratio: 480 / 300;
         min-height: 0;
-        margin-top: 0.4rem;
+        margin-top: 2px;
       }
 
       /* Counter panel below the game: full width up to a readable size,
@@ -169,11 +184,13 @@
         flex: 0 0 auto;
         flex-direction: column;
         width: 100%;
-        max-width: min(30rem, 100%);
-        margin: 0.4rem auto 0;
+        max-width: min(720px, 100%);
+        margin: 2px auto 0;
       }
 
       won-counter {
+        --won-radius: 4px;
+
         display: block;
         flex: 1 1 auto;
         width: 100%;
@@ -246,8 +263,7 @@
 
     <header>
       <div class="masthead">
-        <h1>SNES Billiards Hall</h1>
-        <p>당구장 구경하기</p>
+        <h1>SNES 당구장 매니저</h1>
       </div>
     </header>
 
@@ -255,7 +271,7 @@
     <div class="manager-col">
       <won-counter>
         <p class="manager-note" lang="ko">
-                    클럽을 등록하고 새로운 친구들을 초대하면 매출이 쑥쑥 올라가요!<button
+          클럽을 등록하고 새로운 친구들을 초대하면 매출이 쑥쑥 올라가요!<button
             type="button"
             class="share-page"
             title="이 페이지 공유"
@@ -277,9 +293,9 @@
               <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
               <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
             </svg>
-          </button> – 참,
-          고양이 간식 챙겨 주는 것도 잊지 마세요 🐈
-          지금 다른 사람들이 당구장에서 게임을 즐기고 있어요!
+          </button>
+          – 참, 고양이 간식 챙겨 주는 것도 잊지 마세요 🐈 지금 다른 사람들이
+          당구장에서 게임을 즐기고 있어요!
         </p>
       </won-counter>
     </div>
@@ -291,7 +307,7 @@
     <script>
       // Share this page without its query parameters: the OS share sheet on
       // phones, else a clipboard copy with a tick on the button.
-      const shareUrl = window.location.origin + window.location.pathname
+      const shareUrl = window.location.origin + window.location.pathname;
       document.querySelectorAll(".share-page").forEach(function (button) {
         button.addEventListener("click", function () {
           if (
@@ -300,17 +316,17 @@
           ) {
             navigator
               .share({ title: document.title, url: shareUrl })
-              .catch(function () {})
-            return
+              .catch(function () {});
+            return;
           }
           navigator.clipboard.writeText(shareUrl).then(function () {
-            button.classList.add("copied")
+            button.classList.add("copied");
             setTimeout(function () {
-              button.classList.remove("copied")
-            }, 1500)
-          })
-        })
-      })
+              button.classList.remove("copied");
+            }, 1500);
+          });
+        });
+      });
     </script>
 
     <script type="module" src="snes.js"></script>
