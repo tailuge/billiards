@@ -39,6 +39,7 @@ const translations: Record<Locale, Record<string, string>> = {
     // naturally with a different word order, `{name}` placeholders keep the
     // English source grammatical while the translation stays native.
     "Back to Lobby": "로비로 돌아가기",
+    "Return to lobby to chat": "채팅하려면 로비로 돌아가기",
     "Back to Arena": "아레나로 돌아가기",
     // Arena upload in flight: the button is inert until the result is sent.
     "Uploading result…": "결과 업로드 중…",
@@ -90,6 +91,7 @@ const translations: Record<Locale, Record<string, string>> = {
     // and 放置 alone is stiffer than the billiards-native verb.
     "Place\nBall": "擺母球",
     "Back to Lobby": "返回大廳",
+    "Return to lobby to chat": "返回大廳聊天",
     "Back to Arena": "返回球場",
     "Uploading result…": "正在上傳結果…",
     "New Game": "新對局",
@@ -131,6 +133,7 @@ const translations: Record<Locale, Record<string, string>> = {
     // Japanese labels read as one phrase, so no line break (as in zh).
     "Place\nBall": "ボールを置く",
     "Back to Lobby": "ロビーに戻る",
+    "Return to lobby to chat": "ロビーに戻ってチャット",
     "Back to Arena": "アリーナに戻る",
     "Uploading result…": "結果をアップロード中…",
     "New Game": "新しいゲーム",
@@ -168,6 +171,7 @@ const translations: Record<Locale, Record<string, string>> = {
     Hit: "Vur",
     "Place\nBall": "Topu yerleştir",
     "Back to Lobby": "Lobiye dön",
+    "Return to lobby to chat": "Sohbet için lobiye dön",
     "Back to Arena": "Arenaya dön",
     "Uploading result…": "Sonuç yükleniyor…",
     "New Game": "Yeni oyun",

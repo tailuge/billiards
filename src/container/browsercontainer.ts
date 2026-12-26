@@ -320,7 +320,13 @@ export class BrowserContainer {
     await relay.connect(
       mc,
       this.tableId,
-      () => li.setOpponentOnline(false),
+      () => {
+        li.setOpponentOnline(false)
+        if (this.container.controller?.name === "End") {
+          this.container.comment.closeChat()
+          this.container.chat.showMessage(t("Return to lobby to chat"))
+        }
+      },
       () => li.setOpponentOnline(true),
       () => li.setOpponentOnline(true)
     )

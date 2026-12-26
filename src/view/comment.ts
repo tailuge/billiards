@@ -139,6 +139,9 @@ export class Comment {
     const inputTextDiv = document.getElementById(
       "inputTextDiv"
     ) as HTMLDialogElement
+    if (!inputTextDiv.open) {
+      return
+    }
     inputTextDiv.close()
     // Non-modal dialogs don't return focus automatically — hand it back to the
     // game canvas so keyboard controls (arrows, F for fullscreen, etc.) resume.

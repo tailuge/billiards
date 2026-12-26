@@ -4,9 +4,11 @@ import { fireEvent } from "@testing-library/dom"
 import { Container } from "../../src/container/container"
 import { Assets } from "../../src/view/assets"
 
+let container: Container
+
 beforeEach(() => {
   initDom()
-  new Container({
+  container = new Container({
     element: document.getElementById("viewP1"),
     log: (_) => {},
     assets: Assets.localAssets(),
@@ -28,5 +30,11 @@ describe("Comment", () => {
 
     expect(dialog.classList.contains("emoji-mode")).to.be.false
     expect(document.activeElement).to.equal(input)
+  })
+
+  it("does not throw when closing an already closed chat", () => {
+    const dialog = document.getElementById("inputTextDiv") as HTMLDialogElement
+    expect(dialog.open).to.be.false
+    expect(() => container.comment.closeChat()).not.to.throw()
   })
 })
