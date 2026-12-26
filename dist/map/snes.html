@@ -6,11 +6,11 @@
     <title>SNES 당구장 매니저｜실시간 온라인 당구장</title>
     <meta
       name="description"
-      content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
+      content="온라인 당구 게임을 즐기는 사람들이 모이는 작은 가상 당구장입니다. 다른 이용자들이 3쿠션, 사구, 포켓볼 등을 즐기는 모습을 실시간으로 구경하고, 나만의 당구장을 등록해 친구들과 함께 키워보세요!"
     />
     <meta
       name="keywords"
-      content="당구, 온라인 당구, 3쿠션, 쓰리쿠션, 사구, 4구, 캐롬, 당구장, 실시간"
+      content="당구, 온라인 당구, 실시간 온라인 당구장, 당구장 구경하기, 3쿠션, 쓰리쿠션, 사구, 4구, 포켓볼, 캐롬, 당구장, 당구장 등록, 실시간"
     />
     <meta name="robots" content="index, follow" />
     <link
@@ -23,7 +23,7 @@
     />
     <meta
       property="og:description"
-      content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
+      content="온라인 당구 게임을 즐기는 사람들이 모이는 작은 가상 당구장입니다. 다른 이용자들이 3쿠션, 사구, 포켓볼 등을 즐기는 모습을 실시간으로 구경하고, 나만의 당구장을 등록해 친구들과 함께 키워보세요!"
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
@@ -37,7 +37,7 @@
     />
     <meta
       property="og:image:alt"
-      content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
+      content="실시간 온라인 당구장 – SNES 당구장 매니저"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -47,7 +47,7 @@
     />
     <meta
       name="twitter:description"
-      content="실시간 온라인 당구장을 구경해 보세요. 다른 이용자들이 온라인 당구장에서 함께 게임을 즐기는 모습을 확인할 수 있습니다."
+      content="온라인 당구 게임을 즐기는 사람들이 모이는 작은 가상 당구장입니다. 다른 이용자들이 3쿠션, 사구, 포켓볼 등을 즐기는 모습을 실시간으로 구경하고, 나만의 당구장을 등록해 친구들과 함께 키워보세요!"
     />
     <meta
       name="twitter:image"
@@ -55,7 +55,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="실시간 온라인 당구장 – 다른 이용자들과 함께하는 가상 당구장"
+      content="실시간 온라인 당구장 – SNES 당구장 매니저"
     />
     <link
       rel="icon"
@@ -215,6 +215,12 @@
         margin-top: 0.15rem;
       }
 
+      /* The quiet tagline below the counter panel, centred like the panel. */
+      .manager-col + .manager-note {
+        max-width: min(720px, 100%);
+        margin-inline: auto;
+      }
+
       /* Share button: a small icon inline with the note, sharing this page
          without its query parameters. The tick shows after a desktop copy. */
       .manager-note .share-page {
@@ -264,6 +270,10 @@
     <header>
       <div class="masthead">
         <h1>SNES 당구장 매니저</h1>
+        <p lang="ko">
+          사람들이 모여 함께 당구를 즐기는 우리만의 온라인 당구장! 구경하고,
+          친구를 만나고, 나만의 당구장을 키워보세요.
+        </p>
       </div>
     </header>
 
@@ -299,9 +309,15 @@
         </p>
       </won-counter>
     </div>
+    <p class="manager-note" lang="ko">
+      가끔은 그냥 쉬어가도 좋아요. ☕<br />
+      바쁘게 달리기만 할 필요는 없죠. 잠시 쉬면서 당구장 구경도 하고, 다른
+      사람들의 게임도 지켜보세요. 가끔은 그냥 여기 있어도 좋아요.
+    </p>
     <p class="sr-only" lang="ko" id="hall-desc">
-      실시간 온라인 당구장 – 다른 이용자들이 온라인 당구장에서 함께 게임을
-      즐기는 모습을 확인해 보세요.
+      실시간 온라인 당구장 – 온라인 당구 게임을 즐기는 사람들이 모이는 작은 가상
+      당구장입니다. 다른 이용자들이 3쿠션, 사구, 포켓볼 등을 즐기는 모습을
+      실시간으로 구경하고, 나만의 당구장을 등록해 친구들과 함께 키워보세요!
     </p>
 
     <script>

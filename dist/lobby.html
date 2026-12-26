@@ -301,10 +301,10 @@
     </style>
     <script>
       try {
-        const _t = localStorage.getItem("theme") || "dark"
-        document.documentElement.setAttribute("theme", _t)
+        const _t = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("theme", _t);
       } catch (_e) {
-        document.documentElement.setAttribute("theme", "dark")
+        document.documentElement.setAttribute("theme", "dark");
       }
     </script>
   </head>
@@ -807,7 +807,8 @@
             <a href="./?ruletype=snooker" rel="nofollow">snooker</a>,
             <a href="./speedrun/">speedrun</a>, <a href="./exam/">exam</a>,
             <a href="./reveal/">cards</a>, <a href="./map/">map</a>,
-            <a href="./map/kmap">kmap</a>, <a href="./challenge/">eat</a>
+            <a href="./map/kmap">kmap</a>, <a href="./map/snes">snes</a>,
+            <a href="./challenge/">eat</a>
           </p>
         </div>
       </details>
@@ -817,8 +818,8 @@
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js")
-        })
+          navigator.serviceWorker.register("sw.js");
+        });
       }
     </script>
   </body>
