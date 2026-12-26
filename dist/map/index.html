@@ -782,7 +782,7 @@
       header,
       footer,
       main,
-      snes-hall {
+      .hall-row {
         width: 100%;
         max-width: 900px;
         margin-inline: auto;
@@ -825,16 +825,98 @@
         box-shadow: 0 18px 36px -30px #000;
       }
 
+      /* Hall scene on the left, counter panel on the right using the rest of
+         the 900px column. */
+      .hall-row {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: stretch;
+
+        /* Same 2px gap the page uses between its panels. */
+        gap: 2px;
+      }
+
       /* The hall scene draws at a fixed 480x300. Cap the panel at that size
          so the canvas is never scaled above its native pixels, which also
          leaves more of the viewport height to the map panel above it. */
-      snes-hall {
+      .hall-row snes-hall {
         display: block;
         flex: 0 0 auto;
         width: min(100%, 480px);
         aspect-ratio: 480 / 300;
-        margin-inline: auto;
+        margin-inline: 0;
         border-radius: 4px;
+      }
+
+      /* Counter panel fills the space right of the hall; the note sits under
+         it, so the panel gives up that height. Reserve its height before the
+         deferred module upgrades <won-counter>. */
+      .hall-row .manager-col {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 100px;
+      }
+
+      .hall-row won-counter {
+        --won-radius: 4px;
+
+        display: block;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 100px;
+        min-height: 7.5rem;
+      }
+
+      .manager-note {
+        max-width: 100%;
+        margin: 0.4rem auto 0;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      won-counter:not(:defined) .manager-note {
+        visibility: hidden;
+      }
+
+      .manager-note + .manager-note {
+        margin-top: 0.15rem;
+      }
+
+      /* Share button: a small icon inline with the note, sharing this page
+         without its query parameters. The tick shows after a desktop copy. */
+      .manager-note .share-page {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0.3em;
+        padding: 0.15em;
+        border: 0;
+        border-radius: 4px;
+        background: none;
+        color: inherit;
+        vertical-align: middle;
+        cursor: pointer;
+      }
+
+      .manager-note .share-page svg {
+        width: 1em;
+        height: 1em;
+      }
+
+      .manager-note .share-page:hover,
+      .manager-note .share-page:focus-visible {
+        background: rgb(128 128 128 / 0.2);
+      }
+
+      .manager-note .share-page.copied svg {
+        display: none;
+      }
+
+      .manager-note .share-page.copied::after {
+        content: "✓";
       }
 
       /* The hall directory: every club the map plots, kept in the page as real
@@ -1931,6 +2013,25 @@
           max-width: none;
           max-height: 40%;
         }
+
+        /* Narrow screen: stack the counter panel under the hall. */
+        .hall-row {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .hall-row snes-hall {
+          margin-inline: auto;
+        }
+
+        .hall-row .manager-col {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+
+        .hall-row won-counter {
+          width: 100%;
+        }
       }
     </style>
   </head>
@@ -2009,7 +2110,40 @@
       <div id="map"></div>
     </main>
 
-    <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+    <div class="hall-row">
+      <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+      <div class="manager-col">
+        <won-counter>
+          <p class="manager-note" lang="ja">
+            クラブを登録して新しい友だちを招待すると、売上がぐんぐん上がります！<button
+              type="button"
+              class="share-page"
+              title="このページを共有"
+              aria-label="このページを共有"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </button>
+            – そうそう、猫のおやつをあげるのも忘れないでくださいね 🐈
+            いま、ほかのみんなもビリヤード場でゲームを楽しんでいますよ！
+          </p>
+        </won-counter>
+      </div>
+    </div>
     <p class="sr-only" lang="ja" id="hall-desc">
       東京のビリヤード場をめぐりながら、オンラインでほかのプレイヤーとゲームを
       楽しめます。
@@ -3318,6 +3452,31 @@
       addClubDialog.addEventListener("close", function () {
         addClubForm.reset()
         showForm()
+      })
+    </script>
+
+    <script>
+      // Share this page without its query parameters: the OS share sheet on
+      // phones, else a clipboard copy with a tick on the button.
+      const shareUrl = window.location.origin + window.location.pathname
+      document.querySelectorAll(".share-page").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (
+            navigator.share &&
+            /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ) {
+            navigator
+              .share({ title: document.title, url: shareUrl })
+              .catch(function () {})
+            return
+          }
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            button.classList.add("copied")
+            setTimeout(function () {
+              button.classList.remove("copied")
+            }, 1500)
+          })
+        })
       })
     </script>
 
