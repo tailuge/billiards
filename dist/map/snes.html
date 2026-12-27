@@ -256,6 +256,57 @@
         content: "✓";
       }
 
+      /* "Register a club" link: same button style as the share icon. */
+      .manager-note a.share-page {
+        margin-left: 0;
+        padding: 0.15em 0.4em;
+        text-decoration: underline;
+      }
+
+      /* Folded description: a small triangle unfolds the text. The text stays
+         in the DOM so crawlers can read it. */
+      .about-more {
+        margin: 0.4rem 0 0;
+        color: var(--page-muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .about-more summary {
+        display: inline-block;
+        padding: 0.15em 0.4em;
+        border-radius: 4px;
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .about-more summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .about-more summary::before {
+        content: "▸";
+        display: inline-block;
+        margin-right: 0.35em;
+        transition: transform 0.15s;
+      }
+
+      .about-more[open] summary::before {
+        transform: rotate(90deg);
+      }
+
+      .about-more summary:hover,
+      .about-more summary:focus-visible {
+        background: rgb(128 128 128 / 0.2);
+        color: var(--page-text);
+      }
+
+      .about-more p {
+        margin: 0.35rem 0 0;
+        text-align: left;
+      }
+
       @media (width <= 520px) {
         body {
           padding: 0 0.5rem 0.5rem;
@@ -279,7 +330,8 @@
     <div class="manager-col">
       <won-counter>
         <p class="manager-note" lang="ko">
-          클럽을 등록하고 새로운 친구들을 초대하면 매출이 쑥쑥 올라가요!<button
+          <a class="share-page" href="kmap.html">클럽을 등록하고</a> 새로운
+          친구들을 초대하면 매출이 쑥쑥 올라가요!<button
             type="button"
             class="share-page"
             title="이 페이지 공유"
@@ -309,6 +361,18 @@
         사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을 어슬렁거립니다. 잠시
         머물며 구경하거나 다른 사람들의 게임을 지켜보세요.
       </p>
+      <details class="about-more">
+        <summary aria-label="당구장 소개 펼치기" lang="ko">
+          실시간 온라인 당구장 – 함께 모이는 가상 당구장
+        </summary>
+        <p lang="ko">
+          실시간으로 다른 사람들이 당구를 즐기는 모습을 구경하고, 친구들과 함께
+          나만의 당구장을 만들어 보세요. 3쿠션, 사구(4구), 포켓볼, 스누커를
+          즐기는 사람들이 모이는 작은 온라인 당구장입니다. 직접 게임을 하지
+          않아도 다른 사람들의 경기를 구경하거나 잠시 쉬어갈 수 있어요. 당구장을
+          등록하고 친구들과 함께 키워보세요!
+        </p>
+      </details>
     </div>
     <p class="sr-only" lang="ko" id="hall-desc">
       실시간 온라인 당구장 – 사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을
