@@ -70,8 +70,8 @@
     "terser-webpack-plugin": "^5.6.1",
     "ts-jest": "29.4.16",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0",
-    "webpack": "5.114.4",
+    "typescript-eslint": "8.79.0",
+    "webpack": "5.114.5",
     "webpack-cli": "8.0.0",
     "webpack-dev-server": "6.4.1"
   }
