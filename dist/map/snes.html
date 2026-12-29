@@ -125,11 +125,19 @@
         margin-inline: auto;
       }
 
-      /* 480 x 1.5: the hall canvas scaled up by one and a half. */
+      /* 480 x 1.5: the hall canvas scaled up by one and a half. Reserve the
+         panel's rounded border before the deferred module upgrades
+         <snes-hall>, so the canvas does not jump when the element first paints.
+         It fills the space left above the counter panel. */
       snes-hall {
+        display: block;
+        flex: 0 0 auto;
         width: 100%;
         max-width: min(720px, 100%);
+        aspect-ratio: 480 / 300;
+        min-height: 0;
         margin-inline: auto;
+        margin-top: 2px;
         border-radius: 4px;
       }
 
@@ -166,17 +174,6 @@
         text-align: center;
       }
 
-      /* Reserve the panel's rounded border before the deferred module upgrades
-         <snes-hall>, so the canvas does not jump when the element first paints.
-         It fills the space left above the counter panel. */
-      snes-hall {
-        display: block;
-        flex: 0 0 auto;
-        aspect-ratio: 480 / 300;
-        min-height: 0;
-        margin-top: 2px;
-      }
-
       /* Counter panel below the game: full width up to a readable size,
          centred under the hall. The note is slotted inside the panel; hide
          it until the element upgrades so it does not flash below the panel. */
@@ -199,10 +196,6 @@
         min-height: 7.5rem;
       }
 
-      won-counter:not(:defined) .manager-note {
-        visibility: hidden;
-      }
-
       .manager-note {
         max-width: 100%;
         margin: 0.4rem 0 0;
@@ -220,6 +213,10 @@
       .manager-col + .manager-note {
         max-width: min(720px, 100%);
         margin-inline: auto;
+      }
+
+      won-counter:not(:defined) .manager-note {
+        visibility: hidden;
       }
 
       /* Share button: a small icon inline with the note, sharing this page
