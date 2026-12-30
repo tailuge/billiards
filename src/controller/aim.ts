@@ -26,7 +26,7 @@ export class Aim extends ControllerBase {
 
     const params = new URLSearchParams(globalThis.location?.search)
     let customShot = false
-    if (params.has("initShot")) {
+    if (params.has("initShot") && isFirstShot(this.container.recorder)) {
       const shot = JSON.parse(params.get("initShot")!)
       if (shot) {
         if (typeof shot.cueBallId === "number") {
