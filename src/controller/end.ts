@@ -1,4 +1,5 @@
-import { BeginEvent, Controller } from "./controller"
+import { BeginEvent, Controller, Input } from "./controller"
+import { ControllerBase } from "./controllerbase"
 import { Init } from "./init"
 import { Container } from "../container/container"
 import { MatchResult, MatchResultHelper } from "../network/client/matchresult"
@@ -89,7 +90,7 @@ function postSpeedrunResult(
   )
 }
 
-export class End extends Controller {
+export class End extends ControllerBase {
   override get name(): string {
     return "End"
   }
@@ -99,6 +100,11 @@ export class End extends Controller {
   constructor(container: Container, result?: MatchResult) {
     super(container)
     this.result = result
+  }
+
+  override handleInput(input: Input): Controller {
+    this.commonKeyHandler(input)
+    return this
   }
 
   override onFirst(): void {

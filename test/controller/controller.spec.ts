@@ -644,4 +644,26 @@ describe("Controller", () => {
     chaiExpect(container.controller).to.be.an.instanceof(End)
     done()
   })
+
+  it("End shows incoming chat messages", (done) => {
+    container.controller = new End(container)
+    const showSpy = jest.spyOn(container.chat, "showMessage")
+    container.eventQueue.push(new ChatEvent("", "hello"))
+    container.processEvents()
+    expect(showSpy).toHaveBeenCalledWith("hello")
+    chaiExpect(container.controller).to.be.an.instanceof(End)
+    done()
+  })
+
+  it("End opens chat on the chat key", (done) => {
+    container.controller = new End(container)
+    const openSpy = jest
+      .spyOn(container.comment, "openChat")
+      .mockImplementation(() => {})
+    container.inputQueue.push(new Input(0.1, "KeyCUp"))
+    container.processEvents()
+    expect(openSpy).toHaveBeenCalled()
+    chaiExpect(container.controller).to.be.an.instanceof(End)
+    done()
+  })
 })

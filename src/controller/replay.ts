@@ -158,7 +158,7 @@ export class Replay extends ControllerBase {
     return this
   }
 
-  override handleStationary(_) {
+  override handleStationary(_): Controller {
     const outcome = this.container.table.outcome
     this.container.recorder.updateBreak(outcome, false, false)
     if (this.shots.length > 0 && this.timer === undefined) {
