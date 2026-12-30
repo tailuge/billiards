@@ -283,7 +283,13 @@
         border-bottom: 1px solid var(--border-light);
       }
 
+      /* Title and tagline share one line; the tagline wraps under the title
+         only when the row runs out of room. */
       .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.1rem 0.5rem;
         min-width: 0;
       }
 
@@ -296,10 +302,9 @@
         line-height: 1.1;
       }
 
-      /* The tagline stays quiet and wraps under the title on narrow screens,
-         so it never crowds the map. */
+      /* The tagline stays quiet beside the title, so it never crowds the map. */
       header p {
-        margin: 1px 0 0;
+        margin: 0;
         color: var(--muted);
         font-size: 0.7rem;
         line-height: 1.2;
@@ -898,8 +903,8 @@
         color: #14181b;
       }
 
-      /* Game buttons in the expanded entry: a compact 2x2 grid of brass
-         buttons (3-cushion and sagu, alone and against an opponent). */
+      /* Game buttons in the expanded entry: a row of brass buttons
+         (3-cushion and sagu). */
       #list li .details .plays {
         display: flex;
         flex-wrap: wrap;
@@ -948,24 +953,6 @@
         transform: translateY(1px);
       }
 
-      /* The two (×10) opponent buttons are disabled: dimmed, with no pointer
-         events, so they read as unavailable and cannot be clicked. */
-      #list li .details .play[data-game="2"],
-      #list li .details .play[data-game="3"],
-      #list li .details .play[data-game="2"]:hover,
-      #list li .details .play[data-game="3"]:hover,
-      #list li .details .play[data-game="2"]:active,
-      #list li .details .play[data-game="3"]:active {
-        border-color: rgb(0 0 0 / 18%);
-        background-color: rgb(0 0 0 / 8%);
-        background-image: none;
-        box-shadow: none;
-        color: rgb(25 28 30 / 45%);
-        cursor: not-allowed;
-        pointer-events: none;
-        transform: none;
-      }
-
       /* Link buttons in the expanded entry: small pills that show the Korean
          name of the target, not the URL. A missing link hides its button. */
       #list li .details .site-links {
@@ -1012,15 +999,11 @@
         border-radius: 0;
       }
 
-      /* Soft inner shadow over the tiles: the pane sits above Leaflet's panes
-         so the edge darkens without touching the map controls' interactions. */
-      #map::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1000;
-        pointer-events: none;
-        box-shadow: inset 0 0 100px rgb(0 0 0 / 80%);
+      /* Dim the whole map by darkening its tiles only. Markers, labels and
+         Leaflet's controls keep their own contrast, which measured colour
+         ratios depend on. Lower the value to sink the map further. */
+      .leaflet-tile {
+        filter: brightness(0.8);
       }
 
       .leaflet-container {
@@ -2728,7 +2711,7 @@
       const markers = {}
       const rows = {}
 
-      // The four games each club can start, shown as small buttons inside the
+      // The two games each club can start, shown as small buttons inside the
       // club's expanded list item.
       const games = [
         {
@@ -2742,18 +2725,6 @@
           raceTo: 5,
           opponent: false,
           label: "사구 (5점)",
-        },
-        {
-          ruleType: "threecushion",
-          raceTo: 11,
-          opponent: true,
-          label: "3쿠션 대전 (×10)",
-        },
-        {
-          ruleType: "sagu",
-          raceTo: 5,
-          opponent: true,
-          label: "사구 대전 (×10)",
         },
       ]
 

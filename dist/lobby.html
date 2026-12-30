@@ -301,10 +301,10 @@
     </style>
     <script>
       try {
-        const _t = localStorage.getItem("theme") || "dark";
-        document.documentElement.setAttribute("theme", _t);
+        const _t = localStorage.getItem("theme") || "dark"
+        document.documentElement.setAttribute("theme", _t)
       } catch (_e) {
-        document.documentElement.setAttribute("theme", "dark");
+        document.documentElement.setAttribute("theme", "dark")
       }
     </script>
   </head>
@@ -818,8 +818,8 @@
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js");
-        });
+          navigator.serviceWorker.register("sw.js")
+        })
       }
     </script>
   </body>
