@@ -55,7 +55,7 @@
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": "Three Cushion Billiards - Free Online Carom Game",
-        "url": "https://billiards.tailuge.workers.dev/itch/itch-three.html",
+        "url": "https://tailuge.github.io/billiards/dist/itch/itch-three",
         "image": "https://billiards.tailuge.workers.dev/assets/threecushion.png",
         "description": "Open source three-cushion billiards simulation game with realistic physics. Race to 7, 15, or 30 points.",
         "applicationCategory": "GameApplication",
@@ -97,7 +97,7 @@
         align-items: center;
         justify-content: center;
         padding: 12px;
-        overflow: hidden;
+        overflow-y: auto;
       }
 
       .launcher-box {
@@ -200,6 +200,14 @@
 
       .btn-3d:hover img {
         transform: scale(1.08);
+      }
+
+      .btn-3d:focus-visible,
+      .sub-3d:focus-visible,
+      .lang-more summary:focus-visible,
+      .lang-more-panel a:focus-visible {
+        outline: 2px solid #10b981;
+        outline-offset: 2px;
       }
 
       .score-badge {
@@ -315,6 +323,84 @@
         margin-top: 2px;
       }
 
+      .lang-more {
+        width: 100%;
+        margin-top: 2px;
+        border: 1px solid rgb(255 255 255 / 8%);
+        border-radius: 12px;
+        background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 15%),
+          0 4px 10px -2px rgb(0 0 0 / 50%);
+      }
+
+      .lang-more summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 8px 10px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 12px;
+        color: #f1f5f9;
+      }
+
+      .lang-more summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .lang-more summary::after {
+        content: " ▾";
+      }
+
+      .lang-more[open] summary::after {
+        content: " ▴";
+      }
+
+      .lang-more summary:hover {
+        color: #10b981;
+      }
+
+      .lang-more-panel h2 {
+        margin: 0;
+        font-size: inherit;
+        font-weight: inherit;
+      }
+
+      .lang-more-panel {
+        max-height: 50vh;
+        overflow-y: auto;
+        padding: 4px 12px 10px;
+        border-top: 1px solid rgb(255 255 255 / 8%);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .lang-more-panel ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .lang-more-panel li {
+        margin-bottom: 0.6rem;
+      }
+
+      .lang-more-panel a {
+        color: #10b981;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .lang-more-panel a:hover {
+        text-decoration: underline;
+      }
+
+      .lang-more-desc {
+        display: block;
+        margin-left: 0.7rem;
+        color: #94a3b8;
+      }
+
       @media (width <= 480px) {
         .header-title {
           font-size: 18px;
@@ -350,7 +436,7 @@
           <div class="img-container">
             <img
               src="https://billiards.tailuge.workers.dev/assets/threecushion.png"
-              alt="Three Cushion"
+              alt=""
             />
             <div class="score-badge">
               <span class="score-num">7</span><span class="score-lbl">PTS</span>
@@ -370,7 +456,7 @@
           <div class="img-container">
             <img
               src="https://billiards.tailuge.workers.dev/assets/threecushion.png"
-              alt="Three Cushion"
+              alt=""
             />
             <div class="score-badge">
               <span class="score-num">15</span
@@ -391,7 +477,7 @@
           <div class="img-container">
             <img
               src="https://billiards.tailuge.workers.dev/assets/threecushion.png"
-              alt="Three Cushion"
+              alt=""
             />
             <div class="score-badge">
               <span class="score-num">30</span
@@ -425,6 +511,117 @@
           <p class="sub-langs">연구 • 研究 • Araştırma</p>
         </a>
       </div>
+      <details class="lang-more">
+        <summary>Billiards in your language</summary>
+        <div class="lang-more-panel">
+          <ul>
+            <li lang="ko">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/korean"
+                  hreflang="ko"
+                  >무료 온라인 당구 게임</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                설치나 회원가입 없이 브라우저에서 바로 시작하는 무료 온라인 당구
+                게임입니다. 3쿠션과 사구(4구), 포켓볼, 스누커를 실제 물리를
+                적용한 시뮬레이터로 친구들과 함께 즐기거나 혼자 연습하고, 온라인
+                대전에 도전하세요.
+              </span>
+            </li>
+            <li lang="ja">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/japanese"
+                  hreflang="ja"
+                  >無料オンラインビリヤード</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                3クッションと9ボールを登録不要で。無料オンラインビリヤード、スマホ対応、ブラウザで今すぐ。
+              </span>
+            </li>
+            <li lang="zh">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/chinese"
+                  hreflang="zh-Hant"
+                  >免費線上斯諾克</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                免安裝、免註冊的免費線上斯諾克：標準12呎賽桌與6呎模式，手機可玩，還能線上真人對戰。
+              </span>
+            </li>
+            <li lang="tr">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/turkish"
+                  hreflang="tr"
+                  >Ücretsiz online bilardo</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                Kurulum ve üyelik gerektirmeyen ücretsiz online bilardo:
+                gerçekçi fizikle 3 bant, PC ve mobilde.
+              </span>
+            </li>
+            <li lang="de">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/german"
+                  hreflang="de"
+                  >Kostenloses 3-Band-Billard</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                Kostenloses 3-Band-Billard ohne Download und Anmeldung —
+                realistische Physik für PC und Handy.
+              </span>
+            </li>
+            <li lang="es">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/spanish"
+                  hreflang="es"
+                  >Billar a tres bandas gratis</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                Billar a tres bandas y carambola gratis en el navegador, sin
+                descargas ni registro, también en el móvil.
+              </span>
+            </li>
+            <li lang="nl">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/dutch"
+                  hreflang="nl"
+                  >Online driebanden spelen</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                Gratis online driebanden en carambole spelen, zonder download of
+                registratie — met oefenpartijen.
+              </span>
+            </li>
+            <li lang="vi">
+              <h2>
+                <a
+                  href="https://tailuge.github.io/billiards/dist/vietnamese"
+                  hreflang="vi"
+                  >Game bi-a 3 băng</a
+                >
+              </h2>
+              <span class="lang-more-desc">
+                Chơi bi-a 3 băng miễn phí trên trình duyệt, không cần cài đặt
+                hay đăng ký; hỗ trợ cả PC và điện thoại.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </details>
     </div>
   </body>
 </html>
