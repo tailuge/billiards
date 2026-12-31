@@ -125,5 +125,6 @@ https://damoang.net/lecture/11746
 
 https://gitb-eta.vercel.app/directory?q=billiards
 
+https://www.technopat.net/sosyal/konu/acik-kaynakli-uc-bant-bilardo-simulatoru-geri-bildirimleri.4224627/
 
 
