@@ -409,6 +409,15 @@ This project is open source and licensed under the GNU General Public License - 
 
 </details>
 
+More languages: [한국어](https://tailuge.github.io/billiards/dist/korean) ·
+[日本語](https://tailuge.github.io/billiards/dist/japanese) ·
+[中文](https://tailuge.github.io/billiards/dist/chinese) ·
+[Türkçe](https://tailuge.github.io/billiards/dist/turkish) ·
+[Deutsch](https://tailuge.github.io/billiards/dist/german) ·
+[Español](https://tailuge.github.io/billiards/dist/spanish) ·
+[Nederlands](https://tailuge.github.io/billiards/dist/dutch) ·
+[Tiếng Việt](https://tailuge.github.io/billiards/dist/vietnamese)
+
 ## Keywords
 
 billiards, billiards simulator, online billiards, free billiards game,
