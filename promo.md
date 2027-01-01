@@ -129,4 +129,5 @@ https://www.technopat.net/sosyal/konu/acik-kaynakli-uc-bant-bilardo-simulatoru-g
 
 https://tailuge-billiards.hashnode.dev/a-k-kaynakl-bant-bilardo-sim-lat-r
 
+https://tailuge.blogspot.com/2027/01/du-so-thich-mo-phong-bida-3-bang-mien.html
 
