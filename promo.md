@@ -131,3 +131,5 @@ https://tailuge-billiards.hashnode.dev/a-k-kaynakl-bant-bilardo-sim-lat-r
 
 https://tailuge.blogspot.com/2027/01/du-so-thich-mo-phong-bida-3-bang-mien.html
 
+https://voz.vn/t/du-an-so-thich-mo-phong-bida-3-bang-mien-phi-tren-trinh-duyet.1315848/
+
