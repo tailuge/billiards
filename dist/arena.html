@@ -3,13 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Billiards Arena</title>
+    <title>Free Billiards Arenas: Snooker, 9-Ball, 8-Ball &amp; Sagu</title>
     <meta
       name="description"
-      content="Free hourly billiards arenas for nine-ball, eight-ball and snooker. Join, play under the clock, compare scores and climb the leaderboard — no account needed."
+      content="Join free 30-minute online billiards arenas for snooker, nine-ball, eight-ball and Sagu. Play under the clock, compare scores and climb the leaderboard."
+    />
+    <meta
+      name="keywords"
+      content="billiards arena, free billiards, online snooker, nine ball, eight ball, sagu, pool tournament, timed billiards"
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://billiards.tailuge.workers.dev/arena" />
+    <meta
+      property="og:title"
+      content="Free Billiards Arenas: Snooker, 9-Ball, 8-Ball &amp; Sagu"
+    />
+    <meta
+      property="og:description"
+      content="Join free 30-minute online billiards arenas for snooker, nine-ball, eight-ball and Sagu. Play under the clock, compare scores and climb the leaderboard."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://billiards.tailuge.workers.dev/arena"
+    />
+    <meta
+      property="og:image"
+      content="https://billiards.tailuge.workers.dev/images/seo.jpg"
+    />
+    <meta property="og:image:alt" content="Billiards arena page preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Billiards Arenas: Snooker, 9-Ball, 8-Ball &amp; Sagu"
+    />
+    <meta
+      name="twitter:description"
+      content="Join free 30-minute online billiards arenas for snooker, nine-ball, eight-ball and Sagu. Play under the clock, compare scores and climb the leaderboard."
+    />
+    <meta
+      name="twitter:image"
+      content="https://billiards.tailuge.workers.dev/images/seo.jpg"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://billiards.tailuge.workers.dev/arena#webpage",
+            "url": "https://billiards.tailuge.workers.dev/arena",
+            "name": "Free Billiards Arenas: Snooker, 9-Ball, 8-Ball & Sagu",
+            "description": "Join free 30-minute online billiards arenas for snooker, nine-ball, eight-ball and Sagu. Play under the clock, compare scores and climb the leaderboard.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "tailuge billiards",
+              "url": "https://billiards.tailuge.workers.dev/"
+            },
+            "mainEntity": {
+              "@id": "https://billiards.tailuge.workers.dev/arena#game"
+            }
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://billiards.tailuge.workers.dev/arena#game",
+            "name": "Billiards Arena",
+            "url": "https://billiards.tailuge.workers.dev/arena",
+            "description": "Free timed online billiards arenas for snooker, nine-ball, eight-ball and Sagu, with a live leaderboard.",
+            "inLanguage": "en",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Web",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "creator": {
+              "@type": "Person",
+              "name": "tailuge"
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -44,9 +122,10 @@
         color: #e0e0e0;
       }
 
-      /* Site index footer. Sits outside <arena-app> (whose shadow root has no
-         <slot>) as static light-DOM markup so crawlers see every link at
-         load; the <details> is collapsed only for layout, not for indexing. */
+      /* Site index footer. Sits outside <arena-app> (whose shadow root only
+         slots the intro section) as static light-DOM markup so crawlers see
+         every link at load. The <details> is open by default so visitors and
+         crawlers see the links at once; it can still be folded away. */
       .site-links {
         display: flex;
         justify-content: center;
@@ -140,174 +219,367 @@
         margin: 0;
         line-height: 1.9;
       }
+
+      /* Static page intro. Sits in the light DOM inside <arena-app>, slotted
+         below the top bar. Crawlers that do not run JavaScript still see the
+         heading, real text and contextual links in the raw HTML. */
+      .page-intro {
+        max-width: min(52rem, calc(100vw - 2rem));
+        margin: 0.75rem auto 0.25rem;
+        padding: 0 0.5rem;
+        font-family: Exo, sans-serif;
+        font-weight: 200;
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      .page-intro h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .page-intro p {
+        margin: 0;
+        color: #555;
+      }
+
+      html[theme="dark"] .page-intro p {
+        color: #aaa;
+      }
+
+      .page-intro a {
+        color: #05c;
+        text-decoration: none;
+      }
+
+      .page-intro a:hover {
+        text-decoration: underline;
+      }
+
+      html[theme="dark"] .page-intro a {
+        color: #6ba3f5;
+      }
     </style>
   </head>
   <body>
-    <h1 hidden>Billiards Arena</h1>
-    <arena-app></arena-app>
+    <arena-app>
+      <section
+        class="page-intro"
+        slot="intro"
+        aria-label="About billiards arenas"
+      >
+        <h1>Free online billiards arenas</h1>
+        <p>
+          Billiards arenas are short timed contests. Each arena runs for 30
+          minutes on the hour and half past, with a live leaderboard. You can
+          also create your own arena and share the link with friends. Play
+          <a href="https://tailuge.github.io/billiards/dist/snooker"
+            >online snooker</a
+          >,
+          <a href="https://tailuge.github.io/billiards/dist/nineball"
+            >nine-ball</a
+          >,
+          <a href="https://tailuge.github.io/billiards/dist/eightball"
+            >eight-ball</a
+          >
+          or
+          <a href="https://tailuge.github.io/billiards/dist/korean">Sagu</a>,
+          then compare your score with other players. Every game runs in your
+          browser with real cushion physics, no download and no account. New
+          players can warm up on the
+          <a href="https://tailuge.github.io/billiards/dist/practice"
+            >practice table</a
+          >
+          or take a
+          <a href="https://tailuge.github.io/billiards/dist/exam/"
+            >billiards exam</a
+          >
+          first.
+        </p>
+      </section>
+    </arena-app>
 
     <nav class="site-links" aria-label="Billiards pages">
-      <details class="site-links-more">
+      <details class="site-links-more" open>
         <summary>Thanks for playing on tailuge/billiards</summary>
 
         <div class="site-links-panel">
           <h2>Play</h2>
           <ul>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?practice=true"
-                >Nine ball</a
+              <a href="https://tailuge.github.io/billiards/dist/threecushion"
+                >Three-cushion billiards</a
               >
-              make a break and share replay link with friends
-            </li>
-            <li>
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;lod=4"
-                >Three cushion billiards</a
-              >
-              the ultimate test of physics and player (average on both counts).
-              You need the
+              — the classic carom game in your browser. Start with the
               <a
                 href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;practice=true"
-                >beginner mode</a
-              >. Try the
-              <a
-                href="https://velikodimov.github.io/billiards/dist/index.html?ruletype=threecushion&amp;practice&amp;drill"
-                >practice mode</a
-              >
-              to drill specific shots.
-            </li>
-            <li>
-              <a href="https://billiards.tailuge.workers.dev/?ruletype=sagu"
-                >Sagu</a
-              >
-              Korean four-ball carom game. Try
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=sagu&amp;tableSize=5"
-                >sagu on a 5ft table</a
+                >beginner three-cushion mode</a
               >.
             </li>
             <li>
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=snooker&amp;lod=4&amp;tableSize=12"
-                >Snooker</a
+              <a href="https://tailuge.github.io/billiards/dist/snooker"
+                >Free online snooker</a
               >
-              we await the first 147 submission to the leaderboard.
+              — 12ft and 6ft tables. We still await the first 147.
             </li>
             <li>
-              <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=eightball&amp;lod=4"
-                >8-Ball</a
+              <a href="https://tailuge.github.io/billiards/dist/nineball"
+                >Nine-ball pool</a
               >
-              try it in Hi-Res mode!
+              — break, run out, and share the replay link with friends.
             </li>
             <li>
-              Play vs the
+              <a href="https://tailuge.github.io/billiards/dist/eightball"
+                >Eight-ball pool</a
+              >
+              — with a Hi-Res mode.
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/korean"
+                >Sagu — Korean four-ball carom</a
+              >
+              — four-ball carom with online play.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/lobby"
+                >Multiplayer pool lobby</a
+              >
+              — challenge other players online.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/arena"
+                >Hourly billiards arenas</a
+              >
+              — play to win as many games as you can in 30 minutes.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/challenge/"
+                >Korean food sagu challenge</a
+              >
+              — one break score unlocks 32 Korean dishes.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/speedrun/"
+                >Speedrun billiards challenge</a
+              >
+              — race the clock to clear the table.
+            </li>
+            <li>
+              Play against the
               <a href="https://billiards.tailuge.workers.dev/?bot=ClawBreak"
                 >Claw</a
               >
               and
               <a href="https://billiards.tailuge.workers.dev/?bot=TheFarJaw"
                 >TheFarJaw</a
+              >
+              bots, or chase the highest
+              <a href="https://scoreboard-tailuge.vercel.app/leaderboard"
+                >break leaderboard</a
               >.
             </li>
+          </ul>
+
+          <h2>Practice and exams</h2>
+          <ul>
             <li>
-              Try
-              <a href="https://billiards.tailuge.workers.dev/lobby"
-                >Multiplayer online</a
+              <a href="https://tailuge.github.io/billiards/dist/practice"
+                >Billiards practice table</a
               >
-              pool lobby.
+              — set up trick shots and repeat them.
             </li>
             <li>
-              Try to get on the leaderboard of highest
-              <a href="https://scoreboard-tailuge.vercel.app/leaderboard"
-                >breaks</a
+              <a href="https://tailuge.github.io/billiards/dist/exam/"
+                >Billiards exam</a
               >
-              hosted on Vercel.
+              — a hand-curated test of your level of play.
             </li>
             <li>
-              Inspect physics and tweak constants using
+              <a
+                href="https://tailuge.github.io/billiards/dist/exam/threecushion"
+                >Three-cushion exam</a
+              >
+              — 20 graded carom shots.
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/exam/snooker"
+                >Snooker exam</a
+              >
+              — 12 graded potting and position shots.
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/exam/sagu"
+                >Sagu exam</a
+              >
+              — Korean four-ball level test.
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/exam/libre"
+                >Libre carom exam</a
+              >
+              — graded libre game exercises.
+            </li>
+          </ul>
+
+          <h2>Map and challenges</h2>
+          <ul>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/map/"
+                >Tokyo billiard hall map</a
+              >
+              — find three-cushion halls in Tokyo and play a challenge.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/map/kmap"
+                >Korean billiard club battle map</a
+              >
+              — support your local billiard club.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/map/snes"
+                >SNES billiard hall manager</a
+              >
+              — run an online billiard hall in real time.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/reveal/"
+                >Shot reveal challenge</a
+              >
+              — guess the shot to unlock the next shot.
+            </li>
+          </ul>
+
+          <h2>Tools and research</h2>
+          <ul>
+            <li>
               <a
                 href="https://tailuge.github.io/billiards/dist/diagrams/diagrams"
-                >diagrams</a
-              >.
-            </li>
-            <li>
-              Set up trick shots and
-              <a href="https://billiards.tailuge.workers.dev/practice"
-                >practice</a
-              >.
-            </li>
-            <li>
-              Tune three cushion
-              <a href="https://tailuge.github.io/billiards/dist/diagrams/three"
-                >physics</a
+                >Billiards physics diagrams</a
               >
-              and
+              — inspect shots and tweak physics constants.
+            </li>
+            <li>
+              <a href="https://billiards.tailuge.workers.dev/diagrams/three"
+                >Three-cushion physics diagram</a
+              >
+              — tune three-cushion parameters.
+            </li>
+            <li>
+              <a
+                href="https://tailuge.github.io/billiards/dist/diagrams/diamond"
+                >Diamond system diagram</a
+              >
+              — the diamond system on a carom table.
+            </li>
+            <li>
               <a href="https://tailuge.github.io/billiards/dist/fit/viewer"
-                >optimise</a
+                >Cushion physics optimiser</a
               >
-              parameters.
+              — fit cushion model constants.
             </li>
             <li>
-              Parallel
               <a href="https://tailuge.github.io/billiards/dist/fit/common"
-                >parameter</a
+                >Physics parameter tuning</a
               >
-              tuning using
-              <a href="https://tailuge.github.io/billiards/dist/ww"
-                >Web Workers</a
-              >.
+              — parallel runs with web workers.
             </li>
             <li>
-              Three cushion trainer and
+              <a href="https://tailuge.github.io/billiards/dist/ww"
+                >Web worker example</a
+              >
+              — the tuning worker in isolation.
+            </li>
+            <li>
+              Try the
               <a
                 href="https://velikodimov.github.io/billiards/dist/index.html?ruletype=threecushion&amp;practice&amp;drill"
-                >sensitivity analysis</a
+                >three-cushion trainer and sensitivity analysis</a
               >
-              from an excellent
-              <a href="https://github.com/velikodimov/billiards">fork</a>
-              of this project.
-            </li>
-            <li>
-              Another great fork for
+              from the
+              <a href="https://github.com/velikodimov/billiards"
+                >velikodimov fork</a
+              >, or the
               <a
                 href="https://gameland.altervista.org/italian_billiards/lobby.html"
-                >Italian 5 pin</a
+                >Italian 5-pin fork</a
               >.
             </li>
+          </ul>
+
+          <h2>Blog and about</h2>
+          <ul>
             <li>
-              Generate SVG and PNG
-              <a
-                href="https://billiards.tailuge.workers.dev/diagrams/export?ruletype=threecushion&amp;init=%5B0.12664656341075897%2C-0.566656768321991%2C-0.8321752548217773%2C0.6028573513031006%2C0.2764659821987152%2C0.1675983965396881%5D&amp;initShot=%7B%22cueBallId%22%3A0%2C%22angle%22%3A1.2879289388656616%2C%22power%22%3A2.619999885559082%2C%22offset%22%3A%7B%22x%22%3A-0.28158292174339294%2C%22y%22%3A0.35101431608200073%7D%2C%22elevation%22%3A0%7D"
-                >diagrams</a
+              <a href="https://tailuge.github.io/billiards/dist/about"
+                >About this billiards project</a
               >
-              of shots for blog posts.
+              — open source simulator and physics model.
             </li>
             <li>
-              Race again the clock to clear the table in a
-              <a href="https://billiards.tailuge.workers.dev/speedrun/"
-                >speedrun</a
-              >.
-            </li>
-            <li>
-              Customise your
-              <a href="https://billiards.tailuge.workers.dev/cue">cue</a>
-              and
-              <a href="https://billiards.tailuge.workers.dev/wall">emblem</a>
-              for other players to see
-            </li>
-            <li>
-              Sit a hand curated
-              <a href="https://billiards.tailuge.workers.dev/exam/">exam</a>
-              to assess your level of play.
-            </li>
-            <li>
-              Invite friends and play to win as many games as you can in 30 mins
-              in
-              <a href="https://billiards.tailuge.workers.dev/arena"
-                >hourly arenas</a
+              <a href="https://tailuge.github.io/billiards/dist/blog1"
+                >Why most pool games feel wrong</a
               >
-              (<a href="https://lichess.org/">lichess.org</a> style)
+              — realistic cushion physics.
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/blog2"
+                >Finally cleared the line up</a
+              >
+              — billiards practice log.
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/blog3"
+                >Implementing Mathavan cushion physics</a
+              >
+            </li>
+            <li>
+              <a href="https://tailuge.github.io/billiards/dist/blog4"
+                >Snooker and three cushion feeling threads</a
+              >
+            </li>
+          </ul>
+
+          <h2>Other languages</h2>
+          <ul>
+            <li lang="ko">
+              <a href="https://tailuge.github.io/billiards/dist/korean"
+                >무료 온라인 당구 게임</a
+              >
+            </li>
+            <li lang="ja">
+              <a href="https://tailuge.github.io/billiards/dist/japanese"
+                >無料オンラインビリヤード</a
+              >
+            </li>
+            <li lang="zh">
+              <a href="https://tailuge.github.io/billiards/dist/chinese"
+                >免費線上斯諾克</a
+              >
+            </li>
+            <li lang="tr">
+              <a href="https://tailuge.github.io/billiards/dist/turkish"
+                >Ücretsiz online bilardo</a
+              >
+            </li>
+            <li lang="de">
+              <a href="https://tailuge.github.io/billiards/dist/german"
+                >Kostenloses 3-Band-Billard</a
+              >
+            </li>
+            <li lang="es">
+              <a href="https://tailuge.github.io/billiards/dist/spanish"
+                >Billar a tres bandas gratis</a
+              >
+            </li>
+            <li lang="nl">
+              <a href="https://tailuge.github.io/billiards/dist/dutch"
+                >Online driebanden spelen</a
+              >
+            </li>
+            <li lang="vi">
+              <a href="https://tailuge.github.io/billiards/dist/vietnamese"
+                >Game bi-a 3 băng</a
+              >
             </li>
           </ul>
 
