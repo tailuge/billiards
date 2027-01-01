@@ -127,4 +127,6 @@ https://gitb-eta.vercel.app/directory?q=billiards
 
 https://www.technopat.net/sosyal/konu/acik-kaynakli-uc-bant-bilardo-simulatoru-geri-bildirimleri.4224627/
 
+https://tailuge-billiards.hashnode.dev/a-k-kaynakl-bant-bilardo-sim-lat-r
+
 
